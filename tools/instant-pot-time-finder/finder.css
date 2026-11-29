@@ -6,3 +6,5 @@
 .ipt-page .ipt-seafood-photo{display:block;flex:none;width:72px;height:72px;background-image:url("assets/seafood-corrections.svg?v=1");background-repeat:no-repeat;background-size:300% 100%}.ipt-page .ipt-seafood-photo-0{background-position:0% 0%}.ipt-page .ipt-seafood-photo-1{background-position:50% 0%}.ipt-page .ipt-seafood-photo-2{background-position:100% 0%}@media(max-width:650px){.ipt-page .ipt-seafood-photo{width:64px;height:64px}}
 
 .ipt-page .ipt-ribs-photo{display:block;flex:none;width:72px;height:72px;background:url("assets/beef-ribs.svg?v=1") center/contain no-repeat}@media(max-width:650px){.ipt-page .ipt-ribs-photo{width:64px;height:64px}}
+
+.ipt-page .ipt-poultry-fix{display:block;flex:none;width:72px;height:72px;background-image:url("assets/poultry-corrections.svg?v=1");background-repeat:no-repeat;background-size:200% 100%}.ipt-page .ipt-poultry-fix-0{background-position:0% 0%}.ipt-page .ipt-poultry-fix-1{background-position:100% 0%}@media(max-width:650px){.ipt-page .ipt-poultry-fix{width:64px;height:64px}}
