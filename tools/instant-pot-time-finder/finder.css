@@ -10,3 +10,5 @@
 .ipt-page .ipt-poultry-fix{display:block;flex:none;width:72px;height:72px;background-image:url("assets/poultry-corrections.svg?v=1");background-repeat:no-repeat;background-size:200% 100%}.ipt-page .ipt-poultry-fix-0{background-position:0% 0%}.ipt-page .ipt-poultry-fix-1{background-position:100% 0%}@media(max-width:650px){.ipt-page .ipt-poultry-fix{width:64px;height:64px}}
 
 .ipt-page .ipt-lamb-fix{display:block;flex:none;width:72px;height:72px;background-image:url("assets/lamb-corrections.svg?v=1");background-repeat:no-repeat;background-size:300% 100%}.ipt-page .ipt-lamb-fix-0{background-position:0% 0%}.ipt-page .ipt-lamb-fix-1{background-position:50% 0%}.ipt-page .ipt-lamb-fix-2{background-position:100% 0%}@media(max-width:650px){.ipt-page .ipt-lamb-fix{width:64px;height:64px}}
+
+.ipt-page .ipt-veal-fix{display:block;flex:none;width:72px;height:72px;background-image:url("assets/veal-corrections.svg?v=1");background-repeat:no-repeat;background-size:200% 100%}.ipt-page .ipt-veal-fix-0{background-position:0% 0%}.ipt-page .ipt-veal-fix-1{background-position:100% 0%}@media(max-width:650px){.ipt-page .ipt-veal-fix{width:64px;height:64px}}
