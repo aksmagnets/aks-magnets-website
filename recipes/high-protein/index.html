@@ -9,16 +9,24 @@
 <style>
 .recipe-category .section-heading{margin-bottom:30px;gap:clamp(12px,2vw,24px)}
 .recipe-category .section-heading h1{margin:0;font-size:clamp(1.75rem,3.5vw,2.8rem);line-height:1.12;font-weight:900;text-align:center}
-.recipe-category-intro{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:30px;align-items:center;margin-bottom:36px}
-.recipe-category-intro img{display:block;width:100%;height:auto;border-radius:16px;background:#07ae58}
-.recipe-category-intro p{font-size:1.1rem;color:#48554b}
-.recipe-category-empty{padding:28px;border:1px solid #dce6dc;border-radius:16px;background:#f7faf6;text-align:center}
-.recipe-category-empty h2{margin-top:0}
+.recipe-category-intro{max-width:760px;margin:0 auto 30px;text-align:center;color:#48554b;font-size:1.1rem}
+.recipe-prototype-note{text-align:center;font-size:.85rem;color:#526358;margin:0 0 20px}
+.recipe-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.recipe-preview-card{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px;padding:13px;background:#fffdf4;border:4px double #079a48;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.08);align-items:center}
+.recipe-preview-photo{aspect-ratio:1;display:grid;place-items:center;text-align:center;background:#e9eee5;border:1px solid #cbd8c8;border-radius:4px;color:#48554b;font-size:.85rem;padding:8px}
+.recipe-preview-copy{min-width:0;display:flex;flex-direction:column;gap:10px}
+.recipe-preview-copy h2{font-size:clamp(1.1rem,1.65vw,1.45rem);line-height:1.2;margin:0;color:#182b20}
+.recipe-preview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-block:1px solid #a9c3a9;padding:9px 0;text-align:center}
+.recipe-preview-stats div+div{border-left:1px solid #c1d2bd}
+.recipe-preview-stats dt{font-size:.72rem;color:#48554b}
+.recipe-preview-stats dd{margin:0;font-size:1rem;font-weight:800;color:#047638}
+.recipe-preview-cta{align-self:flex-start;background:#FEF200;color:#111;border-radius:6px;padding:8px 15px;font-size:.88rem;font-weight:800}
+@media(max-width:850px){.recipe-preview-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.recipe-preview-card{gap:10px;padding:9px;grid-template-columns:minmax(0,32%) minmax(0,1fr)}.recipe-preview-stats dt{font-size:.65rem}.recipe-preview-stats dd{font-size:.88rem}.recipe-preview-copy h2{font-size:1.05rem}}
 .recipe-category-browse{margin-top:36px}
 .recipe-category-browse nav{display:flex;flex-wrap:wrap;gap:12px 20px}
 .recipe-category-browse a,.recipe-breadcrumb a{color:#047638;font-weight:700}
 .recipe-breadcrumb{margin-bottom:22px;font-size:.9rem}
-@media(max-width:650px){.recipe-category-intro{grid-template-columns:1fr;gap:16px}.recipe-category-intro img{max-width:240px;margin:auto}}
 .recipe-category .section-heading h1 img{display:block;width:min(453px,70vw);height:auto;margin:auto}
 </style></head><body>
 <header class="site-header"><div class="shell nav-wrap">
@@ -29,8 +37,14 @@
 <main><section class="section recipe-category"><div class="shell">
 <nav class="recipe-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Recipes</a> / <span aria-current="page">High Protein</span></nav>
 <div class="section-heading"><span aria-hidden="true"></span><h1><img src="../High%20Protein%20Recipes%20Title.svg" alt="High Protein Recipes" width="453" height="46"></h1><span aria-hidden="true"></span></div>
-<div class="recipe-category-intro"><img src="../high-protein-recipes-thumb.webp" alt="High-protein meal with eggs, fresh vegetables and lean protein" width="1254" height="1254" decoding="async"><p>Satisfying, protein-rich meals and snacks with practical ingredients and clear nutrition information.</p></div>
-<div class="recipe-category-empty"><h2>Recipes coming soon</h2><p>We're building this collection. Explore our free cooking tools and guides in the meantime.</p><a class="button button-guides" href="../../tools/">Explore Our Tools</a> <a class="button button-guides" href="../../guides/">Explore Our Guides</a></div>
+<p class="recipe-category-intro">Satisfying, protein-rich meals and snacks with practical ingredients and clear nutrition information.</p>
+<p class="recipe-prototype-note">Design preview — sample recipes and illustrative nutrition figures; recipe links coming soon.</p>
+<div class="recipe-preview-grid" aria-label="Recipe card design preview">
+<article class="recipe-preview-card"><div class="recipe-preview-photo" aria-hidden="true">Food photograph<br>placeholder</div><div class="recipe-preview-copy"><h2>Greek Yogurt Berry Bowl</h2><dl class="recipe-preview-stats"><div><dt>Time</dt><dd>10 min</dd></div><div><dt>Protein</dt><dd>28 g</dd></div><div><dt>Calories</dt><dd>320</dd></div></dl><span class="recipe-preview-cta" aria-hidden="true">View Recipe</span></div></article>
+<article class="recipe-preview-card"><div class="recipe-preview-photo" aria-hidden="true">Food photograph<br>placeholder</div><div class="recipe-preview-copy"><h2>Cottage Cheese Scrambled Eggs</h2><dl class="recipe-preview-stats"><div><dt>Time</dt><dd>15 min</dd></div><div><dt>Protein</dt><dd>30 g</dd></div><div><dt>Calories</dt><dd>310</dd></div></dl><span class="recipe-preview-cta" aria-hidden="true">View Recipe</span></div></article>
+<article class="recipe-preview-card"><div class="recipe-preview-photo" aria-hidden="true">Food photograph<br>placeholder</div><div class="recipe-preview-copy"><h2>Grilled Chicken Protein Bowl</h2><dl class="recipe-preview-stats"><div><dt>Time</dt><dd>35 min</dd></div><div><dt>Protein</dt><dd>45 g</dd></div><div><dt>Calories</dt><dd>490</dd></div></dl><span class="recipe-preview-cta" aria-hidden="true">View Recipe</span></div></article>
+<article class="recipe-preview-card"><div class="recipe-preview-photo" aria-hidden="true">Food photograph<br>placeholder</div><div class="recipe-preview-copy"><h2>Oven-Baked Salmon</h2><dl class="recipe-preview-stats"><div><dt>Time</dt><dd>25 min</dd></div><div><dt>Protein</dt><dd>40 g</dd></div><div><dt>Calories</dt><dd>460</dd></div></dl><span class="recipe-preview-cta" aria-hidden="true">View Recipe</span></div></article>
+</div>
 <div class="recipe-category-browse"><h2>Explore other recipe categories</h2><nav aria-label="Other recipe categories"><a href="../air-fryer/">Air Fryer</a>
 <a href="../instant-pot/">Instant Pot</a>
 <a href="../keto/">Keto</a>
