@@ -142,5 +142,18 @@
   crumb.href = back.href = '/recipes/air-fryer/';
   crumb.textContent = 'Air Fryer';
   back.textContent = '← Back to Air Fryer Recipes';
+  var product = document.querySelector('.recipe-detail-layout .af-product');
+  if (!product) return;
+  var destination = "https://www.amazon.com/dp/B091FB7KKS?maas=maas_adg_2D330773A7487B26D587B375524BCC51_afap_abs&ref_=aa_maas&tag=maas";
+  product.querySelectorAll('a.af-amazon-image, a.af-amazon-title, a.amazon-link').forEach(function (link) {
+    link.href = destination;
+    link.setAttribute('aria-label', 'View Air Fryer Cooking Times on Amazon');
+  });
+  var image = product.querySelector('.af-amazon-image img');
+  image.src = '../../../AFRY.webp';
+  image.alt = 'AKS Magnets Air Fryer Cooking Times reference magnet';
+  product.querySelector('.af-amazon-title').textContent = 'Air Fryer Cooking Times Magnet';
+  product.querySelector('h2 + p').textContent = 'Prefer a quick reference without reaching for your phone? Keep this cooking chart right on your refrigerator.';
+
 })();
 </script></body></html>
