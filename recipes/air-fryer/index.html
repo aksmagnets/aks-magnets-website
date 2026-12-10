@@ -9,27 +9,25 @@
 <style>
 .recipe-category .section-heading{margin-bottom:30px;gap:clamp(12px,2vw,24px)}
 .recipe-category .section-heading h1{margin:0;font-size:clamp(1.75rem,3.5vw,2.8rem);line-height:1.12;font-weight:900;text-align:center}
-.recipe-category-intro{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:30px;align-items:center;margin-bottom:36px}
-.recipe-category-intro img{display:block;width:100%;height:auto;border-radius:16px;background:#07ae58}
-.recipe-category-intro p{font-size:1.1rem;color:#48554b}
-.recipe-category-empty{padding:28px;border:1px solid #dce6dc;border-radius:16px;background:#f7faf6;text-align:center}
-.recipe-category-empty h2{margin-top:0}
-.recipe-category-browse{margin-top:36px}
-.recipe-category-browse nav{display:flex;flex-wrap:wrap;gap:12px 20px}
-.recipe-category-browse a,.recipe-breadcrumb a{color:#047638;font-weight:700}
-.recipe-breadcrumb{margin-bottom:22px;font-size:.9rem}
-@media(max-width:650px){.recipe-category-intro{grid-template-columns:1fr;gap:16px}.recipe-category-intro img{max-width:240px;margin:auto}}
-
 .recipe-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .recipe-preview-card{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px;padding:13px;background:#fffdf4;border:4px double #079a48;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.08);align-items:center}
 .recipe-preview-photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #cbd8c8;border-radius:4px;padding:0}
 .recipe-preview-copy{min-width:0;display:flex;flex-direction:column;gap:10px}
 .recipe-preview-copy h2{font-size:clamp(1.1rem,1.65vw,1.45rem);line-height:1.2;margin:0;color:#182b20}
 .recipe-preview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-block:1px solid #a9c3a9;padding:9px 0;text-align:center}
-.recipe-preview-stats div+div{border-left:1px solid #c1d2bd}.recipe-preview-stats dt{font-size:.72rem;color:#48554b}.recipe-preview-stats dd{margin:0;font-size:1rem;font-weight:800;color:#047638}
-.recipe-preview-cta{align-self:flex-start;background:#FEF200;color:#111;border-radius:6px;padding:8px 15px;font-size:.88rem;font-weight:800}
-.recipe-preview-card .recipe-photo-link{display:block;overflow:hidden;border-radius:4px}.recipe-preview-card .recipe-title-link{color:inherit;text-decoration:none}.recipe-preview-card a.recipe-preview-cta{text-decoration:none}.recipe-preview-card .recipe-title-link:hover{color:#047638}.recipe-preview-card a.recipe-preview-cta:hover{background:#ebdf00}.recipe-preview-card .recipe-photo-link:hover img{filter:brightness(.94)}.recipe-preview-card a:focus-visible{outline:3px solid #047638;outline-offset:3px}
-@media(max-width:850px){.recipe-preview-grid{grid-template-columns:1fr}}@media(max-width:420px){.recipe-preview-card{gap:10px;padding:9px;grid-template-columns:minmax(0,32%) minmax(0,1fr)}.recipe-preview-stats dt{font-size:.65rem}.recipe-preview-stats dd{font-size:.88rem}.recipe-preview-copy h2{font-size:1.05rem}}
+.recipe-preview-stats div+div{border-left:1px solid #c1d2bd}
+.recipe-preview-stats dt{font-size:.72rem;color:#48554b}
+.recipe-preview-stats dd{margin:0;font-size:1rem;font-weight:800;color:#047638}
+.recipe-preview-cta{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#07AE58;color:#fff;border:2px solid transparent;border-radius:10px;padding:11px 18px;font-size:1rem;font-weight:900;line-height:1.5;box-shadow:0 5px 0 #058a46;text-decoration:none;transition:background-color .18s ease,transform .18s ease,box-shadow .18s ease}.recipe-button-icon{width:22px;height:22px;flex-shrink:0;color:#FEF200;display:block}.recipe-preview-cta span{color:#fff}
+@media(max-width:850px){.recipe-preview-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.recipe-preview-card{gap:10px;padding:9px;grid-template-columns:minmax(0,32%) minmax(0,1fr)}.recipe-preview-stats dt{font-size:.65rem}.recipe-preview-stats dd{font-size:.88rem}.recipe-preview-copy h2{font-size:1.05rem}}
+.recipe-category-browse{margin-top:36px}
+.recipe-category-browse nav{display:flex;flex-wrap:wrap;gap:12px 20px}
+.recipe-category-browse a,.recipe-breadcrumb a{color:#047638;font-weight:700}
+.recipe-breadcrumb{margin-bottom:22px;font-size:.9rem}
+.recipe-category .section-heading h1 img{display:block;width:min(453px,70vw);height:auto;margin:auto}
+
+.recipe-preview-card .recipe-photo-link{position:relative;display:block;overflow:hidden;border-radius:4px;line-height:0}.recipe-preview-card .recipe-preview-photo{transition:transform .35s ease,filter .35s ease}.recipe-photo-hover{position:absolute;inset:0;pointer-events:none;background:rgba(7,174,88,0);transition:background .25s ease}.recipe-preview-card .recipe-title-link{color:inherit;text-decoration:none;transition:color .18s ease}.recipe-preview-card a.recipe-preview-cta{text-decoration:none}.recipe-preview-card a:focus-visible{outline:3px solid #07AE58;outline-offset:3px}.recipe-preview-card .recipe-photo-link:focus-visible{outline:4px solid #07AE58;outline-offset:-4px}.recipe-photo-link:focus-visible .recipe-photo-hover{background:rgba(7,174,88,.18)}.recipe-preview-card a.recipe-preview-cta:focus-visible{outline:3px solid #FEF200;outline-offset:4px}.recipe-preview-card a.recipe-preview-cta:active{transform:translateY(2px);box-shadow:0 2px 0 #047a3d}@media(hover:hover){.recipe-preview-card .recipe-photo-link:hover .recipe-preview-photo{transform:scale(1.055);filter:saturate(1.06)}.recipe-photo-link:hover .recipe-photo-hover{background:rgba(7,174,88,.18)}.recipe-preview-card .recipe-title-link:hover{color:#058e49}.recipe-preview-card a.recipe-preview-cta:hover{background:#058e49;color:#fff;transform:translateY(-3px);box-shadow:0 5px 0 #047a3d}}@media(max-width:420px){.recipe-preview-cta{padding:8px 12px;font-size:.88rem;gap:6px}.recipe-button-icon{width:18px;height:18px}}@media(prefers-reduced-motion:reduce){.recipe-preview-photo,.recipe-photo-hover,.recipe-title-link,.recipe-preview-cta{transition:none!important}.recipe-preview-card .recipe-photo-link:hover .recipe-preview-photo,.recipe-preview-card a.recipe-preview-cta:hover,.recipe-preview-card a.recipe-preview-cta:active{transform:none}}
 </style></head><body>
 <header class="site-header"><div class="shell nav-wrap">
 <a class="brand" href="../../" aria-label="AKS Magnets home"><img class="brand-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="brand-fallback">AKS MAGNETS</span></a>
@@ -38,9 +36,8 @@
 </div></header>
 <main><section class="section recipe-category"><div class="shell">
 <nav class="recipe-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Recipes</a> / <span aria-current="page">Air Fryer</span></nav>
-<div class="section-heading"><span aria-hidden="true"></span><h1>Air Fryer Recipes</h1><span aria-hidden="true"></span></div>
-<div class="recipe-category-intro"><img src="../air-fryer-recipes-thumb.webp" alt="Colourful air-fried meal with a countertop air fryer in the background" width="1254" height="1254" decoding="async"><p>Everyday air fryer meals, sides and snacks with useful temperatures, timings and preparation tips.</p></div>
-<div class="recipe-preview-grid" aria-label="Air fryer recipe collection"><article class="recipe-preview-card"><a class="recipe-photo-link" href="../high-protein/air-fryer-chicken-breast/" aria-label="Air Fryer Chicken Breast recipe"><img class="recipe-preview-photo" src="../high-protein/air-fryer-chicken-breast/air-fryer-chicken-breast.webp" alt="Sliced air fryer chicken breast with a golden paprika-seasoned crust on a muted green ceramic plate." width="1200" height="1200" decoding="async"></a><div class="recipe-preview-copy"><h2><a class="recipe-title-link" href="../high-protein/air-fryer-chicken-breast/">Air Fryer Chicken Breast</a></h2><dl class="recipe-preview-stats"><div><dt>Time</dt><dd>29 min</dd></div><div><dt>Protein</dt><dd>38 g</dd></div><div><dt>Calories</dt><dd>250</dd></div></dl><a class="recipe-preview-cta" href="../high-protein/air-fryer-chicken-breast/" aria-label="View Air Fryer Chicken Breast recipe">View Recipe</a></div></article></div>
+<div class="section-heading"><span aria-hidden="true"></span><h1><img src="../Air%20Fryer%20Recipes%20Title.svg" alt="Air Fryer Recipes" width="376" height="46"></h1><span aria-hidden="true"></span></div>
+<div class="recipe-preview-grid" aria-label="Air fryer recipe collection"><article class="recipe-preview-card"><a class="recipe-photo-link" href="../high-protein/air-fryer-chicken-breast/" aria-label="Air Fryer Chicken Breast recipe"><img class="recipe-preview-photo" src="../high-protein/air-fryer-chicken-breast/air-fryer-chicken-breast.webp" alt="Sliced air fryer chicken breast with a golden paprika-seasoned crust on a muted green ceramic plate." width="1200" height="1200" decoding="async"><span class="recipe-photo-hover" aria-hidden="true"></span></a><div class="recipe-preview-copy"><h2><a class="recipe-title-link" href="../high-protein/air-fryer-chicken-breast/">Air Fryer Chicken Breast</a></h2><dl class="recipe-preview-stats"><div><dt>Time</dt><dd>29 min</dd></div><div><dt>Protein</dt><dd>38 g</dd></div><div><dt>Calories</dt><dd>250</dd></div></dl><a class="recipe-preview-cta" href="../high-protein/air-fryer-chicken-breast/" aria-label="View Air Fryer Chicken Breast recipe"><svg class="recipe-button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14M6 9h3M6 13h3M15 9h3M15 13h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>View Recipe</span></a></div></article></div>
 <div class="recipe-category-browse"><h2>Explore other recipe categories</h2><nav aria-label="Other recipe categories"><a href="../high-protein/">High Protein</a>
 <a href="../instant-pot/">Instant Pot</a>
 <a href="../keto/">Keto</a>
