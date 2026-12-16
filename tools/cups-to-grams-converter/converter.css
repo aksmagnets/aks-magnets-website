@@ -1,1 +1,21 @@
 .ctg-page .ctg-panel{margin-top:12px}.ctg-page .ctg-panel h2{margin:0 0 18px}.ctg-modes,.ctg-fractions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.ctg-modes button,.ctg-fractions button{font:700 1rem Arial,Helvetica,sans-serif;background:white;border:1px solid #b9cdbf;color:#23442d;border-radius:9px;cursor:pointer;padding:11px 14px;min-height:44px}.ctg-modes button{flex:1 1 150px}.ctg-modes button[aria-pressed=true]{background:#087b3e;border-color:#087b3e;color:#fff}.ctg-modes button:focus-visible,.ctg-fractions button:focus-visible,.ctg-reset:focus-visible{outline:3px solid #07ae58;outline-offset:3px}.ctg-fractions[hidden]{display:none}.ctg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.ctg-wide{grid-column:1/-1}.ctg-page .aft-field input,.ctg-page .aft-field select{box-sizing:border-box}.ctg-count{margin:7px 0 0;color:#526158;font-size:.85rem}.ctg-fractions{margin:12px 0 20px}.ctg-result-box{padding:22px 14px;background:#fff;border:1px solid #dbe8de;border-radius:13px;text-align:center;overflow-wrap:anywhere}.ctg-result-label{font-weight:700;color:#526158;margin:0 0 5px}.ctg-result{display:block;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.15;color:#087b3e;font-variant-numeric:tabular-nums}.ctg-detail{margin:10px 0 0;color:#304b38}.ctg-source{margin:6px 0 0;font-size:.82rem;color:#526158}.ctg-reset{display:block;margin:16px auto 0}.ctg-page .ctg-note{font-size:.9rem;line-height:1.65;color:#465247;margin:20px 0}.ctg-note a{color:#087b3e;font-weight:700}.ctg-page .aft-sidebar{margin-top:12px}@media(max-width:650px){.ctg-grid{grid-template-columns:1fr}.ctg-page .ctg-panel{margin-top:0}.ctg-fractions button{flex:1 0 42px;padding:9px}.ctg-page .aft-sidebar{margin-top:0}}
+/* Static US cup reference */
+.ctg-chart{margin:20px 0;border:1px solid #b9cdbf;border-radius:12px;background:white;color:#23442d;scroll-margin-top:110px}
+.ctg-chart summary{cursor:pointer;font-weight:700;padding:15px;color:#075f32}
+.ctg-chart[open] summary{border-bottom:1px solid #dbe8de}
+.ctg-chart p{margin:14px 15px;line-height:1.5}
+.ctg-chart nav{display:flex;flex-wrap:wrap;gap:5px;margin:0 15px 15px}
+.ctg-chart a{color:#075f32;font-weight:700}
+.ctg-chart nav a{display:grid;place-items:center;width:2.5rem;min-height:2.5rem;border-radius:6px;background:#edf7ef;text-decoration:none}
+.ctg-chart nav a:hover{background:#d4efdb}
+.ctg-chart :focus-visible{outline:3px solid #087b3e;outline-offset:2px}
+.ctg-chart table{border-collapse:collapse;width:100%;table-layout:fixed;color:#1d3224}
+.ctg-chart caption{font-weight:700;text-align:left;padding:10px 14px}
+.ctg-chart th,.ctg-chart td{text-align:left;padding:10px 14px;overflow-wrap:anywhere}
+.ctg-chart thead{background:#087b3e;color:white}
+.ctg-chart thead th:last-child,.ctg-chart td{text-align:right;width:6rem;font-variant-numeric:tabular-nums}
+.ctg-chart tbody th{font-weight:400}
+.ctg-chart tbody tr:nth-child(even){background:#f3f8f4}
+.ctg-chart tr[id]{scroll-margin-top:110px}
+.ctg-chart tbody tr:target{background:#fff8b4}
+.ctg-chart .ctg-back{display:inline-block;padding:15px}
