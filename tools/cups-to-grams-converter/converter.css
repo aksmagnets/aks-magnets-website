@@ -19,3 +19,14 @@
 .ctg-chart tr[id]{scroll-margin-top:110px}
 .ctg-chart tbody tr:target{background:#fff8b4}
 .ctg-chart .ctg-back{display:inline-block;padding:15px}
+
+/* Share a single conversion. */
+.ctg-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;margin-top:16px}
+.ctg-actions .ctg-reset{margin:0;min-height:44px}
+#ctg-copy{padding:11px 16px;min-height:44px;border:0;border-radius:9px;background:#087b3e;color:white;font:700 1rem Arial,Helvetica,sans-serif;cursor:pointer}
+#ctg-copy:hover:enabled{background:#075f32}
+#ctg-copy:disabled{background:#526158;cursor:default}
+#ctg-copy:focus-visible,#ctg-link:focus-visible{outline:3px solid #087b3e;outline-offset:3px}
+#ctg-feedback{text-align:center;font-size:.95rem;margin:8px 0 0;color:#304b38}
+#ctg-feedback:empty{margin:0}
+#ctg-link{width:100%;min-width:0;padding:10px;border:1px solid #526158;border-radius:6px;font-size:1rem;margin-top:8px}
