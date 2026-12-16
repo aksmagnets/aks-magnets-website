@@ -20,3 +20,15 @@
 .ipt-page .ipt-endive-peas{display:block;flex:none;width:72px;height:72px;background-image:url("assets/endive-peas-hd.svg?v=1");background-repeat:no-repeat;background-size:200% 100%}.ipt-page .ipt-endive-peas-0{background-position:0% 0%}.ipt-page .ipt-endive-peas-1{background-position:100% 0%}.ipt-page .ipt-potato-clean{clip-path:inset(0 5% 0 0)}@media(max-width:650px){.ipt-page .ipt-endive-peas{width:64px;height:64px}}
 
 .ipt-page .ipt-beef-fix{display:block;flex:none;width:72px;height:72px;background-image:url("assets/beef-corrections-hd.svg?v=1");background-repeat:no-repeat;background-size:400% 100%}.ipt-page .ipt-beef-fix-0{background-position:0% 0%}.ipt-page .ipt-beef-fix-1{background-position:33.333333333333336% 0%}.ipt-page .ipt-beef-fix-2{background-position:66.66666666666667% 0%}.ipt-page .ipt-beef-fix-3{background-position:100% 0%}@media(max-width:650px){.ipt-page .ipt-beef-fix{width:64px;height:64px}}
+
+/* Share one preparation below its notes and time reference. */
+#ipt-heading{scroll-margin-top:114px}
+#ipt-results .aft-result-card{display:flex;flex-direction:column;overflow-wrap:anywhere}
+#ipt-results .ipt-source{align-self:flex-start}
+.ipt-share{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.ipt-copy{background:white;border:1px solid #087b3e;border-radius:9px;color:#075f32;cursor:pointer;font:700 .92rem Arial,Helvetica,sans-serif;min-height:44px;padding:10px 14px}
+.ipt-copy:hover{background:#edf8ef}
+.ipt-copy:focus-visible,.ipt-copy-link:focus-visible{outline:3px solid #087b3e;outline-offset:3px}
+.ipt-copy-status{font-size:.89rem;color:#304b38}
+.ipt-copy-status:empty{display:none}
+.ipt-copy-link{min-width:0;width:100%;padding:10px;border:1px solid #526158;border-radius:6px;font-size:1rem}

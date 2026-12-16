@@ -1,6 +1,127 @@
-(()=>{"use strict";const $=id=>document.getElementById(id),data=window.AKS_IPT_DATA,sources=window.AKS_IPT_SOURCES;const search=$("ipt-search"),category=$("ipt-category"),prep=$("ipt-prep"),grid=$("ipt-results"),clear=$("ipt-clear");const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();const state=e=>e.prep.startsWith("Frozen")?"Frozen":e.prep.startsWith("Fresh")||e.prep.includes("thawed")?"Fresh / thawed":e.prep.startsWith("Soaked")?"Soaked":e.prep.startsWith("Dry")?"Dry / unsoaked":"Other";for(const c of [...new Set(data.map(e=>e.category))].sort()){const o=el("option","",c);o.value=c;category.append(o);}function card(e){const c=el("article","aft-result-card");const heading=el("div","aft-beef-heading ipt-food-heading"),labels=el("div","aft-beef-heading-text");labels.append(el("span","aft-result-category",e.category),el("h3","aft-result-name",e.food),el("p","ipt-preparation",e.prep));let art=window.AKS_IPT_ART[e.food];const beefFix={"Beef stew meat":0,"Beef":1,"Beef shank":2,"Oxtail":3};if(e.category==="Beef"&&Object.hasOwn(beefFix,e.food))art=["beeffix",beefFix[e.food]];if(e.category==="Vegetables"&&e.food==="Endive")art=["endivepeas",0];if(e.category==="Vegetables"&&e.food==="Peas")art=["endivepeas",1];const vegFix={"Artichoke":0,"Butternut squash":1,"Celery":2,"Escarole":3,"Green peas":4,"Leafy greens":5,"Leeks":6,"Pumpkin":7,"Spinach":8,"Wax beans":9};if(e.category==="Vegetables"&&Object.hasOwn(vegFix,e.food))art=["vegfix",vegFix[e.food]];const fruitFix={"Apples":0,"Apricots":1,"Peaches":2,"Pears":3,"Plums":4,"Raisins":5};if(e.category==="Fruit"&&Object.hasOwn(fruitFix,e.food))art=["fruitfix",fruitFix[e.food]];const vealFix={"Veal chops":0,"Veal roast":1};if(e.category==="Other meats"&&Object.hasOwn(vealFix,e.food))art=["vealfix",vealFix[e.food]];const lambFix={"Lamb":0,"Lamb leg":1,"Lamb stew meat":2};if(e.category==="Pork & lamb"&&Object.hasOwn(lambFix,e.food))art=["lambfix",lambFix[e.food]];if(e.category==="Poultry"&&e.food==="Cornish hen")art=["poultryfix",0];if(e.category==="Poultry"&&e.food==="Turkey drumsticks")art=["poultryfix",1];if(e.category==="Beef"&&e.food==="Beef ribs")art=["ribs",0];const seafoodFix={"Crab":0,"Shrimp / prawns":1,"Whole fish":2};if(e.category==="Seafood"&&Object.hasOwn(seafoodFix,e.food))art=["seafood",seafoodFix[e.food]];if(e.food==="Potatoes"&&/cubed/i.test(e.prep))art=["potatoclean",0];if(e.food==="Sweet potato"&&/cubed/i.test(e.prep))art=["food",20];if(e.food==="Beets"&&/whole/i.test(e.prep))art=["last",27];if(e.food==="Bell pepper"&&/pieces/i.test(e.prep))art=["vegetable",8];if(e.food==="Turkey breast"&&/bone-in/i.test(e.prep))art=["poultry",5];if(art){const [kind,index]=art;const photo=el("span",kind==="beeffix"?"ipt-beef-fix ipt-beef-fix-"+index:kind==="potatoclean"?"aft-vegetable-photo aft-vegetable-photo-10 ipt-potato-clean":kind==="endivepeas"?"ipt-endive-peas ipt-endive-peas-"+index:kind==="vegfix"?"ipt-veg-fix ipt-veg-fix-"+index:kind==="fruitfix"?"ipt-fruit-fix ipt-fruit-fix-"+index:kind==="vealfix"?"ipt-veal-fix ipt-veal-fix-"+index:kind==="lambfix"?"ipt-lamb-fix ipt-lamb-fix-"+index:kind==="poultryfix"?"ipt-poultry-fix ipt-poultry-fix-"+index:kind==="ribs"?"ipt-ribs-photo":kind==="seafood"?"ipt-seafood-photo ipt-seafood-photo-"+index:kind==="new"?"ipt-food-photo":"aft-"+kind+"-photo aft-"+kind+"-photo-"+index);photo.setAttribute("aria-hidden","true");if(kind==="new"){const {cols,rows}=window.AKS_IPT_ART_GRID;photo.style.backgroundPosition=(index%cols)*100/(cols-1)+"% "+Math.floor(index/cols)*100/(rows-1)+"%";}heading.append(labels,photo);}else heading.append(labels);c.append(heading);const stats=el("div","aft-result-stats");for(const [label,value] of [["Cook time",e.time.includes("/")?e.time:e.time+" min"],["Pressure",e.pressure]]){const stat=el("div","aft-stat");stat.append(el("span","aft-stat-label",label),el("span","aft-stat-value",value));stats.append(stat);}c.append(stats,el("p","ipt-release","Release: "+e.release),el("p","aft-result-note",e.note));const a=el("a","ipt-source","Time reference ↗");a.href=sources[e.source];a.target="_blank";a.rel="noopener noreferrer";c.append(a);return c;}function render(){const active=!!(search.value.trim()||category.value||prep.value),words=norm(search.value).split(" ").filter(Boolean);const rows=active?data.filter(e=>(!category.value||e.category===category.value)&&(!prep.value||state(e)===prep.value)&&words.every(w=>norm([e.food,e.prep,e.category,e.aliases].join(" ")).includes(w))).sort((a,b)=>a.food.localeCompare(b.food)||a.prep.localeCompare(b.prep)):[];grid.replaceChildren(...rows.map(card));$("ipt-heading").hidden=!active;$("ipt-count").textContent=rows.length+" matching entries";$("ipt-empty").hidden=active&&rows.length>0;
-const excludedBean = /\b(kidneys?|lima|cannellini|butter beans?)\b/.test(norm(search.value));
-$("ipt-empty-text").textContent = !active ? "Search for a food or choose a category."
-  : excludedBean && !rows.length ? "We omit general times for dry kidney, cannellini and lima beans. See the bean preparation guidance below."
-  : "No matches. Try another food or clear your filters.";
-$("ipt-safety").hidden=!active||!rows.length;clear.hidden=!active;}search.addEventListener("input",render);category.addEventListener("change",render);prep.addEventListener("change",render);clear.addEventListener("click",()=>{search.value="";category.value="";prep.value="";render();search.focus();});render();})();
+(()=>{"use strict";const $=id=>document.getElementById(id),data=window.AKS_IPT_DATA,sources=window.AKS_IPT_SOURCES;const search=$("ipt-search"),category=$("ipt-category"),prep=$("ipt-prep"),grid=$("ipt-results"),clear=$("ipt-clear");const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();const state=e=>e.prep.startsWith("Frozen")?"Frozen":e.prep.startsWith("Fresh")||e.prep.includes("thawed")?"Fresh / thawed":e.prep.startsWith("Soaked")?"Soaked":e.prep.startsWith("Dry")?"Dry / unsoaked":"Other";for(const c of [...new Set(data.map(e=>e.category))].sort()){const o=el("option","",c);o.value=c;category.append(o);}
+const base = document.querySelector('link[rel="canonical"]').href;
+const keyFor = e => norm([e.category, e.food, e.prep].join(" ")).replace(/ /g, "-");
+const entries = new Map();
+for (const e of data) {
+  const key = keyFor(e);
+  // Never pick between two preparations that have the same key.
+  entries.set(key, entries.has(key) ? null : e);
+}
+
+function addCopyControl(article, e) {
+  const key = keyFor(e);
+  if (entries.get(key) !== e) return;
+  const link = base + "#food=" + key;
+  const description = [e.food, e.prep].join(", ");
+  const group = el("div", "ipt-share");
+  const copy = el("button", "ipt-copy", "Copy result link");
+  copy.type = "button";
+  copy.setAttribute("aria-label", "Copy result link for " + description);
+  const status = el("span", "ipt-copy-status");
+  status.setAttribute("role", "status");
+  group.append(copy, status);
+  article.append(group);
+
+  let field;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      if (field) field.hidden = true;
+      status.textContent = "Link copied.";
+    } catch {
+      if (!article.isConnected) return;
+      if (!field) {
+        field = el("input", "ipt-copy-link");
+        field.type = "text";
+        field.readOnly = true;
+        field.setAttribute("aria-label", "Result link for " + description);
+        field.value = link;
+        group.append(field);
+      }
+      field.hidden = false;
+      status.textContent = "Select and copy the link below.";
+      field.focus();
+      field.select();
+    }
+  });
+}
+
+function card(e){const c=el("article","aft-result-card");const heading=el("div","aft-beef-heading ipt-food-heading"),labels=el("div","aft-beef-heading-text");labels.append(el("span","aft-result-category",e.category),el("h3","aft-result-name",e.food),el("p","ipt-preparation",e.prep));let art=window.AKS_IPT_ART[e.food];const beefFix={"Beef stew meat":0,"Beef":1,"Beef shank":2,"Oxtail":3};if(e.category==="Beef"&&Object.hasOwn(beefFix,e.food))art=["beeffix",beefFix[e.food]];if(e.category==="Vegetables"&&e.food==="Endive")art=["endivepeas",0];if(e.category==="Vegetables"&&e.food==="Peas")art=["endivepeas",1];const vegFix={"Artichoke":0,"Butternut squash":1,"Celery":2,"Escarole":3,"Green peas":4,"Leafy greens":5,"Leeks":6,"Pumpkin":7,"Spinach":8,"Wax beans":9};if(e.category==="Vegetables"&&Object.hasOwn(vegFix,e.food))art=["vegfix",vegFix[e.food]];const fruitFix={"Apples":0,"Apricots":1,"Peaches":2,"Pears":3,"Plums":4,"Raisins":5};if(e.category==="Fruit"&&Object.hasOwn(fruitFix,e.food))art=["fruitfix",fruitFix[e.food]];const vealFix={"Veal chops":0,"Veal roast":1};if(e.category==="Other meats"&&Object.hasOwn(vealFix,e.food))art=["vealfix",vealFix[e.food]];const lambFix={"Lamb":0,"Lamb leg":1,"Lamb stew meat":2};if(e.category==="Pork & lamb"&&Object.hasOwn(lambFix,e.food))art=["lambfix",lambFix[e.food]];if(e.category==="Poultry"&&e.food==="Cornish hen")art=["poultryfix",0];if(e.category==="Poultry"&&e.food==="Turkey drumsticks")art=["poultryfix",1];if(e.category==="Beef"&&e.food==="Beef ribs")art=["ribs",0];const seafoodFix={"Crab":0,"Shrimp / prawns":1,"Whole fish":2};if(e.category==="Seafood"&&Object.hasOwn(seafoodFix,e.food))art=["seafood",seafoodFix[e.food]];if(e.food==="Potatoes"&&/cubed/i.test(e.prep))art=["potatoclean",0];if(e.food==="Sweet potato"&&/cubed/i.test(e.prep))art=["food",20];if(e.food==="Beets"&&/whole/i.test(e.prep))art=["last",27];if(e.food==="Bell pepper"&&/pieces/i.test(e.prep))art=["vegetable",8];if(e.food==="Turkey breast"&&/bone-in/i.test(e.prep))art=["poultry",5];if(art){const [kind,index]=art;const photo=el("span",kind==="beeffix"?"ipt-beef-fix ipt-beef-fix-"+index:kind==="potatoclean"?"aft-vegetable-photo aft-vegetable-photo-10 ipt-potato-clean":kind==="endivepeas"?"ipt-endive-peas ipt-endive-peas-"+index:kind==="vegfix"?"ipt-veg-fix ipt-veg-fix-"+index:kind==="fruitfix"?"ipt-fruit-fix ipt-fruit-fix-"+index:kind==="vealfix"?"ipt-veal-fix ipt-veal-fix-"+index:kind==="lambfix"?"ipt-lamb-fix ipt-lamb-fix-"+index:kind==="poultryfix"?"ipt-poultry-fix ipt-poultry-fix-"+index:kind==="ribs"?"ipt-ribs-photo":kind==="seafood"?"ipt-seafood-photo ipt-seafood-photo-"+index:kind==="new"?"ipt-food-photo":"aft-"+kind+"-photo aft-"+kind+"-photo-"+index);photo.setAttribute("aria-hidden","true");if(kind==="new"){const {cols,rows}=window.AKS_IPT_ART_GRID;photo.style.backgroundPosition=(index%cols)*100/(cols-1)+"% "+Math.floor(index/cols)*100/(rows-1)+"%";}heading.append(labels,photo);}else heading.append(labels);c.append(heading);const stats=el("div","aft-result-stats");for(const [label,value] of [["Cook time",e.time.includes("/")?e.time:e.time+" min"],["Pressure",e.pressure]]){const stat=el("div","aft-stat");stat.append(el("span","aft-stat-label",label),el("span","aft-stat-value",value));stats.append(stat);}c.append(stats,el("p","ipt-release","Release: "+e.release),el("p","aft-result-note",e.note));const a=el("a","ipt-source","Time reference ↗");a.href=sources[e.source];a.target="_blank";a.rel="noopener noreferrer";c.append(a);
+  addCopyControl(c, e);
+  return c;
+}
+
+const heading = $("ipt-heading");
+const empty = $("ipt-empty");
+const message = $("ipt-empty-text");
+let hasSharedView = false;
+
+function render(shared = null, invalid = false) {
+  const active = Boolean(shared || invalid || search.value.trim() || category.value || prep.value);
+  const words = norm(search.value).split(" ").filter(Boolean);
+  let rows = [];
+  if (shared) {
+    rows = [shared];
+  } else if (active && !invalid) {
+    rows = data.filter(e =>
+      (!category.value || e.category === category.value) &&
+      (!prep.value || state(e) === prep.value) &&
+      words.every(w => norm([e.food, e.prep, e.category, e.aliases].join(" ")).includes(w))
+    ).sort((a,b) => a.food.localeCompare(b.food) || a.prep.localeCompare(b.prep));
+  }
+  grid.replaceChildren(...rows.map(card));
+  heading.hidden = !active;
+  $("ipt-count").textContent = shared ? "Shared result" : rows.length + (rows.length === 1 ? " matching entry" : " matching entries");
+  empty.hidden = rows.length > 0;
+  const excludedBean = /\b(kidneys?|lima|cannellini|butter beans?)\b/.test(norm(search.value));
+  message.textContent = invalid ? "This result link is unavailable. Search above and check the preparation."
+    : !active ? "Search for a food or choose a category."
+    : excludedBean && !rows.length ? "We omit general times for dry kidney, cannellini and lima beans. See the bean preparation guidance below."
+    : "No matches. Try another food or clear your filters.";
+  $("ipt-safety").hidden = !rows.length;
+  clear.hidden = !active;
+}
+
+function filterChanged() {
+  hasSharedView = false;
+  if (location.hash.startsWith("#food=")) {
+    try {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    } catch { /* Filtering still works if the browser restricts history changes. */ }
+  }
+  render();
+}
+
+function restore() {
+  // Chart anchors stay native. Only a recognized key may select an entry.
+  const hash = location.hash;
+  if (!hash.startsWith("#food=")) {
+    if (!hash && hasSharedView) {
+      search.value = "";
+      filterChanged();
+    }
+    return;
+  }
+  const entry = hash.length <= 256 && entries.get(hash.slice(6));
+  hasSharedView = true;
+  category.value = "";
+  prep.value = "";
+  search.value = entry ? entry.food : "";
+  render(entry, !entry);
+  heading.scrollIntoView({block:"start"});
+}
+
+search.addEventListener("input", filterChanged);
+category.addEventListener("change", filterChanged);
+prep.addEventListener("change", filterChanged);
+clear.addEventListener("click", () => {
+  search.value = "";
+  category.value = "";
+  prep.value = "";
+  filterChanged();
+  search.focus();
+});
+window.addEventListener("hashchange", restore);
+if (location.hash.startsWith("#food=")) restore();
+else render();
+})();
