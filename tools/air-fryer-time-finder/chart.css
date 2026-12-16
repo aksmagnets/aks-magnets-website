@@ -21,3 +21,14 @@
   .air-chart th,.air-chart td{padding:10px 8px}
   .air-chart th:last-child,.air-chart td{width:36%}
 }
+
+/* Keep sharing controls aligned below the full preparation and safety notes. */
+#aft-results-heading{scroll-margin-top:114px}
+#aft-results .aft-result-card{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.aft-share{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.aft-copy{background:white;border:1px solid #087b3e;border-radius:9px;color:#075f32;cursor:pointer;font:700 .92rem Arial,Helvetica,sans-serif;min-height:44px;padding:10px 14px}
+.aft-copy:hover{background:#edf8ef}
+.aft-copy:focus-visible,.aft-copy-link:focus-visible{outline:3px solid #087b3e;outline-offset:3px}
+.aft-copy-status{font-size:.89rem;color:#304b38}
+.aft-copy-status:empty{display:none}
+.aft-copy-link{min-width:0;width:100%;padding:10px;border:1px solid #526158;border-radius:6px;font-size:1rem}
