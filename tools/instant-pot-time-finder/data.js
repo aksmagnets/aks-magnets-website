@@ -1,4 +1,4 @@
-window.AKS_IPT_SOURCES={"benelux":"https://www.instantpot.nl/en/blog-en/how-to-use/instant-pot-kooktijden-hoge-druk-de-en/","official":"https://instantpot.com/pages/cooking-time-tables","extension":"https://www.accessibility.extension.msstate.edu/publications/nutrition-and-wellness-electric-pressure-cookers","eggs":"https://instantpot.com/blogs/recipes/the-perfect-hard-boiled-eggs"};
+window.AKS_IPT_SOURCES={"duo":"https://instantpot.com/collections/multi-cookers/products/instant-pot-duo-6qt-multi-use-pressure-cooker","benelux":"https://www.instantpot.nl/en/blog-en/how-to-use/instant-pot-kooktijden-hoge-druk-de-en/","official":"https://instantpot.com/pages/cooking-time-tables","extension":"https://www.accessibility.extension.msstate.edu/publications/nutrition-and-wellness-electric-pressure-cookers","eggs":"https://instantpot.com/blogs/recipes/the-perfect-hard-boiled-eggs"};
 window.AKS_IPT_DATA=[
   {
     "category": "Vegetables",
@@ -1756,8 +1756,8 @@ window.AKS_IPT_DATA=[
     "time": "5–8",
     "pressure": "High",
     "release": "Full natural release",
-    "source": "official",
-    "note": "Starting time only; verify internal temperature with a thermometer. 165°F (74°C).",
+    "source": "duo",
+    "note": "For 1 lb of thawed boneless breast. Follow your model’s minimum liquid requirement. Check for 165°F (74°C) with a thermometer.",
     "aliases": ""
   },
   {
