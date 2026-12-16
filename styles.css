@@ -1186,3 +1186,6 @@ body{font-family:Arial,Helvetica,sans-serif}
 .af-product .af-amazon-image:focus-visible .af-amazon-overlay{background:rgba(7,174,88,.18)}
 .af-product .af-amazon-title:focus-visible{color:#058e49}
 @media(prefers-reduced-motion:reduce){.af-product .af-amazon-image img,.af-product .af-amazon-overlay,.af-product .af-amazon-title{transition:none}.af-product .af-amazon-image:hover img{transform:none}}
+
+/* Product footers use level-two headings directly after the product title. */
+.footer-grid h2{color:var(--yellow);font-size:1.17em;margin-block:1em}
