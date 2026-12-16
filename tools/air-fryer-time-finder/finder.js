@@ -173,6 +173,54 @@
     if (/steak bites/.test(name)) return 7;
     return 2; // New York strip photo represents other whole steaks.
   }
+  // Use preparation as well as name: e.g. two tuna steaks have different thicknesses.
+  // Never accept cooking instructions or temperatures from the incoming URL.
+  const base = document.querySelector('link[rel="canonical"]').href;
+  const byKey = new Map();
+  for (const food of indexed) {
+    food.key = normalize([food.category, headingFor(food), food.portion].join(" ")).replace(/ /g, "-");
+    // Fail closed on a future collision rather than silently selecting the wrong food.
+    byKey.set(food.key, byKey.has(food.key) ? null : food);
+  }
+  const fragmentFor = food => "#food=" + food.key + "&unit=" + units.value;
+  let shared = null;
+  let invalidLink = false;
+
+  function addCopyControl(article, food) {
+    if (byKey.get(food.key) !== food) return;
+    const group = make("div", "aft-share");
+    const button = make("button", "aft-copy", "Copy result link");
+    const description = headingFor(food) + ", " + food.portion;
+    button.type = "button";
+    button.setAttribute("aria-label", "Copy result link for " + description);
+    const status = make("span", "aft-copy-status");
+    status.setAttribute("role", "status");
+    group.append(button, status);
+    article.append(group);
+    button.addEventListener("click", async () => {
+      const link = base + fragmentFor(food);
+      try {
+        await navigator.clipboard.writeText(link);
+        status.textContent = "Link copied.";
+        group.querySelector("input")?.remove();
+      } catch {
+        if (!article.isConnected) return;
+        let input = group.querySelector("input");
+        if (!input) {
+          input = make("input", "aft-copy-link");
+          input.type = "text";
+          input.readOnly = true;
+          input.setAttribute("aria-label", "Result link for " + description);
+          group.append(input);
+        }
+        input.value = link;
+        status.textContent = "Select and copy the link below.";
+        input.focus();
+        input.select();
+      }
+    });
+  }
+
   function makeCard(food) {
     const article = make("article", "aft-result-card");
     const atlasIndex = food.category === "Beef" ? null : foodPhotoIndex(food);
@@ -241,6 +289,7 @@
       article.append(model);
     }
     if (food.note) article.append(make("p", "aft-result-note", food.note));
+    addCopyControl(article, food);
     return article;
   }
   let visibleLimit = 32;
@@ -259,14 +308,27 @@
   function render() {
     const query = search.value.trim();
     const selectedCategory = category.value;
-    const active = Boolean(query || selectedCategory);
+    const active = Boolean(shared || invalidLink || query || selectedCategory);
     results.replaceChildren();
     heading.hidden = !active;
     emptyState.hidden = active;
-    safety.hidden = !active;
+    safety.hidden = !active || invalidLink;
     clear.hidden = !active;
     moreWrapper.hidden = true;
     if (!active) return;
+    if (invalidLink) {
+      count.textContent = "0 matches";
+      const message = make("div", "aft-empty");
+      message.append(make("h3", "", "This result link is unavailable"),
+        make("p", "", "Search for your food above and check the preparation and portion."));
+      results.append(message);
+      return;
+    }
+    if (shared) {
+      count.textContent = "Shared result";
+      results.append(makeCard(shared));
+      return;
+    }
     const filtered = indexed.filter(food => (!selectedCategory || food.category === selectedCategory) && matches(food, query));
     const q = normalize(query);
     if (q) filtered.sort((a,b) => {
@@ -292,12 +354,51 @@
       loadMore.textContent = "Show more matches (" + (filtered.length - visibleLimit) + " remaining)";
     }
   }
-  function filterChanged() { visibleLimit = 32; render(); }
+  function replaceFragment(hash) {
+    try {
+      history.replaceState(history.state, "", location.pathname + location.search + hash);
+    } catch { /* Keep local controls working if history changes are restricted. */ }
+  }
+  function filterChanged() {
+    if (location.hash.startsWith("#food=")) replaceFragment("");
+    shared = null;
+    invalidLink = false;
+    visibleLimit = 32;
+    render();
+  }
+  function restoreLink() {
+    const hash = location.hash;
+    if (!hash.startsWith("#food=")) {
+      if (!hash && (shared || invalidLink)) {
+        search.value = "";
+        category.value = "";
+        filterChanged();
+      }
+      return;
+    }
+    const match = hash.length <= 512 && /^#food=([a-z0-9-]+)&unit=([FC])$/.exec(hash);
+    shared = (match && byKey.get(match[1])) || null;
+    invalidLink = !shared;
+    search.value = shared ? headingFor(shared) : "";
+    category.value = "";
+    if (shared) units.value = match[2];
+    visibleLimit = 32;
+    render();
+    heading.scrollIntoView({block:"start"});
+  }
   search.addEventListener("input", filterChanged);
   category.addEventListener("change", filterChanged);
-  units.addEventListener("change", render);
-  clear.addEventListener("click", () => {
-    search.value = ""; category.value = ""; visibleLimit = 32; render(); search.focus();
+  units.addEventListener("change", () => {
+    if (shared) replaceFragment(fragmentFor(shared));
+    render();
   });
-  render();
+  clear.addEventListener("click", () => {
+    search.value = "";
+    category.value = "";
+    filterChanged();
+    search.focus();
+  });
+  window.addEventListener("hashchange", restoreLink);
+  if (location.hash.startsWith("#food=")) restoreLink();
+  else render();
 })();
