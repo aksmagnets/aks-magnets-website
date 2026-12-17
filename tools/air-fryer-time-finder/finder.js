@@ -366,6 +366,59 @@
     });
     empty.append(button);
   }
+  // Only match whole recipe titles or curated phrases. Never derive a URL from input.
+  const recipes = new Map();
+  const recipeKey = text => normalizeForSearch(text).split(" ").map(stem).join(" ");
+  for (const [title, path, ...phrases] of [
+    ["Air Fryer Brussels Sprouts", "air-fryer/air-fryer-brussels-sprouts/", "brussel sprouts"],
+    ["Air Fryer Chicken Tenders", "air-fryer/air-fryer-chicken-tenders/"],
+    ["Air Fryer Chicken Thighs", "air-fryer/air-fryer-chicken-thighs/"],
+    ["Air Fryer Chicken Wings", "air-fryer/air-fryer-chicken-wings/"],
+    ["Air Fryer Crispy Broccoli", "air-fryer/air-fryer-crispy-broccoli/", "broccoli"],
+    ["Air Fryer Crispy Potatoes", "air-fryer/air-fryer-crispy-potatoes/"],
+    ["Air Fryer Crispy Tofu", "air-fryer/air-fryer-crispy-tofu/", "tofu"],
+    ["Air Fryer French Fries", "air-fryer/air-fryer-french-fries/", "homemade french fries", "homemade fries"],
+    ["Air Fryer Garlic Shrimp", "air-fryer/air-fryer-garlic-shrimp/", "shrimp", "garlic prawns"],
+    ["Air Fryer Pork Chops", "air-fryer/air-fryer-pork-chops/"],
+    ["Air Fryer Salmon", "air-fryer/air-fryer-salmon/"],
+    ["Air Fryer Chicken Breast", "high-protein/air-fryer-chicken-breast/"],
+    ["Almond-Crusted Cod", "keto-air-fryer/almond-crusted-cod/", "almond crusted fish"],
+    ["Cheddar Almond Flour Biscuits", "keto-air-fryer/cheddar-almond-flour-biscuits/", "almond flour biscuits"],
+    ["Cheddar Jalapeño Poppers", "keto-air-fryer/cheddar-jalapeno-poppers/", "jalapeno poppers", "homemade jalapeno poppers", "fresh jalapeno poppers"],
+    ["Chicken Parmesan", "keto-air-fryer/chicken-parmesan/", "chicken parm"],
+    ["Garlic Butter Roasted Radishes", "keto-air-fryer/garlic-butter-roasted-radishes/", "roasted radishes"],
+    ["Garlic Herb Pork Tenderloin", "keto-air-fryer/garlic-herb-pork-tenderloin/", "garlic pork tenderloin"],
+    ["Greek Turkey Burgers", "keto-air-fryer/greek-turkey-burgers/", "turkey burgers"],
+    ["Italian Beef Meatballs", "keto-air-fryer/italian-beef-meatballs/", "beef meatballs"],
+    ["Mini Lemon Cheesecakes", "keto-air-fryer/mini-lemon-cheesecakes/", "lemon cheesecakes"],
+    ["Parmesan Zucchini Fries", "keto-air-fryer/parmesan-zucchini-fries/", "zucchini fries", "courgette fries"],
+    ["Philly Cheesesteak Stuffed Peppers", "keto-air-fryer/philly-cheesesteak-stuffed-peppers/", "stuffed peppers"],
+    ["Prosciutto-Wrapped Asparagus", "keto-air-fryer/prosciutto-wrapped-asparagus/", "prosciutto asparagus"],
+    ["Air Fryer Banana Peanut Butter Baked Oats", "vegan-air-fryer/air-fryer-banana-peanut-butter-baked-oats/", "baked oats", "banana baked oats"],
+    ["Air Fryer Buffalo Cauliflower Bites", "vegan-air-fryer/air-fryer-buffalo-cauliflower-bites/", "buffalo cauliflower", "cauliflower bites"],
+    ["Air Fryer Caramelized Cinnamon Pineapple", "vegan-air-fryer/air-fryer-caramelized-cinnamon-pineapple/", "pineapple", "cinnamon pineapple"],
+    ["Air Fryer Chili Lime Corn on the Cob", "vegan-air-fryer/air-fryer-chili-lime-corn-on-the-cob/", "chili lime corn"],
+    ["Air Fryer Cinnamon Oat Stuffed Apples", "vegan-air-fryer/air-fryer-cinnamon-oat-stuffed-apples/", "stuffed apples"],
+    ["Air Fryer Crispy Black Bean Taquitos", "vegan-air-fryer/air-fryer-crispy-black-bean-taquitos/", "black bean taquitos", "homemade taquitos", "taquitos"],
+    ["Air Fryer Crispy Breaded Eggplant", "vegan-air-fryer/air-fryer-crispy-breaded-eggplant/", "breaded eggplant"],
+    ["Air Fryer Crispy Falafel", "vegan-air-fryer/air-fryer-crispy-falafel/", "falafel", "homemade falafel"],
+    ["Air Fryer Maple Glazed Carrots", "vegan-air-fryer/air-fryer-maple-glazed-carrots/", "glazed carrots"],
+    ["Air Fryer Portobello Mushroom Burgers", "vegan-air-fryer/air-fryer-portobello-mushroom-burgers/", "portobello burgers", "mushroom burgers"],
+    ["Air Fryer Smoky Roasted Chickpeas", "vegan-air-fryer/air-fryer-smoky-roasted-chickpeas/", "roasted chickpeas"],
+    ["Air Fryer Vegetable Spring Rolls", "vegan-air-fryer/air-fryer-vegetable-spring-rolls/", "spring rolls", "homemade spring rolls", "homemade vegetable spring rolls"]
+  ]) {
+    for (const phrase of [title, ...phrases]) recipes.set(recipeKey(phrase), {title, path});
+  }
+
+  function recipePanel(recipe, hasChart) {
+    const panel = make("div", "aft-recipe");
+    const link = make("a", "", recipe.title);
+    link.href = "../../recipes/" + recipe.path;
+    panel.append(make("strong", "", "AKS recipe"), link);
+    if (!hasChart) panel.append(make("p", "", "This dish has a full recipe. Open it for ingredients, cooking times and step-by-step instructions."));
+    return panel;
+  }
+
   function render() {
     const query = normalizeForSearch(search.value);
     const selectedCategory = category.value;
@@ -402,8 +455,11 @@
     filtered.sort((a, b) => (query ? rank(a, query, words) - rank(b, query, words) : 0) ||
       a.name.localeCompare(b.name));
     const fragment = document.createDocumentFragment();
+    // Recipes have their own categories and never replace a chart preparation.
+    const recipe = !selectedCategory && recipes.get(recipeKey(query));
+    if (recipe) fragment.append(recipePanel(recipe, filtered.length > 0));
     filtered.slice(0, visibleLimit).forEach(food => fragment.append(makeCard(food)));
-    if (!filtered.length) {
+    if (!filtered.length && !recipe) {
       const empty = make("div", "aft-empty");
       empty.append(make("h3", "", "No matching foods found"));
       empty.append(make("p", "", numericOnly ? "Include a food name with the portion." : "Try a shorter search or select another category."));
@@ -412,6 +468,8 @@
     }
     results.append(fragment);
     count.textContent = filtered.length + (filtered.length === 1 ? " match" : " matches");
+    if (recipe) count.textContent = filtered.length
+      ? count.textContent + " + 1 recipe" : "1 recipe";
     if (filtered.length > visibleLimit) {
       moreWrapper.hidden = false;
       loadMore.textContent = "Show more matches (" + (filtered.length - visibleLimit) + " remaining)";
