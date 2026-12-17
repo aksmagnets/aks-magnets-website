@@ -116,6 +116,40 @@ function card(e){const c=el("article","aft-result-card");const heading=el("div",
   return c;
 }
 
+// Match complete dish names. Search input never supplies a destination.
+const recipePanel = $("ipt-recipe");
+const recipes = new Map();
+for (const [title, slug, detail, ...aliases] of [
+  ["Beef Chili", "beef-chili", "Ground beef and canned beans", "chili", "beef chilli", "chilli"],
+  ["Beef Stew", "beef-stew", "Beef chuck, potatoes and carrots"],
+  ["Black Beans", "black-beans", "Dry, unsoaked beans", "dry black beans", "dried black beans", "unsoaked black beans"],
+  ["Chicken and Rice", "chicken-and-rice", "Cubed chicken breast and long-grain white rice", "chicken rice"],
+  ["Chicken Breast", "chicken-breast", "Boneless, skinless chicken breasts", "boneless chicken breast", "boneless skinless chicken breast", "skinless boneless chicken breast"],
+  ["Garlic Mashed Potatoes", "garlic-mashed-potatoes", "Russet potatoes and garlic", "mashed potatoes"],
+  ["Hard-Boiled Eggs", "hard-boiled-eggs", "Large eggs, straight from the refrigerator", "hardboiled eggs", "boiled eggs", "eggs"],
+  ["Lentil Soup", "lentil-soup", "Brown or green lentils"],
+  ["Pulled Pork", "pulled-pork", "Boneless pork shoulder"],
+  ["Steamed Broccoli", "steamed-broccoli", "Fresh broccoli florets", "broccoli", "fresh broccoli", "broccoli florets"],
+  ["Steel-Cut Oats", "steel-cut-oats", "Traditional steel-cut oats", "steelcut oats"],
+  ["White Rice", "white-rice", "Long-grain white rice at low pressure", "long grain white rice"]
+]) {
+  for (const phrase of [title, ...aliases]) {
+    recipes.set(searchWords(phrase).join(" "), {title, slug, detail});
+  }
+}
+
+function showRecipe(recipe, hasEntries) {
+  recipePanel.replaceChildren();
+  recipePanel.hidden = !recipe;
+  if (!recipe) return;
+  const link = el("a", "", "Instant Pot " + recipe.title);
+  link.href = "../../recipes/instant-pot/instant-pot-" + recipe.slug + "/";
+  recipePanel.append(el("strong", "", "AKS recipe"), link, el("p", "", recipe.detail));
+  if (hasEntries) {
+    recipePanel.append(el("p", "ipt-method", "For this dish, follow the recipe’s cooking and pressure-release steps. The chart below lists separate preparations."));
+  }
+}
+
 const heading = $("ipt-heading");
 const empty = $("ipt-empty");
 const message = $("ipt-empty-text");
@@ -135,13 +169,18 @@ function render(shared = null, invalid = false) {
     ).sort((a,b) => rank(a, words) - rank(b, words) ||
       a.food.localeCompare(b.food) || a.prep.localeCompare(b.prep));
   }
+  // Chart filters and shared links always refer to individual preparations.
+  const recipe = !shared && !invalid && !category.value && !prep.value &&
+    recipes.get(words.join(" ").replace(/ recipe$/, ""));
+  showRecipe(recipe, rows.length > 0);
   grid.replaceChildren(...rows.map(card));
   heading.hidden = !active;
   $("ipt-count").textContent = shared ? "Shared result" : rows.length + (rows.length === 1 ? " matching entry" : " matching entries");
-  empty.hidden = rows.length > 0;
+  if (recipe) $("ipt-count").textContent = rows.length ? $("ipt-count").textContent + " + 1 recipe" : "1 recipe";
+  empty.hidden = rows.length > 0 || Boolean(recipe);
   const excludedBean = /\b(kidneys?|lima|cannellini|butter beans?)\b/.test(norm(search.value));
   message.textContent = invalid ? "This result link is unavailable. Search above and check the preparation."
-    : !active ? "Search for a food or choose a category."
+    : !active ? "Search for a food or recipe. Category and preparation filters show chart entries only."
     : excludedBean && !rows.length ? "We omit general times for dry kidney, cannellini and lima beans. See the bean preparation guidance below."
     : "No matches. Try another food or clear your filters.";
   $("ipt-safety").hidden = !rows.length;
