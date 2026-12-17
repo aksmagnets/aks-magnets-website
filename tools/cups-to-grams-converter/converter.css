@@ -30,3 +30,8 @@
 #ctg-feedback{text-align:center;font-size:.95rem;margin:8px 0 0;color:#304b38}
 #ctg-feedback:empty{margin:0}
 #ctg-link{width:100%;min-width:0;padding:10px;border:1px solid #526158;border-radius:6px;font-size:1rem;margin-top:8px}
+
+.ctg-source a{color:#075f32;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.ctg-source a:focus-visible{outline:3px solid #087b3e;outline-offset:3px}
+.ctg-grid .aft-field{min-width:0}
+.ctg-grid select{max-width:100%}
