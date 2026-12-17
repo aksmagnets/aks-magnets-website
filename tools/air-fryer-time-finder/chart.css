@@ -34,3 +34,4 @@
 .aft-copy-link{min-width:0;width:100%;padding:10px;border:1px solid #526158;border-radius:6px;font-size:1rem}
 
 .aft-empty .aft-related{margin-top:10px;min-height:44px;max-width:100%;font-size:1rem;line-height:1.4;white-space:normal}
+.aft-credit a{color:#075f32;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}

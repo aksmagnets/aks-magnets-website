@@ -1,4 +1,4 @@
-/* AKS Air Fryer Time Finder — searchable source-backed reference library. */
+/* AKS Air Fryer Time Finder — searchable cooking estimates. */
 (() => {
   "use strict";
   const data = Array.isArray(window.AKS_AIR_FRYER_DATA) ? window.AKS_AIR_FRYER_DATA : [];
@@ -305,6 +305,18 @@
       article.append(model);
     }
     if (food.note) article.append(make("p", "aft-result-note", food.note));
+    const credit = make("p", "aft-result-note aft-credit");
+    if (food.referenceUrl) {
+      const link = make("a", "", food.referenceLabel);
+      link.href = food.referenceUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      credit.append(document.createTextNode(food.source ? "Cooking chart from " : "AKS estimate · Compare with "), link);
+      if (!food.source) credit.append(document.createTextNode(" (portions may differ)"));
+    } else {
+      credit.textContent = "AKS estimate · No matching external chart confirmed";
+    }
+    article.append(credit);
     addCopyControl(article, food);
     return article;
   }
