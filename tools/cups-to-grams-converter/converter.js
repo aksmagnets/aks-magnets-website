@@ -1,7 +1,16 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id), data=window.AKS_CUP_WEIGHTS;
 const search=$("ctg-search"), category=$("ctg-category"), ingredient=$("ctg-ingredient"), amount=$("ctg-amount"), result=$("ctg-result"), detail=$("ctg-detail"), source=$("ctg-source"), count=$("ctg-count"), label=$("ctg-amount-label"), fractions=$("ctg-fractions");
-let direction="cups";
+const measure = $("ctg-unit");
+const units = {
+  cups: {perCup: 1, name: "cup", title: "Cups"},
+  tbsp: {perCup: 16, name: "tablespoon", title: "Tbsp"},
+  tsp: {perCup: 48, name: "teaspoon", title: "Tsp"}
+};
+let direction = "cups"; // "cups" is the existing volume-input mode.
+function volumeLabel(n) {
+  return "US " + units[measure.value].name + (n === 1 ? "" : "s");
+}
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 function option(value,text){const el=document.createElement("option");el.value=value;el.textContent=text;return el;}
 const categories=[...new Set(data.map(e=>e.category))].sort();
@@ -30,7 +39,7 @@ function parseAmount(raw) {
   return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(input) ? Number(input) : NaN;
 }
 
-// Only the ingredient and one quantity are shared. Never include search text or referral parameters.
+// Only the ingredient, unit and one quantity are shared. Never include search text or referral parameters.
 const copyButton = $("ctg-copy"), feedback = $("ctg-feedback"), manualLink = $("ctg-link");
 const slug = entry => norm(entry.name).replaceAll(" ", "-");
 const keys = data.map(slug);
@@ -48,7 +57,9 @@ function updateLink(entry, value) {
   if (entry && valid(value) && quantity.length <= 64) {
     const key = slug(entry);
     if (key && keys.indexOf(key) === keys.lastIndexOf(key)) {
-      const params = new URLSearchParams({convert: key, [direction]: quantity});
+      const input = direction === "grams" ? "grams" : measure.value;
+      const params = new URLSearchParams({convert: key, [input]: quantity});
+      if (input === "grams" && measure.value !== "cups") params.set("unit", measure.value);
       currentLink = base + "#" + params;
     }
   }
@@ -71,17 +82,48 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
-function convert(){const e=ingredient.value===""?null:data[Number(ingredient.value)], n=parseAmount(amount.value);
-updateLink(e, n);
-amount.setAttribute("aria-invalid",String(amount.value.trim()!==""&&!valid(n)));
-if(!e){result.textContent="—";detail.textContent="Choose an ingredient.";source.textContent="";return;}
-if(!valid(n)){result.textContent="—";detail.textContent="Enter a nonnegative quantity up to 1 billion.";source.textContent="";return;}
-const converted=direction==="cups"?n*e.grams:n/e.grams;
-result.textContent=fmt(converted,direction==="cups"?1:3)+(direction==="cups"?" g":converted===1?" cup":" cups");
-const unit = direction === "grams" ? "g" : n === 1 ? "US cup" : "US cups";
-detail.textContent = e.name + " · " + amount.value.trim() + " " + unit + " · 1 US cup ≈ " + e.grams + " g";
-source.textContent=e.source==="Range midpoint"?"Reference: midpoint of published baking-weight range.":e.source==="Secondary"?"Reference: USDA-derived household portion estimates.":e.source==="Water"?"Reference: US cup volume; approximate water density.":"Reference: baking ingredient weight estimates.";
+function showReference(entry) {
+  const link = document.createElement("a");
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  let basis = entry.portion || entry.grams + " g per cup";
+  if (entry.source === "USDA") {
+    link.textContent = "USDA FoodData Central";
+    link.href = "https://fdc.nal.usda.gov/food-details/" + entry.fdc + "/nutrients";
+    basis = entry.grams + " g per cup (" + entry.portion + ")";
+  } else if (entry.source === "Water") {
+    link.textContent = "NIST";
+    link.href = "https://www.nist.gov/pml/owm/metric-household";
+    basis = "about 237 mL per cup, assuming 1 g per mL";
+  } else {
+    link.textContent = "King Arthur Baking";
+    link.href = "https://www.kingarthurbaking.com/learn/ingredient-weight-chart";
+  }
+  source.replaceChildren(link, " · " + basis);
 }
+
+function convert() {
+  const entry = ingredient.value === "" ? null : data[Number(ingredient.value)];
+  const n = parseAmount(amount.value);
+  updateLink(entry, n);
+  amount.setAttribute("aria-invalid", String(amount.value.trim() !== "" && !valid(n)));
+  if (!entry || !valid(n)) {
+    result.textContent = "—";
+    detail.textContent = entry ? "Enter a nonnegative quantity up to 1 billion." : "Choose an ingredient.";
+    source.textContent = "";
+    return;
+  }
+  const scale = units[measure.value].perCup;
+  const toGrams = direction === "cups";
+  const converted = toGrams ? n * entry.grams / scale : n * scale / entry.grams;
+  const digits = toGrams ? (scale === 1 ? 1 : 2) : 3;
+  const display = fmt(converted, digits);
+  result.textContent = display + (toGrams ? " g" : " " + (measure.value === "cups"
+    ? (display === "1" ? "cup" : "cups") : measure.value));
+  detail.textContent = entry.name + " · " + amount.value.trim() + " " + (toGrams ? volumeLabel(n) : "g");
+  showReference(entry);
+}
+
 function filter() {
   const old = ingredient.value;
   const query = norm(search.value);
@@ -99,9 +141,12 @@ function filter() {
 
 function setDirection(mode) {
   direction = mode;
-  document.querySelectorAll("[data-ctg-mode]").forEach(button =>
-    button.setAttribute("aria-pressed", String(button.dataset.ctgMode === mode)));
-  label.textContent = mode === "cups" ? "Quantity in US cups" : "Quantity in grams";
+  const title = units[measure.value].title;
+  document.querySelectorAll("[data-ctg-mode]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.ctgMode === mode));
+    button.textContent = button.dataset.ctgMode === "cups" ? title + " to Grams" : "Grams to " + title;
+  });
+  label.textContent = mode === "cups" ? "Quantity in " + volumeLabel(2) : "Quantity in grams";
   fractions.hidden = mode !== "cups";
 }
 
@@ -115,7 +160,8 @@ function refresh() {
   }
 }
 
-function populate(index, mode, quantity) {
+function populate(index, mode, quantity, unit = "cups") {
+  measure.value = unit;
   search.value = "";
   category.value = "";
   setDirection(mode);
@@ -136,20 +182,29 @@ function restore() {
   const key = params.get("convert");
   const index = keys.indexOf(key);
   const mode = params.has("grams") ? "grams" : "cups";
-  const quantity = params.get(mode) || "";
-  if (Array.from(params).length !== 2 || !key || index < 0 || keys.lastIndexOf(key) !== index ||
+  // Legacy cups and grams links omit the output unit.
+  const unit = mode === "grams"
+    ? (params.get("unit") ?? "cups")
+    : Object.keys(units).find(name => params.has(name));
+  const quantity = params.get(mode === "grams" ? "grams" : unit) || "";
+  const expected = mode === "grams" && params.has("unit") ? 3 : 2;
+  if (!Object.hasOwn(units, unit) || Array.from(params).length !== expected || !key || index < 0 || keys.lastIndexOf(key) !== index ||
       quantity.length > 64 || /[\r\n]/.test(quantity) || !valid(parseAmount(quantity))) {
     populate(defaultIndex, "cups", "");
     feedback.textContent = "This link has an unknown ingredient or quantity. Choose a new conversion or reset.";
     return;
   }
-  populate(index, mode, quantity);
+  populate(index, mode, quantity, unit);
   result.scrollIntoView({block: "center"});
 }
 
 search.addEventListener("input", () => { filter(); refresh(); });
 category.addEventListener("change", () => { filter(); refresh(); });
 ingredient.addEventListener("change", refresh);
+measure.addEventListener("change", () => {
+  setDirection(direction);
+  refresh();
+});
 amount.addEventListener("input", refresh);
 document.querySelectorAll("[data-ctg-mode]").forEach(button => button.addEventListener("click", () => {
   if (direction === button.dataset.ctgMode) return;

@@ -5,5 +5,7 @@ window.AKS_CUP_WEIGHTS = Array.from(document.querySelectorAll("#ctg-weights tbod
   grams: Number(row.cells[1].textContent),
   aliases: row.dataset.aliases,
   category: row.dataset.category,
-  source: row.dataset.source
+  source: row.dataset.source,
+  fdc: row.dataset.fdc,
+  portion: row.dataset.portion
 }));
