@@ -30,6 +30,7 @@
     selected = button;
     if (!button) {
       result.hidden = true;
+      $("announcement").textContent = "";
       return;
     }
     button.setAttribute("aria-pressed", "true");
@@ -41,23 +42,69 @@
     copy.hidden = symbols.get(keyFor(button)) !== button;
     group.querySelector(".lsd-grid").before(result);
     result.hidden = false;
+    const message = [$("result-category"), $("result-title"), $("result-description")]
+      .map(node => node.textContent).join(". ");
+    if ($("announcement").textContent !== message) $("announcement").textContent = message;
+  }
+
+  // Search aliases are independent of the names used for shared links.
+  const features = new Map(buttons.map(b => [b, new Set(b.dataset.search.split(" "))]));
+  const vocabulary = new Set(buttons.flatMap(b => b.dataset.search.split(" ")));
+  const numbers = ["zero", "one", "two", "three", "four", "five", "six"];
+  const aliases = new Map(Object.entries({
+    dots:"dot", bars:"bar", lines:"line", stripe:"line", stripes:"line",
+    washing:"wash", washer:"machine", drying:"dry", cleaning:"clean",
+    ironing:"iron", bleaching:"bleach", wringing:"wring", twisting:"twist",
+    curve:"curved", hanging:"hang", temp:"temperature",
+    crossed:"x", cross:"x", not:"no", without:"no", nonchlorine:"non chlorine"
+  }));
+  function searchTerms(value) {
+    return norm(value.replace(/['’]/g, ""))
+      .replace(/\b(\d+) *(?:degrees? *)?(celsius|fahrenheit|c|f)\b/g, (_, n, unit) => n + unit[0])
+      .replace(/\b(?:do not|dont)\b/g, "no")
+      .replace(/\b(?:crossed|cross) out\b/g, "x")
+      .replace(/\b(?:a|an|the|with|inside|in|on|of|and|under|below|symbol|symbols|degrees?|only|added)\b/g, " ")
+      .split(/ +/).filter(Boolean).map(word => aliases.get(word) || word).join(" ")
+      .replace(/\b(one|two|three|four|five|six|\d+) (dot|bar|line)\b/g,
+        (_, n, mark) => mark + (numbers.includes(n) ? numbers.indexOf(n) : n)).trim();
   }
 
   function filter() {
-    const words = norm(search.value).split(" ").filter(Boolean);
+    const query = searchTerms(search.value);
+    const words = query.split(" ").filter(Boolean);
+    const exact = query && buttons.filter(b => searchTerms(nameOf(b)) === query);
+    const matches = button => {
+      if (exact && exact.length) return exact.includes(button);
+      const tags = features.get(button);
+      if (words.includes("no") && !tags.has("x") && tags.has("heat") && !words.includes("heat")) return false;
+      if (words.includes("no") && tags.has("steam") && !words.includes("steam")) return false;
+      return words.every((word, i) => {
+        if (tags.has(word)) return true;
+        if (/^line[12]$/.test(word) && tags.has(word.replace("line", "bar"))) return true;
+        // Allow an unfinished last word, never a partial number or known term.
+        return i === words.length - 1 && /^[a-z]{3,}$/.test(word) && !vocabulary.has(word) &&
+          [...tags].some(tag => tag.startsWith(word));
+      });
+    };
     let count = 0;
     for (const group of groups) {
       let visible = 0;
       for (const button of group.querySelectorAll(".lsd-symbol")) {
-        const show = (!category.value || group.dataset.category === category.value) &&
-          words.every(word => norm(button.dataset.search).includes(word));
+        // Keep the original group and permalink for the crossed dryer.
+        const inCategory = !category.value || group.dataset.category === category.value ||
+          (category.value === "tumble-dry" && keyFor(button) === "natural-dry-do-not-tumble-dry");
+        const show = inCategory && matches(button);
         button.hidden = !show;
         if (show) { visible++; count++; }
       }
       group.hidden = !visible;
     }
     if (selected && selected.hidden) select(null);
-    $("count").textContent = count + " of " + buttons.length + " symbols";
+    const professional = !count && /\b(?:p|f|w|wet)\b/.test(query);
+    $("professional").hidden = !professional;
+    const status = count + " of " + buttons.length + " symbols" +
+      (professional ? ". See professional cleaning symbols below." : "");
+    if ($("count").textContent !== status) $("count").textContent = status;
     $("empty").hidden = count !== 0;
     clear.hidden = !search.value && !category.value && !selected && invalid.hidden;
   }

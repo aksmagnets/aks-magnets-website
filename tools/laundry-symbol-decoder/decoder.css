@@ -9,3 +9,6 @@
 #lsd-link{min-width:0;width:100%;padding:10px;border:1px solid #526158;border-radius:6px;font-size:1rem}
 #lsd-invalid{color:#304b38;font-weight:700}
 @media(max-width:420px){.lsd-result{flex-direction:column;align-items:flex-start}.lsd-result-copy{width:100%}}
+
+#lsd-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#lsd-professional a{color:#087b3e;text-decoration:underline}
