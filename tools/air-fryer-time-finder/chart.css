@@ -35,3 +35,9 @@
 
 .aft-empty .aft-related{margin-top:10px;min-height:44px;max-width:100%;font-size:1rem;line-height:1.4;white-space:normal}
 .aft-credit a{color:#075f32;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.aft-recipe{grid-column:1/-1;min-width:0;border:1px solid #bad2bf;border-radius:15px;padding:14px 18px;background:#f4faf5;color:#23442d;line-height:1.45}
+.aft-recipe strong{display:block;font-size:.82rem;color:#075f32;text-transform:uppercase;letter-spacing:.04em}
+.aft-recipe a{display:inline-block;max-width:100%;padding:10px 0;font-size:1.1rem;font-weight:700;color:#075f32;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.aft-recipe a:hover{color:#133e25}
+.aft-recipe a:focus-visible{outline:3px solid #087b3e;outline-offset:2px}
+.aft-recipe p{margin:0;color:#304b38}
