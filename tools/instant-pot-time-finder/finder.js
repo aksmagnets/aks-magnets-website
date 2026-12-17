@@ -151,6 +151,7 @@ function showRecipe(recipe, hasEntries) {
 }
 
 const heading = $("ipt-heading");
+const count = $("ipt-count");
 const empty = $("ipt-empty");
 const message = $("ipt-empty-text");
 let hasSharedView = false;
@@ -175,8 +176,9 @@ function render(shared = null, invalid = false) {
   showRecipe(recipe, rows.length > 0);
   grid.replaceChildren(...rows.map(card));
   heading.hidden = !active;
-  $("ipt-count").textContent = shared ? "Shared result" : rows.length + (rows.length === 1 ? " matching entry" : " matching entries");
-  if (recipe) $("ipt-count").textContent = rows.length ? $("ipt-count").textContent + " + 1 recipe" : "1 recipe";
+  let summary = shared ? "Shared result" : rows.length + (rows.length === 1 ? " matching entry" : " matching entries");
+  if (recipe) summary = rows.length ? summary + " + 1 recipe" : "1 recipe";
+  if (count.textContent !== summary) count.textContent = summary;
   empty.hidden = rows.length > 0 || Boolean(recipe);
   const excludedBean = /\b(kidneys?|lima|cannellini|butter beans?)\b/.test(norm(search.value));
   message.textContent = invalid ? "This result link is unavailable. Search above and check the preparation."

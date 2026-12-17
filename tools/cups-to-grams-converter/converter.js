@@ -136,7 +136,8 @@ function filter() {
   if (!list.length) ingredient.append(option("", "No matching ingredients"));
   else if (exact) ingredient.value = String(exact.i);
   else if (list.some(({i}) => String(i) === old)) ingredient.value = old;
-  count.textContent = list.length + " of " + data.length + " ingredients";
+  const summary = list.length + " of " + data.length + " ingredients";
+  if (count.textContent !== summary) count.textContent = summary;
 }
 
 function setDirection(mode) {
