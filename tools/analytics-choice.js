@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   // Release switch. Only set a fixed UTC start after a separate launch decision.
-  const start = null;
+  const start = 1797496380000;
   const end = start + 30 * 86400000;
   const host = 'aksmagnets.com';
   const website = '46ff9ce7-c25c-4131-ab93-5a5cedc43512'; // Public Umami website identifier, never an API key.
