@@ -1,4 +1,60 @@
-(()=>{"use strict";const $=id=>document.getElementById(id),data=window.AKS_IPT_DATA,sources=window.AKS_IPT_SOURCES;const search=$("ipt-search"),category=$("ipt-category"),prep=$("ipt-prep"),grid=$("ipt-results"),clear=$("ipt-clear");const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();const state=e=>e.prep.startsWith("Frozen")?"Frozen":e.prep.startsWith("Fresh")||e.prep.includes("thawed")?"Fresh / thawed":e.prep.startsWith("Soaked")?"Soaked":e.prep.startsWith("Dry")?"Dry / unsoaked":"Other";for(const c of [...new Set(data.map(e=>e.category))].sort()){const o=el("option","",c);o.value=c;category.append(o);}
+(()=>{"use strict";const $=id=>document.getElementById(id),data=window.AKS_IPT_DATA,sources=window.AKS_IPT_SOURCES;const search=$("ipt-search"),category=$("ipt-category"),prep=$("ipt-prep"),grid=$("ipt-results"),clear=$("ipt-clear");const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function state(e) {
+  if (/^frozen\b/i.test(e.prep)) return "Frozen";
+  if (/\b(fresh|thawed)\b/i.test(e.prep)) return "Fresh / thawed";
+  if (/^soaked\b/i.test(e.prep)) return "Soaked";
+  if (/^dry\b/i.test(e.prep)) return "Dry / unsoaked";
+  return "Other";
+}
+
+// Search normalization is independent of the stable shared-link keys.
+function singular(word) {
+  if (/^(asparagus|couscous|bass|brussels|gandules)$/.test(word)) return word;
+  if (/(atoes|ches|shes)$/.test(word)) return word.slice(0, -2);
+  return word.length > 3 && word.endsWith("s") ? word.slice(0, -1) : word;
+}
+function tokens(text) {
+  return norm(text).split(" ").filter(Boolean).map(singular);
+}
+const searchIndex = new Map();
+const vocabulary = new Set();
+for (const e of data) {
+  const name = tokens(e.food);
+  // Combined category labels are filters, not synonyms for every row.
+  const group = e.category === "Beans & legumes" ? "legumes" :
+    e.category === "Rice & grains" ? "grains" :
+    e.category === "Pork & lamb" ? "" : e.category;
+  const terms = new Set([...name, ...tokens([e.prep, e.aliases, group].join(" "))]);
+  if (e.food === "Chickpeas" || e.food === "Soybeans") terms.add("bean");
+  if (e.food === "Brussels sprouts") terms.add("brussel");
+  if (e.prep.startsWith("Dry")) terms.add("dried");
+  if (state(e) === "Fresh / thawed") terms.add("fresh");
+  for (const term of terms) vocabulary.add(term);
+  searchIndex.set(e, {name, terms});
+}
+function searchWords(value) {
+  const query = norm(value).replace(/\binstant pot\b/g, " ")
+    .replace(/\b(?:un soaked|not soaked|no soak)\b/g, "unsoaked")
+    .replace(/\b(?:pre soaked|presoaked)\b/g, "soaked")
+    .replace(/\b(?:chick peas?|chickpeas?)\b/g, "chickpea")
+    .replace(/\bsoy beans?\b/g, "soybean")
+    .replace(/\bblackeyed\b/g, "black eyed");
+  return /[a-z]/.test(query) ? tokens(query) : [];
+}
+function matches(entry, words) {
+  const {terms} = searchIndex.get(entry);
+  // Allow unfinished last words, but never expand a known term like egg or soaked.
+  return words.every((word, i) => terms.has(word) ||
+    (i === words.length - 1 && !vocabulary.has(word) &&
+      [...terms].some(term => term.startsWith(word))));
+}
+function rank(entry, words) {
+  const {name} = searchIndex.get(entry);
+  if (name.join(" ") === words.join(" ")) return 0;
+  if (words.every(word => name.includes(word))) return 1;
+  return 2;
+}
+for(const c of [...new Set(data.map(e=>e.category))].sort()){const o=el("option","",c);o.value=c;category.append(o);}
 const base = document.querySelector('link[rel="canonical"]').href;
 const keyFor = e => norm([e.category, e.food, e.prep].join(" ")).replace(/ /g, "-");
 const entries = new Map();
@@ -57,8 +113,8 @@ const message = $("ipt-empty-text");
 let hasSharedView = false;
 
 function render(shared = null, invalid = false) {
-  const active = Boolean(shared || invalid || search.value.trim() || category.value || prep.value);
-  const words = norm(search.value).split(" ").filter(Boolean);
+  const words = searchWords(search.value);
+  const active = Boolean(shared || invalid || words.length || category.value || prep.value);
   let rows = [];
   if (shared) {
     rows = [shared];
@@ -66,8 +122,9 @@ function render(shared = null, invalid = false) {
     rows = data.filter(e =>
       (!category.value || e.category === category.value) &&
       (!prep.value || state(e) === prep.value) &&
-      words.every(w => norm([e.food, e.prep, e.category, e.aliases].join(" ")).includes(w))
-    ).sort((a,b) => a.food.localeCompare(b.food) || a.prep.localeCompare(b.prep));
+      matches(e, words)
+    ).sort((a,b) => rank(a, words) - rank(b, words) ||
+      a.food.localeCompare(b.food) || a.prep.localeCompare(b.prep));
   }
   grid.replaceChildren(...rows.map(card));
   heading.hidden = !active;
@@ -79,7 +136,7 @@ function render(shared = null, invalid = false) {
     : excludedBean && !rows.length ? "We omit general times for dry kidney, cannellini and lima beans. See the bean preparation guidance below."
     : "No matches. Try another food or clear your filters.";
   $("ipt-safety").hidden = !rows.length;
-  clear.hidden = !active;
+  clear.hidden = !active && !search.value;
 }
 
 function filterChanged() {
