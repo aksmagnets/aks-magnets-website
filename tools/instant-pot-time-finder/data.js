@@ -1,4 +1,4 @@
-window.AKS_IPT_SOURCES={"duo":"https://instantpot.com/collections/multi-cookers/products/instant-pot-duo-6qt-multi-use-pressure-cooker","benelux":"https://www.instantpot.nl/en/blog-en/how-to-use/instant-pot-kooktijden-hoge-druk-de-en/","official":"https://instantpot.com/pages/cooking-time-tables","extension":"https://www.accessibility.extension.msstate.edu/publications/nutrition-and-wellness-electric-pressure-cookers","eggs":"https://instantpot.com/blogs/recipes/the-perfect-hard-boiled-eggs"};
+window.AKS_IPT_SOURCES={"duo":"https://instantpot.com/collections/multi-cookers/products/instant-pot-duo-6qt-multi-use-pressure-cooker","benelux":"https://www.instantpot.nl/en/blog-en/how-to-use/instant-pot-kooktijden-hoge-druk-de-en/","official":"https://instantpot.com/pages/cooking-time-tables","extension":"https://extension.msstate.edu/publications/nutrition-and-wellness-electric-pressure-cookers","eggs":"https://instantpot.com/blogs/recipes/the-perfect-hard-boiled-eggs"};
 window.AKS_IPT_DATA=[
   {
     "category": "Vegetables",
@@ -677,9 +677,9 @@ window.AKS_IPT_DATA=[
     "prep": "Fresh • Cubed",
     "time": "4–5",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Use a steamer basket over the minimum water required by your model.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -688,9 +688,9 @@ window.AKS_IPT_DATA=[
     "prep": "Frozen • Cubed",
     "time": "6–7",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Times are starting estimates; commercially frozen vegetables may soften more quickly.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -699,9 +699,9 @@ window.AKS_IPT_DATA=[
     "prep": "Fresh • Small, whole",
     "time": "8–10",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Use a steamer basket over the minimum water required by your model.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -710,9 +710,9 @@ window.AKS_IPT_DATA=[
     "prep": "Frozen • Small, whole",
     "time": "12–14",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Times are starting estimates; commercially frozen vegetables may soften more quickly.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -721,9 +721,9 @@ window.AKS_IPT_DATA=[
     "prep": "Fresh • Large, whole",
     "time": "12–15",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Use a steamer basket over the minimum water required by your model.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -732,9 +732,9 @@ window.AKS_IPT_DATA=[
     "prep": "Frozen • Large, whole",
     "time": "15–19",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Times are starting estimates; commercially frozen vegetables may soften more quickly.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -897,9 +897,9 @@ window.AKS_IPT_DATA=[
     "prep": "Fresh • Cubed",
     "time": "2–4",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Use a steamer basket over the minimum water required by your model.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -908,9 +908,9 @@ window.AKS_IPT_DATA=[
     "prep": "Frozen • Cubed",
     "time": "4–6",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Times are starting estimates; commercially frozen vegetables may soften more quickly.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -919,9 +919,9 @@ window.AKS_IPT_DATA=[
     "prep": "Fresh • Small, whole",
     "time": "10–12",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Use a steamer basket over the minimum water required by your model.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -930,9 +930,9 @@ window.AKS_IPT_DATA=[
     "prep": "Frozen • Small, whole",
     "time": "12–14",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Times are starting estimates; commercially frozen vegetables may soften more quickly.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -941,9 +941,9 @@ window.AKS_IPT_DATA=[
     "prep": "Fresh • Large, whole",
     "time": "12–15",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Use a steamer basket over the minimum water required by your model.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -952,9 +952,9 @@ window.AKS_IPT_DATA=[
     "prep": "Frozen • Large, whole",
     "time": "15–19",
     "pressure": "High",
-    "release": "Quick release",
+    "release": "Full natural release",
     "source": "benelux",
-    "note": "Times are starting estimates; commercially frozen vegetables may soften more quickly.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -1062,9 +1062,9 @@ window.AKS_IPT_DATA=[
     "prep": "Fresh • whole",
     "time": "14",
     "pressure": "High",
-    "release": "5 min natural, then vent",
+    "release": "Full natural release",
     "source": "extension",
-    "note": "Steam over water; use the model's minimum liquid.",
+    "note": "Steam in a basket over the water required by your model. Potatoes continue to soften during natural release. Check tenderness after opening.",
     "aliases": ""
   },
   {
@@ -1140,7 +1140,7 @@ window.AKS_IPT_DATA=[
     "time": "16",
     "pressure": "High",
     "release": "Full natural release",
-    "source": "benelux",
+    "source": "official",
     "note": "Cover with water per recipe; do not exceed half-full. Cook until completely tender.",
     "aliases": ""
   },
@@ -1236,10 +1236,10 @@ window.AKS_IPT_DATA=[
     "category": "Beans & legumes",
     "food": "Brown / green lentils",
     "prep": "Dry, unsoaked",
-    "time": "4–8",
+    "time": "8",
     "pressure": "High",
     "release": "Full natural release",
-    "source": "benelux",
+    "source": "official",
     "note": "Cover with water per recipe; do not exceed half-full. Cook until completely tender.",
     "aliases": ""
   },
@@ -1460,8 +1460,8 @@ window.AKS_IPT_DATA=[
     "pressure": "High",
     "release": "Full natural release",
     "source": "benelux",
-    "note": "Grain:water by volume 1:1.25. Do not exceed half-full; follow model guidance for foaming foods.",
-    "aliases": ""
+    "note": "For quick-cooking quinoa only. Use 1 part quinoa to 1¼ parts water by volume. Keep the pot at or below the half-full line.",
+    "aliases": "quick cooking"
   },
   {
     "category": "Rice & grains",
@@ -1756,8 +1756,8 @@ window.AKS_IPT_DATA=[
     "time": "5–8",
     "pressure": "High",
     "release": "Full natural release",
-    "source": "duo",
-    "note": "For 1 lb of thawed boneless breast. Follow your model’s minimum liquid requirement. Check for 165°F (74°C) with a thermometer.",
+    "source": "official",
+    "note": "Thickness affects cooking time. Follow your model’s minimum liquid requirement. Use a thermometer to check for 165°F (74°C) at the thickest point.",
     "aliases": ""
   },
   {
