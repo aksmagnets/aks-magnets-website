@@ -24,12 +24,14 @@
     ["rib eye", "ribeye"],
     ["fillet", "filet"],
     ["tater tots", "potato tots"],
-    ["french fries", "fries", "chips"],
+    ["reheat", "reheating", "leftovers", "leftover"],
+    ["doughnuts", "donuts"],
     ["hot dogs", "hotdog", "hotdogs"],
     ["cilantro", "coriander"]
   ];
   const aliases = aliasGroups.map(group => group.map(normalize));
-  const stem = word => word.endsWith("ies") && word.length > 4 ? word.slice(0,-3) + "y" :
+  const stem = word => /^(eggs|dogs|tots|peas|lbs)$/.test(word) ? word.slice(0,-1) :
+    word.endsWith("ies") && word.length > 4 ? word.slice(0,-3) + "y" :
     word.endsWith("es") && /(?:oes|ches|shes|sses)$/.test(word) ? word.slice(0,-2) :
     word.endsWith("s") && !word.endsWith("ss") && word.length > 4 ? word.slice(0,-1) : word;
   const categories = [...new Set(data.map(food => food.category))].sort((a,b) => a.localeCompare(b));
@@ -43,14 +45,27 @@
     if (content !== undefined) el.textContent = content;
     return el;
   };
-  function searchText(food) {
-    let str = normalize([food.name, food.category, food.portion, food.keywords || "", food.category === "Poultry" && !/turkey|duck|game hen/i.test(food.name) ? "chicken" : ""].join(" "));
-    for (const group of aliases) {
-      if (group.some(term => str.includes(term))) str += " " + group.join(" ");
+  function searchTextFor(food) {
+    // A combined filter label cannot identify the meat in a particular cut.
+    const group = food.category === "Pork & Lamb" ? "" : food.category;
+    const name = normalize(headingFor(food));
+    const fields = [name, group, food.portion, food.keywords];
+    const words = " " + name + " ";
+    for (const terms of aliases) {
+      if (terms.some(term => words.includes(" " + term + " "))) fields.push(...terms);
     }
-    return str;
+    if (name === "baby back ribs") fields.push("pork ribs");
+    // Only expand fries to chips, never the reverse.
+    if (/\bfries\b/.test(name)) fields.push("french fries chips");
+    return normalize(fields.filter(Boolean).join(" "));
   }
-  const indexed = data.map(food => ({...food, searchText:searchText(food)}));
+  const indexed = data.map(food => {
+    const searchText = normalizeForSearch(searchTextFor(food));
+    return {...food, searchText, terms: searchText.split(" ").map(stem)};
+  });
+  function normalizeForSearch(text) {
+    return normalize(text).replace(/\bair fryer\b/g, " ").replace(/ +/g, " ").trim();
+  }
   const fToC = f => Math.round((f - 32) * 5 / 9);
   function headingFor(food) {
     if (food.category === "Poultry" && /^(Breast|Thighs|Wings|Tenders|Drumsticks|Legs)/.test(food.name)) {
@@ -278,6 +293,7 @@
     const portion = make("p", "aft-result-portion");
     portion.append(make("strong", "", "Preparation: "), document.createTextNode(food.portion));
     article.append(stats, portion);
+    if (food.sourceContext) article.append(make("p", "aft-result-note", food.sourceContext));
     if (food.safeTemp) {
       const safe = make("p", "aft-result-safe");
       safe.append(make("strong", "", "Safe doneness: "), document.createTextNode(food.safeTemp));
@@ -300,13 +316,46 @@
   moreWrapper.append(loadMore);
   results.insertAdjacentElement("afterend", moreWrapper);
   
-  function matches(food, query) {
-    const words = normalize(query).split(" ").filter(Boolean).map(stem);
-    const terms = food.searchText.split(" ").filter(Boolean).map(stem);
-    return words.every(word => terms.some(term => term.includes(word)));
+  function matches(food, words) {
+    return words.every((word, i) => food.terms.includes(word) ||
+      (i === words.length - 1 && word !== "egg" && food.terms.some(term => term.startsWith(word))));
+  }
+
+  function rank(food, query, words) {
+    const name = normalize(headingFor(food));
+    if (name === query) return 0;
+    if (words.length === 1 && words[0] === "egg" && food.category === "Breakfast") return 1;
+    if (name.startsWith(query + " ")) return 2;
+    if ((" " + name + " ").includes(" " + query + " ")) return 3;
+    if (words.every(word => food.terms.includes(word))) return 4;
+    return 5;
+  }
+
+  // Only offer a broader preparation on request. Never substitute its settings.
+  function suggest(empty, words, eligible) {
+    const key = [...words].sort().join(" ");
+    let label, message;
+    if (key === "chicken frozen wing") {
+      label = "Frozen buffalo wings";
+      message = "We have a separate entry for frozen buffalo wings. Check the preparation and package directions before using it.";
+    } else if (key === "boneless breast chicken skinless" || key === "breast chicken skinless") {
+      label = key.includes("boneless") ? "Boneless chicken breast" : "Chicken breast";
+      message = "These entries do not specify whether the skin is removed. Compare the preparation and portion before using them.";
+    } else return;
+    const next = normalize(label).split(" ").map(stem);
+    if (!eligible.some(food => matches(food, next))) return;
+    empty.append(make("p", "", message));
+    const button = make("button", "aft-clear aft-related", "Show related results for " + label);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      search.value = label;
+      filterChanged();
+      search.focus();
+    });
+    empty.append(button);
   }
   function render() {
-    const query = search.value.trim();
+    const query = normalizeForSearch(search.value);
     const selectedCategory = category.value;
     const active = Boolean(shared || invalidLink || query || selectedCategory);
     results.replaceChildren();
@@ -315,7 +364,11 @@
     safety.hidden = !active || invalidLink;
     clear.hidden = !active;
     moreWrapper.hidden = true;
-    if (!active) return;
+    if (!active) {
+      count.textContent = "";
+      clear.hidden = !search.value;
+      return;
+    }
     if (invalidLink) {
       count.textContent = "0 matches";
       const message = make("div", "aft-empty");
@@ -329,22 +382,20 @@
       results.append(makeCard(shared));
       return;
     }
-    const filtered = indexed.filter(food => (!selectedCategory || food.category === selectedCategory) && matches(food, query));
-    const q = normalize(query);
-    if (q) filtered.sort((a,b) => {
-      const score = food => {
-        const n = normalize(headingFor(food));
-        return n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 3;
-      };
-      return score(a) - score(b) || a.name.localeCompare(b.name);
-    });
-    else filtered.sort((a,b) => a.name.localeCompare(b.name));
+    const eligible = indexed.filter(food => !selectedCategory || food.category === selectedCategory);
+    const words = query.split(" ").filter(Boolean).map(stem);
+    // A number alone cannot identify a food or its intended preparation.
+    const numericOnly = query && !/[a-z]/.test(query);
+    const filtered = numericOnly ? [] : eligible.filter(food => matches(food, words));
+    filtered.sort((a, b) => (query ? rank(a, query, words) - rank(b, query, words) : 0) ||
+      a.name.localeCompare(b.name));
     const fragment = document.createDocumentFragment();
     filtered.slice(0, visibleLimit).forEach(food => fragment.append(makeCard(food)));
     if (!filtered.length) {
       const empty = make("div", "aft-empty");
       empty.append(make("h3", "", "No matching foods found"));
-      empty.append(make("p", "", "Try a shorter search or select another category."));
+      empty.append(make("p", "", numericOnly ? "Include a food name with the portion." : "Try a shorter search or select another category."));
+      suggest(empty, words, eligible);
       fragment.append(empty);
     }
     results.append(fragment);
