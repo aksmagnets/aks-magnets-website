@@ -1,4 +1,4 @@
-/* Reviewed corrections and safety metadata, November 2026.
+/* Reviewed corrections and safety metadata, December 2026.
    Applied after the two chart files; preserves original files for audit lineage.
    Suppresses an ambiguous pork loin entry until its 1-inch / 55-minute preparation is resolved. */
 (() => {
@@ -6,15 +6,25 @@
   const foods = window.AKS_AIR_FRYER_DATA;
   if (!Array.isArray(foods)) return;
   const original = foods.slice();
-  const university = "https://accessibility.extension.msstate.edu/publications/nutrition-and-wellness-all-about-air-fryers";
+  const university = "https://extension.msstate.edu/publications/nutrition-and-wellness-all-about-air-fryers";
   const chef = "https://bluejeanchef.com/cooking-school/air-fryer-cooking-charts/";
   // These specific chart rows match an identifiable published reference.
   // A cross-reference is not proof of independent food testing.
-  const universityExact = new Set([1,2,8,11,12,23,24,27,28,31,32,35,36,38,39,40,42,43,44,49,51,55,57,59,65,66,67,70,71,73,78,79,85,89]);
+  const universityExact = new Set([1,2,8,11,12,23,24,27,28,31,32,33,35,36,38,39,40,42,43,44,49,51,55,57,59,65,66,67,70,71,73,78,79,85,86,89]);
   const chefExact = new Set([2,8,11,12,19,22,23,24,25,26,27,28,29,31,32,34,35,36,38,39,40,41,42,43,44,48,49,53,55,56,57,58,59,61,63,65,66,67,68,70,71,73,78,79,85,89]);
 
   const cosori = "https://cosori.com/blogs/blog/air-fryer-cooking-times";
   const ninja = "https://manuals.plus/m/02c0cdfee95e84667808070f706ac607208180f1d5f48151c1d9ebebafb54afc";
+  const ninjaGuide = ninja + "_optim.pdf";
+  const chartNames = new Map([
+    [university, "Mississippi State Extension"],
+    [chef, "Blue Jean Chef"],
+    ["https://airfryerkitchen.com/air-fryer-cooking-times-chart/", "Air Fryer Kitchen"],
+    ["https://cooktiming.com/air-fryer-timer", "CookTiming"],
+    [cosori, "Cosori"],
+    [ninjaGuide, "Ninja guide (PDF via Manuals+)"],
+    ["https://savorandsavvy.com/free-printable-air-fryer-times-and-temperatures/", "Savor + Savvy"]
+  ]);
   for (const [i, food] of original.entries()) {
     const name = food.name.toLowerCase();
     const originalId = i + 1;
@@ -41,6 +51,7 @@
       if (clearerNames[originalId]) food.name = clearerNames[originalId];
       if (universityExact.has(originalId)) food.crossReference = university;
       else if (chefExact.has(originalId)) food.crossReference = chef;
+      else if (originalId === 4) food.crossReference = "https://airfryerkitchen.com/air-fryer-cooking-times-chart/";
       // "Cross-reference" means a corresponding food/time/temp appears in the
       // external chart; portions and exact preparations still require matching.
     }
@@ -57,8 +68,8 @@
       food.sourceChecked = "2026-11-18";
       food.sourceContext = "Baseline lookup; check preparation and doneness.";
     }
-    if (food.source === cosori) food.sourceChecked = "2026-11-18";
-    if (food.source === ninja) food.sourceChecked = "2026-11-18";
+    if (food.source === cosori) food.sourceChecked = "2026-12-17";
+    if (food.source === ninja) food.sourceChecked = "2026-12-17";
     if (name === "cherry tomatoes (roasted)" && food.source === ninja) {
       food.name = "Balsamic roasted cherry tomatoes";
       food.portion = "500 g cherry tomatoes; balsamic vinegar and oil";
@@ -91,19 +102,31 @@
       food.portion = "Fresh squash; cut/size not specified by source";
     }
     if (food.source === ninja) {
-      food.appliance = "Ninja Foodi FlexDrawer";
+      // Use the AF500UK booklet. Its Air Fry and Max Crisp tables are side by side.
+      food.source = ninjaGuide;
+      food.appliance = "Ninja Foodi FlexDrawer AF500UK";
+      if (name === "frozen chicken dippers") food.minutes = "12";
       food.cookingMode = "Air Fry";
       if (/^(cherry tomatoes \(roasted\)|pork steaks \(boneless\))$/i.test(name)) {
         food.cookingMode = "Roast";
         food.note = "Ninja FlexDrawer Roast program; time/temperature from the manufacturer's recipe chart.";
       }
-      if (/^(frozen waffle fries|frozen popcorn chicken|frozen potato pops|frozen battered onion rings|frozen crinkle-cut fries|frozen potato wedges|frozen chicken dippers|frozen fish goujons)$/i.test(food.name)) {
+      if (/^(frozen waffle fries|frozen popcorn chicken|frozen potato pops|frozen battered onion rings|frozen chicken dippers|frozen fish goujons)$/i.test(food.name)) {
         food.cookingMode = "Max Crisp";
         food.note = "Ninja FlexDrawer Max Crisp program; follow the manufacturer's setting for this mode.";
       }
       if (name === "duck breast (ninja, skin-on)") {
+        food.minutes = "18–22";
         food.note = "Slash skin; cook skin-side down first and turn halfway. Ninja FlexDrawer Air Fry instructions for 2 breasts (400 g total).";
       }
+    }
+    const reference = food.source || food.crossReference;
+    if (chartNames.has(reference)) {
+      food.referenceUrl = reference;
+      food.referenceLabel = chartNames.get(reference);
+    }
+    if (name === "turkey bacon") {
+      food.safeTemp = "Check the package for precooked status. Cook raw turkey bacon to 165°F (74°C) internally.";
     }
     if (originalId === 84) {
       food.auditFlag = "Withheld: frozen meatloaf has no portion weight, meat type or product instructions.";
