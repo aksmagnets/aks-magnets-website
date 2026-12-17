@@ -7,7 +7,28 @@ function option(value,text){const el=document.createElement("option");el.value=v
 const categories=[...new Set(data.map(e=>e.category))].sort();
 categories.forEach(c=>category.append(option(c,c)));
 function fmt(n,d){if(n>0&&n<Math.pow(10,-d))return "<"+Math.pow(10,-d);return n.toLocaleString("en-US",{maximumFractionDigits:d});}
-function parseAmount(s){s=s.trim();if(!s)return NaN; const mixed=s.match(/^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/);if(mixed)return Number(mixed[3])>0?Number(mixed[1]||0)+Number(mixed[2])/Number(mixed[3]):NaN;return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)?Number(s):NaN;}
+function normalizeAmount(raw) {
+  const input = raw.trim();
+  // Expand a single trailing fraction only. Normalizing the whole string
+  // would turn 1½ into 11/2 instead of the mixed number 1 1/2.
+  const glyph = input.match(/^(?:(\d+)\s*)?([¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])$/);
+  if (glyph) {
+    const whole = glyph[1] ? glyph[1] + " " : "";
+    return whole + glyph[2].normalize("NFKC").replace("⁄", "/");
+  }
+  return input.replaceAll("⁄", "/").replace(/\s*\/\s*/g, "/").replace(/\s+/g, " ");
+}
+
+function parseAmount(raw) {
+  const input = normalizeAmount(raw);
+  const mixed = input.match(/^(?:(\d+) )?(\d+)\/(\d+)$/);
+  if (mixed) {
+    const denominator = Number(mixed[3]);
+    return denominator > 0 && Number.isFinite(denominator)
+      ? Number(mixed[1] || 0) + Number(mixed[2]) / denominator : NaN;
+  }
+  return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(input) ? Number(input) : NaN;
+}
 
 // Only the ingredient and one quantity are shared. Never include search text or referral parameters.
 const copyButton = $("ctg-copy"), feedback = $("ctg-feedback"), manualLink = $("ctg-link");
@@ -23,7 +44,7 @@ function updateLink(entry, value) {
   manualLink.hidden = true;
   manualLink.value = "";
   feedback.textContent = "";
-  const quantity = amount.value.trim().replace(/\s*\/\s*/g, "/").replace(/\s+/g, " ");
+  const quantity = normalizeAmount(amount.value);
   if (entry && valid(value) && quantity.length <= 64) {
     const key = slug(entry);
     if (key && keys.indexOf(key) === keys.lastIndexOf(key)) {
@@ -61,7 +82,20 @@ const unit = direction === "grams" ? "g" : n === 1 ? "US cup" : "US cups";
 detail.textContent = e.name + " · " + amount.value.trim() + " " + unit + " · 1 US cup ≈ " + e.grams + " g";
 source.textContent=e.source==="Range midpoint"?"Reference: midpoint of published baking-weight range.":e.source==="Secondary"?"Reference: USDA-derived household portion estimates.":e.source==="Water"?"Reference: US cup volume; approximate water density.":"Reference: baking ingredient weight estimates.";
 }
-function filter(){const old=ingredient.value, words=norm(search.value).split(" ").filter(Boolean);const list=data.map((e,i)=>({e,i})).filter(({e})=>(!category.value||e.category===category.value)&&words.every(w=>norm(e.name+" "+e.aliases).includes(w)));ingredient.replaceChildren(...list.map(({e,i})=>option(String(i),e.name)));if(!list.length)ingredient.append(option("","No matching ingredients"));else if(list.some(({i})=>String(i)===old))ingredient.value=old;count.textContent=list.length+" of "+data.length+" ingredients";}
+function filter() {
+  const old = ingredient.value;
+  const query = norm(search.value);
+  const words = query.split(" ").filter(Boolean);
+  const list = data.map((e, i) => ({e, i})).filter(({e}) =>
+    (!category.value || e.category === category.value) &&
+    words.every(word => norm(e.name + " " + e.aliases).includes(word)));
+  ingredient.replaceChildren(...list.map(({e, i}) => option(String(i), e.name)));
+  const exact = list.find(({e}) => norm(e.name) === query);
+  if (!list.length) ingredient.append(option("", "No matching ingredients"));
+  else if (exact) ingredient.value = String(exact.i);
+  else if (list.some(({i}) => String(i) === old)) ingredient.value = old;
+  count.textContent = list.length + " of " + data.length + " ingredients";
+}
 
 function setDirection(mode) {
   direction = mode;
