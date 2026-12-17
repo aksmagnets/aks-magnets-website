@@ -32,3 +32,5 @@
 .aft-copy-status{font-size:.89rem;color:#304b38}
 .aft-copy-status:empty{display:none}
 .aft-copy-link{min-width:0;width:100%;padding:10px;border:1px solid #526158;border-radius:6px;font-size:1rem}
+
+.aft-empty .aft-related{margin-top:10px;min-height:44px;max-width:100%;font-size:1rem;line-height:1.4;white-space:normal}
