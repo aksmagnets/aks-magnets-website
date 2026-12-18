@@ -1,0 +1,1540 @@
+{
+  "version": "3C.2",
+  "reviewed": "2026-12-18",
+  "scope": "Ordinary cooking and baking only. No canning, preservation, infant formula or medical nutrition. No allergy or dietary guarantees. Check every product label and cross-contact information.",
+  "sources": {
+    "UNL": {
+      "title": "Basic Ingredient Substitutions | UNL Food | Nebraska",
+      "url": "https://food.unl.edu/article/ingredient-substitutions/"
+    },
+    "CSU": {
+      "title": "Ingredient Substitutions | Colorado State University Extension",
+      "url": "https://extension.colostate.edu/resource/ingredient-substitutions/"
+    },
+    "KA-milk": {
+      "title": "Buttermilk substitute: What to use | King Arthur Baking",
+      "url": "https://www.kingarthurbaking.com/blog/2019/01/28/how-to-substitute-for-buttermilk"
+    },
+    "KA-egg": {
+      "title": "No eggs? Here's your guide for substituting | King Arthur Baking",
+      "url": "https://www.kingarthurbaking.com/blog/2021/01/21/guide-for-substituting-eggs-best-egg-replacers"
+    },
+    "KA-powder": {
+      "title": "What's the difference between baking soda and baking powder? | King Arthur Baking",
+      "url": "https://www.kingarthurbaking.com/blog/2021/09/10/baking-soda-vs-baking-powder-substitutions"
+    },
+    "KA-flour": {
+      "title": "Homemade Self-Rising Flour Recipe | King Arthur Baking",
+      "url": "https://www.kingarthurbaking.com/recipes/homemade-self-rising-flour-recipe"
+    },
+    "KA-muffins": {
+      "title": "Mix-and-Match Basic Muffins Recipe | King Arthur Baking",
+      "url": "https://www.kingarthurbaking.com/recipes/mix-and-match-basic-muffins-recipe"
+    },
+    "KA-rise": {
+      "title": "Paleo Baking Powder Recipe | King Arthur Baking",
+      "url": "https://www.kingarthurbaking.com/recipes/paleo-baking-powder-recipe"
+    },
+    "FDA": {
+      "title": "Have Food Allergies? Read the Label | FDA",
+      "url": "https://www.fda.gov/consumers/consumer-updates/have-food-allergies-read-label"
+    },
+    "NCHFP": {
+      "title": "General Information on Pickling - National Center for Home Food Preservation",
+      "url": "https://nchfp.uga.edu/how/can/canning-pickled-products/general-information-on-pickling"
+    },
+    "KA-sugar": {
+      "title": "King Arthur Baking • Sugar substitutions",
+      "url": "https://www.kingarthurbaking.com/blog/2023/03/21/a-guide-to-different-types-of-sugars-how-to-use-them-and-when-to-substitute"
+    }
+  },
+  "ingredients": [
+    {
+      "id": "buttermilk",
+      "name": "Buttermilk",
+      "category": "Dairy & fats",
+      "aliases": [
+        "cultured buttermilk",
+        "butter milk"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Acidity and moisture",
+      "limit": "For ranch dressing or cold buttermilk soup, use cultured buttermilk for its distinctive flavor.",
+      "options": [
+        {
+          "id": "buttermilk-1",
+          "uses": [
+            "Pancakes",
+            "Biscuits"
+          ],
+          "parts": [
+            {
+              "amount": 0.3333333333333333,
+              "unit": "cup",
+              "name": "plain Greek yogurt",
+              "action": "add"
+            },
+            {
+              "amount": 0.6666666666666666,
+              "unit": "cup",
+              "name": "milk",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk until smooth. This keeps a cultured tang and worked especially well in pancakes.",
+          "sources": [
+            "KA-milk"
+          ]
+        },
+        {
+          "id": "buttermilk-2",
+          "uses": [
+            "Pancakes",
+            "Biscuits",
+            "Quick breads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "lemon juice",
+              "action": "add"
+            },
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "milk",
+              "action": "fillTo"
+            }
+          ],
+          "note": "Measure the juice first. Add milk to the final mark and wait 5 minutes. Expect less cultured flavor.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        },
+        {
+          "id": "buttermilk-3",
+          "uses": [
+            "Pancakes",
+            "Biscuits",
+            "Quick breads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "white vinegar",
+              "action": "add"
+            },
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "milk",
+              "action": "fillTo"
+            }
+          ],
+          "note": "Put the vinegar in the measuring cup first. Top up with milk and wait 5 minutes. The mixture will be thinner than cultured buttermilk.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole-milk",
+      "name": "Whole milk",
+      "category": "Dairy & fats",
+      "aliases": [
+        "milk",
+        "full fat milk",
+        "full cream milk"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Liquid and richness",
+      "limit": "For recipes that rely on a specific milk fat level or for cheesemaking, use the specified milk.",
+      "options": [
+        {
+          "id": "whole-milk-1",
+          "uses": [
+            "Muffins",
+            "Pancakes",
+            "Cream sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "unsweetened evaporated milk",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "water",
+              "action": "add"
+            }
+          ],
+          "note": "Mix before adding. Expect a faint cooked-milk flavor. Sweetened condensed milk is unsuitable.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "whole-milk-2",
+          "uses": [
+            "Muffins",
+            "Pancakes",
+            "Cream sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "2% milk",
+              "action": "add"
+            }
+          ],
+          "note": "Measure the same volume. The result may taste slightly less rich.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "whole-milk-3",
+          "uses": [
+            "Muffins",
+            "Pancakes"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "skim milk",
+              "action": "add"
+            }
+          ],
+          "note": "Use the same volume in the batter. Expect a leaner crumb.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sour-cream",
+      "name": "Sour cream",
+      "category": "Dairy & fats",
+      "aliases": [
+        "soured cream",
+        "cultured sour cream"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Tang and body",
+      "limit": "These swaps are for cold uses. A hot sauce may split, and a thin liquid will not hold its shape as a topping.",
+      "options": [
+        {
+          "id": "sour-cream-1",
+          "uses": [
+            "Cold dips",
+            "Cold dressings",
+            "Toppings"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "plain unsweetened yogurt",
+              "action": "add"
+            }
+          ],
+          "note": "Stir until smooth. Use a thick yogurt for a dip or topping. The result can be less rich.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "sour-cream-2",
+          "uses": [
+            "Cold dressings"
+          ],
+          "parts": [
+            {
+              "amount": 0.875,
+              "unit": "cup",
+              "name": "buttermilk",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk in gradually. This makes a thinner, more pourable dressing.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-cream",
+      "name": "Heavy cream",
+      "category": "Dairy & fats",
+      "aliases": [
+        "heavy whipping cream",
+        "whipping cream",
+        "35% cream"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Fat and moisture",
+      "limit": "Milk and butter will not whip. Use whipping cream for whipped toppings, mousse or any recipe that needs stable peaks.",
+      "options": [
+        {
+          "id": "heavy-cream-1",
+          "uses": [
+            "Baked batters"
+          ],
+          "parts": [
+            {
+              "amount": 0.3333333333333333,
+              "unit": "cup",
+              "name": "butter",
+              "action": "add"
+            },
+            {
+              "amount": 0.75,
+              "unit": "cup",
+              "name": "milk",
+              "action": "add"
+            }
+          ],
+          "note": "Melt the butter, let it cool slightly and mix with room-temperature milk. Use in batter without whipping. The mixture can separate.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "category": "Dairy & fats",
+      "aliases": [
+        "melted butter",
+        "unsalted butter",
+        "softened butter"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Fat and tenderness",
+      "limit": "Select the form specified by the recipe. Avoid liquid oil for creaming, frosting or flaky pastry.",
+      "options": [
+        {
+          "id": "butter-1",
+          "uses": [
+            "Muffins with melted butter",
+            "Quick breads with melted butter"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "neutral cooking oil",
+              "action": "add"
+            }
+          ],
+          "note": "Add with the liquid ingredients. Expect less buttery flavor and a softer texture.",
+          "sources": [
+            "UNL",
+            "KA-muffins"
+          ]
+        },
+        {
+          "id": "butter-2",
+          "uses": [
+            "Muffins with melted butter",
+            "Quick breads with melted butter",
+            "Cookies with softened butter"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "regular stick margarine",
+              "action": "add"
+            }
+          ],
+          "note": "Match the original butter’s temperature. Avoid reduced-fat spreads. Flavor, saltiness and cookie spread may change.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eggs",
+      "name": "Whole eggs",
+      "category": "Eggs & binding",
+      "aliases": [
+        "egg",
+        "eggs",
+        "whole egg",
+        "large egg",
+        "large eggs"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "egg"
+      },
+      "role": "Binding or moisture",
+      "limit": "For meringue, custard, soufflé, separated eggs or foam cakes, use a tested recipe. This batch covers one or two whole eggs only.",
+      "maxCount": 2,
+      "options": [
+        {
+          "id": "eggs-1",
+          "uses": [
+            "Soft cookies",
+            "Brownies",
+            "Hearty muffins",
+            "Quick breads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "ground flaxseed",
+              "action": "add"
+            },
+            {
+              "amount": 3,
+              "unit": "tbsp",
+              "name": "water",
+              "action": "add"
+            }
+          ],
+          "note": "Stir and rest 5–10 minutes until gelled. Helps bind the batter but adds flecks and little lift.",
+          "sources": [
+            "KA-egg"
+          ]
+        },
+        {
+          "id": "eggs-2",
+          "uses": [
+            "Soft cookies",
+            "Brownies",
+            "Hearty muffins",
+            "Quick breads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "whole chia seeds",
+              "action": "add"
+            },
+            {
+              "amount": 3,
+              "unit": "tbsp",
+              "name": "water",
+              "action": "add"
+            }
+          ],
+          "note": "Stir and let gel for 5–10 minutes. Seeds remain visible. Avoid delicate, airy bakes.",
+          "sources": [
+            "KA-egg"
+          ]
+        },
+        {
+          "id": "eggs-3",
+          "uses": [
+            "Quick breads",
+            "Hearty muffins",
+            "Pancakes"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "cup",
+              "name": "applesauce",
+              "action": "add"
+            }
+          ],
+          "note": "Mix with wet ingredients. Adds moisture and may make the crumb denser.",
+          "sources": [
+            "KA-egg"
+          ]
+        },
+        {
+          "id": "eggs-4",
+          "uses": [
+            "Quick breads",
+            "Hearty muffins",
+            "Pancakes"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "cup",
+              "name": "mashed banana",
+              "action": "add"
+            }
+          ],
+          "note": "Mash very smoothly. Banana adds sweetness, flavor and moisture.",
+          "sources": [
+            "KA-egg"
+          ]
+        },
+        {
+          "id": "eggs-5",
+          "uses": [
+            "Quick breads",
+            "Hearty muffins",
+            "Pancakes"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "cup",
+              "name": "plain Greek yogurt",
+              "action": "add"
+            }
+          ],
+          "note": "Stir into the wet ingredients. Expect a tender texture and a little tang.",
+          "sources": [
+            "KA-egg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baking-powder",
+      "name": "Baking powder",
+      "category": "Baking essentials",
+      "aliases": [
+        "baking pwdr",
+        "double acting baking powder"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Leavening",
+      "limit": "This mixture acts when moistened. For batter that rests or chills, use the specified commercial powder.",
+      "options": [
+        {
+          "id": "baking-powder-1",
+          "uses": [
+            "Bake immediately"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "baking soda",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "cream of tartar",
+              "action": "add"
+            },
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "cornstarch",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk the dry ingredients together. Get the batter into the oven promptly to preserve lift.",
+          "sources": [
+            "KA-powder",
+            "KA-rise"
+          ]
+        },
+        {
+          "id": "baking-powder-2",
+          "uses": [
+            "Bake immediately"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "baking soda",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "cream of tartar",
+              "action": "add"
+            },
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "tapioca starch",
+              "action": "add"
+            }
+          ],
+          "note": "Blend evenly before adding liquid. Bake promptly because the mixture releases gas early.",
+          "sources": [
+            "KA-powder",
+            "KA-rise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cake-flour",
+      "name": "Cake flour",
+      "category": "Baking essentials",
+      "aliases": [
+        "white cake flour"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Fine crumb",
+      "limit": "For very delicate sponge and angel food cakes, follow a tested formula for the flour you have.",
+      "options": [
+        {
+          "id": "cake-flour-1",
+          "uses": [
+            "Everyday cakes",
+            "Cupcakes"
+          ],
+          "parts": [
+            {
+              "amount": 0.875,
+              "unit": "cup",
+              "name": "all-purpose flour",
+              "action": "add"
+            }
+          ],
+          "note": "For each original cup, remove 2 tablespoons from a level cup of all-purpose flour. Expect a slightly firmer crumb.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self-rising-flour",
+      "name": "Self-rising flour",
+      "category": "Baking essentials",
+      "aliases": [
+        "self raising flour",
+        "self rising flour",
+        "self-raising flour"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Flour with leavening and salt",
+      "limit": "Use this for US self-rising flour. Other countries’ blends may have different salt and leavening levels.",
+      "options": [
+        {
+          "id": "self-rising-flour-1",
+          "uses": [
+            "US biscuits",
+            "US quick breads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "all-purpose flour",
+              "action": "add"
+            },
+            {
+              "amount": 1.5,
+              "unit": "tsp",
+              "name": "baking powder",
+              "action": "add"
+            },
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "table salt",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk thoroughly. The dough may need a little extra liquid and may be less tender than with soft Southern flour.",
+          "sources": [
+            "KA-flour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cornstarch",
+      "name": "Cornstarch",
+      "category": "Flour & starch",
+      "aliases": [
+        "corn starch",
+        "maize starch"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Thickening",
+      "limit": "These amounts apply to cooked sauces. They do not cover baking, coatings, pie fillings or home canning.",
+      "options": [
+        {
+          "id": "cornstarch-1",
+          "uses": [
+            "Cooked gravy",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 2,
+              "unit": "tbsp",
+              "name": "all-purpose flour",
+              "action": "add"
+            }
+          ],
+          "note": "Disperse in cool liquid before stirring into the sauce. Cook thoroughly. The sauce will be more opaque.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        },
+        {
+          "id": "cornstarch-2",
+          "uses": [
+            "Cooked gravy",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "arrowroot starch",
+              "action": "add"
+            }
+          ],
+          "note": "Mix with cool liquid and stir in toward the end. Aim for a glossy sauce and avoid prolonged boiling.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "all-purpose-flour",
+      "name": "All-purpose flour",
+      "category": "Flour & starch",
+      "aliases": [
+        "ap flour",
+        "plain flour",
+        "all purpose flour",
+        "white flour"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Thickening",
+      "limit": "These ratios thicken a sauce. They cannot replace the flour structure in bread or cake.",
+      "options": [
+        {
+          "id": "all-purpose-flour-1",
+          "uses": [
+            "Cooked gravy",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tbsp",
+              "name": "cornstarch",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk with cold liquid and stir into the hot sauce. Expect a glossier finish.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "all-purpose-flour-2",
+          "uses": [
+            "Cooked gravy",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tbsp",
+              "name": "arrowroot starch",
+              "action": "add"
+            }
+          ],
+          "note": "Stir a cool slurry into the sauce near the end of cooking. The finish is more translucent.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "all-purpose-flour-3",
+          "uses": [
+            "Cooked gravy",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tbsp",
+              "name": "potato starch",
+              "action": "add"
+            }
+          ],
+          "note": "Blend first with cold liquid. Add gradually near the end of cooking for a smooth finish.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsweetened-chocolate",
+      "name": "Unsweetened baking chocolate",
+      "category": "Baking essentials",
+      "aliases": [
+        "unsweetened chocolate",
+        "100% chocolate",
+        "unsweetened bakers chocolate"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "oz"
+      },
+      "role": "Cocoa solids and fat",
+      "limit": "Use for batter, not chocolate chips, tempering, shell coatings or sweetened chocolate.",
+      "options": [
+        {
+          "id": "unsweetened-chocolate-1",
+          "uses": [
+            "Brownie batter",
+            "Cake batter"
+          ],
+          "parts": [
+            {
+              "amount": 3,
+              "unit": "tbsp",
+              "name": "unsweetened cocoa powder",
+              "action": "add"
+            },
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "butter",
+              "action": "add"
+            }
+          ],
+          "note": "Mix the cocoa with melted butter. Add where the recipe uses melted chocolate. The finish may be less glossy.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        },
+        {
+          "id": "unsweetened-chocolate-2",
+          "uses": [
+            "Brownie batter",
+            "Cake batter"
+          ],
+          "parts": [
+            {
+              "amount": 3,
+              "unit": "tbsp",
+              "name": "unsweetened cocoa powder",
+              "action": "add"
+            },
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "vegetable oil",
+              "action": "add"
+            }
+          ],
+          "note": "Mix into a smooth paste. Expect a softer set than with solid chocolate.",
+          "sources": [
+            "UNL"
+          ]
+        },
+        {
+          "id": "unsweetened-chocolate-3",
+          "uses": [
+            "Brownie batter",
+            "Cake batter"
+          ],
+          "parts": [
+            {
+              "amount": 3,
+              "unit": "tbsp",
+              "name": "unsweetened cocoa powder",
+              "action": "add"
+            },
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "regular margarine",
+              "action": "add"
+            }
+          ],
+          "note": "Melt the margarine and stir in the cocoa. Salt and flavor may differ.",
+          "sources": [
+            "UNL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brown-sugar",
+      "name": "Packed brown sugar",
+      "category": "Sweeteners",
+      "aliases": [
+        "brown sugar",
+        "light brown sugar",
+        "dark brown sugar"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Moisture and sweetness",
+      "limit": "Use packed volume for the original sugar. These options are for baking, not candy or caramel.",
+      "options": [
+        {
+          "id": "brown-sugar-1",
+          "uses": [
+            "Cookies",
+            "Quick breads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "granulated sugar",
+              "action": "add"
+            },
+            {
+              "amount": 2,
+              "unit": "tsp",
+              "name": "molasses",
+              "action": "add"
+            }
+          ],
+          "note": "Work the molasses evenly into the sugar. The depth of flavor will depend on the molasses.",
+          "sources": [
+            "KA-sugar"
+          ]
+        },
+        {
+          "id": "brown-sugar-2",
+          "uses": [
+            "Cookies",
+            "Quick breads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "granulated sugar",
+              "action": "add"
+            }
+          ],
+          "note": "Use the same volume for a lighter flavor. Cookies may come out crisper.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "granulated-sugar",
+      "name": "Granulated sugar",
+      "category": "Sweeteners",
+      "aliases": [
+        "white sugar",
+        "white granulated sugar",
+        "granulated white sugar"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Sweetness and browning",
+      "limit": "Skip this change in meringue, candy, pale cakes or recipes that depend on sugar crystals.",
+      "options": [
+        {
+          "id": "granulated-sugar-1",
+          "uses": [
+            "Cookies",
+            "Quick breads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "firmly packed brown sugar",
+              "action": "add"
+            }
+          ],
+          "note": "Measure the brown sugar packed. It adds molasses flavor, color and moisture.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mayonnaise",
+      "name": "Mayonnaise",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "mayo",
+        "regular mayonnaise"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Creamy dressing base",
+      "limit": "For cold dressings only. These choices will not form a mayonnaise emulsion.",
+      "options": [
+        {
+          "id": "mayonnaise-1",
+          "uses": [
+            "Salad dressings",
+            "Bound salads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "plain yogurt",
+              "action": "add"
+            }
+          ],
+          "note": "Stir into the dressing. Expect a tangier, lighter finish.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        },
+        {
+          "id": "mayonnaise-2",
+          "uses": [
+            "Salad dressings",
+            "Bound salads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "sour cream",
+              "action": "add"
+            }
+          ],
+          "note": "Fold in gently. The dressing will be rich and slightly tart.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        },
+        {
+          "id": "mayonnaise-3",
+          "uses": [
+            "Salad dressings",
+            "Bound salads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "pureed cottage cheese",
+              "action": "add"
+            }
+          ],
+          "note": "Blend until smooth before measuring. Taste before adding salt. The dressing may still have a little grain.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dry-mustard",
+      "name": "Dry mustard",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "mustard powder",
+        "ground mustard",
+        "powdered mustard"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Sharp seasoning",
+      "limit": "Prepared mustard adds liquid, so this ratio is for cooked mixtures only.",
+      "options": [
+        {
+          "id": "dry-mustard-1",
+          "uses": [
+            "Cooked sauces",
+            "Casseroles"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "prepared mustard",
+              "action": "add"
+            }
+          ],
+          "note": "Stir into the wet ingredients. The vinegar and salt in prepared mustard will affect the seasoning.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barbecue-sauce",
+      "name": "Barbecue sauce",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "bbq sauce",
+        "barbeque sauce",
+        "bar-b-q sauce"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Sweet and tangy glaze",
+      "limit": "Use for ordinary cooking. This blend is not a shelf-stable preserving formula.",
+      "options": [
+        {
+          "id": "barbecue-sauce-1",
+          "uses": [
+            "Cooked glazes",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.75,
+              "unit": "cup",
+              "name": "ketchup",
+              "action": "add"
+            },
+            {
+              "amount": 2,
+              "unit": "tbsp",
+              "name": "prepared mustard",
+              "action": "add"
+            },
+            {
+              "amount": 2,
+              "unit": "tbsp",
+              "name": "brown sugar",
+              "action": "add"
+            }
+          ],
+          "note": "Mix until the sugar dissolves. Expect a sweet, tangy sauce with little smoke flavor.",
+          "sources": [
+            "UNL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garlic",
+      "name": "Fresh garlic",
+      "category": "Herbs & spices",
+      "aliases": [
+        "garlic",
+        "garlic clove",
+        "garlic cloves",
+        "fresh garlic cloves"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "clove"
+      },
+      "role": "Garlic flavor",
+      "limit": "Count small cloves only. Powder cannot replace whole roasted cloves or provide the texture of fresh garlic.",
+      "options": [
+        {
+          "id": "garlic-1",
+          "uses": [
+            "Soups and stews",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.125,
+              "unit": "tsp",
+              "name": "garlic powder",
+              "action": "add"
+            }
+          ],
+          "note": "Stir into the liquid. The flavor is less pungent. Use plain powder without added salt.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chives",
+      "name": "Fresh chives",
+      "category": "Herbs & spices",
+      "aliases": [
+        "chives",
+        "chopped chives"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Fresh onion flavor",
+      "limit": "Measure finely chopped chives. This swap is for fresh green tops, not dried herbs.",
+      "options": [
+        {
+          "id": "chives-1",
+          "uses": [
+            "Garnish",
+            "Cold dips"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "finely chopped green onion tops",
+              "action": "add"
+            }
+          ],
+          "note": "Use the green ends only. Expect a slightly stronger onion flavor.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parsley",
+      "name": "Fresh parsley",
+      "category": "Herbs & spices",
+      "aliases": [
+        "parsley",
+        "chopped parsley",
+        "flat leaf parsley"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Herbal seasoning",
+      "limit": "Use these ratios in cooked dishes. Dried parsley will not replace fresh leaves in tabbouleh or as a fresh garnish.",
+      "options": [
+        {
+          "id": "parsley-1",
+          "uses": [
+            "Soups and stews",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "dried parsley flakes",
+              "action": "add"
+            }
+          ],
+          "note": "Add earlier in cooking so the flakes soften. The green color will be less vivid.",
+          "sources": [
+            "CSU",
+            "UNL"
+          ]
+        },
+        {
+          "id": "parsley-2",
+          "uses": [
+            "Soups and stews",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "finely ground dried parsley",
+              "action": "add"
+            }
+          ],
+          "note": "Stir the powder into the liquid. It disperses more evenly than flakes.",
+          "sources": [
+            "UNL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ginger",
+      "name": "Fresh ginger",
+      "category": "Herbs & spices",
+      "aliases": [
+        "ginger root",
+        "grated ginger",
+        "fresh ginger root"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Warm spice",
+      "limit": "Measure grated fresh ginger. This will not replace the texture of sliced, candied or pickled ginger.",
+      "options": [
+        {
+          "id": "ginger-1",
+          "uses": [
+            "Spiced batters",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.125,
+              "unit": "tsp",
+              "name": "ground ginger",
+              "action": "add"
+            }
+          ],
+          "note": "Mix the powder evenly into the batter or sauce. It tastes warmer and less citrusy than fresh ginger.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lemon-zest",
+      "name": "Lemon zest",
+      "category": "Herbs & spices",
+      "aliases": [
+        "grated lemon peel",
+        "lemon rind",
+        "fresh lemon zest"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Citrus aroma",
+      "limit": "This replaces the aroma of grated zest. It supplies neither lemon juice acidity nor strips of peel.",
+      "options": [
+        {
+          "id": "lemon-zest-1",
+          "uses": [
+            "Cakes",
+            "Cookies"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "lemon extract",
+              "action": "add"
+            }
+          ],
+          "note": "Add to the wet ingredients. The flavor will be more uniform and there will be no flecks of zest.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pumpkin-pie-spice",
+      "name": "Pumpkin pie spice",
+      "category": "Herbs & spices",
+      "aliases": [
+        "pumpkin spice",
+        "pumpkin spice blend"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Warm spice blend",
+      "limit": "This is a dry blend for baking. It does not replace sweetened pumpkin syrup or pumpkin purée.",
+      "options": [
+        {
+          "id": "pumpkin-pie-spice-1",
+          "uses": [
+            "Pies",
+            "Muffins",
+            "Cookies"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground cinnamon",
+              "action": "add"
+            },
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "ground ginger",
+              "action": "add"
+            },
+            {
+              "amount": 0.125,
+              "unit": "tsp",
+              "name": "ground allspice",
+              "action": "add"
+            },
+            {
+              "amount": 0.125,
+              "unit": "tsp",
+              "name": "ground nutmeg",
+              "action": "add"
+            }
+          ],
+          "note": "Mix evenly before adding. The blend may be less clove-forward than a commercial mix.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "allspice",
+      "name": "Ground allspice",
+      "category": "Herbs & spices",
+      "aliases": [
+        "allspice",
+        "all spice",
+        "allspice powder"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Warm spice flavor",
+      "limit": "For ground spice only. This blend cannot replace whole berries in infusions.",
+      "options": [
+        {
+          "id": "allspice-1",
+          "uses": [
+            "Spiced batters",
+            "Cookies"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground cinnamon",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground cloves",
+              "action": "add"
+            }
+          ],
+          "note": "Mix the spices first. The clove note may stand out more than in allspice.",
+          "sources": [
+            "UNL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "onion",
+      "name": "Fresh chopped onion",
+      "category": "Herbs & spices",
+      "aliases": [
+        "onion",
+        "chopped onion",
+        "diced onion",
+        "fresh onion"
+      ],
+      "basis": {
+        "amount": 0.25,
+        "unit": "cup"
+      },
+      "role": "Onion seasoning",
+      "limit": "Use when flavor matters more than bulk. For caramelized onions or crunchy toppings, use fresh onions.",
+      "options": [
+        {
+          "id": "onion-1",
+          "uses": [
+            "Soups and stews",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "instant minced onion",
+              "action": "add"
+            }
+          ],
+          "note": "Follow the package instructions for rehydrating. Expect less bulk and little bite.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        },
+        {
+          "id": "onion-2",
+          "uses": [
+            "Soups and stews",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "onion powder",
+              "action": "add"
+            }
+          ],
+          "note": "Stir into the cooking liquid. It adds flavor without pieces of onion. Avoid onion salt.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    }
+  ]
+}
