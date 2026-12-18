@@ -654,6 +654,7 @@ body{font-family:Arial,Helvetica,sans-serif}
 .aks-tools-home .aks-tool-card .guide-card-description,
 .aks-tools-library .aks-tool-card .guide-card-description{min-height:0;height:auto}
 .aks-tools-home .aks-tool-card .aks-tool-button,
+.aks-tools-library button.aks-tool-button,
 .aks-tools-library .aks-tool-card .aks-tool-button{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   margin-top:auto;background:#07ae58;color:#fff;border:2px solid transparent;
@@ -708,12 +709,15 @@ body{font-family:Arial,Helvetica,sans-serif}
 
 /* Live Tools links: match the Guides call-to-action behavior. */
 .aks-tools-home .aks-tool-card a.aks-tool-button,
+.aks-tools-library button.aks-tool-button,
 .aks-tools-library .aks-tool-card a.aks-tool-button{opacity:1;cursor:pointer;text-decoration:none;transition:background-color .18s ease,transform .18s ease,box-shadow .18s ease}
 @media(hover:hover){
  .aks-tools-home .aks-tool-card a.aks-tool-button:hover,
- .aks-tools-library .aks-tool-card a.aks-tool-button:hover{background:#058e49;transform:translateY(-3px);box-shadow:0 5px 0 #047a3d}
+ .aks-tools-library button.aks-tool-button:hover,
+.aks-tools-library .aks-tool-card a.aks-tool-button:hover{background:#058e49;transform:translateY(-3px);box-shadow:0 5px 0 #047a3d}
 }
 .aks-tools-home .aks-tool-card a.aks-tool-button:focus-visible,
+.aks-tools-library button.aks-tool-button:focus-visible,
 .aks-tools-library .aks-tool-card a.aks-tool-button:focus-visible{outline:3px solid #fef200;outline-offset:4px}
 .aks-tool-pending{max-width:760px;margin:40px auto;padding:35px;background:#f7faf6;border:1px solid #dce6dc;border-radius:17px;text-align:center}
 .aks-tool-pending h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 15px}
@@ -722,7 +726,8 @@ body{font-family:Arial,Helvetica,sans-serif}
 @media(max-width:720px){.aks-tool-pending{margin:20px auto;padding:24px}}
 @media(prefers-reduced-motion:reduce){
  .aks-tools-home .aks-tool-card a.aks-tool-button,
- .aks-tools-library .aks-tool-card a.aks-tool-button{transition:none}
+ .aks-tools-library button.aks-tool-button,
+.aks-tools-library .aks-tool-card a.aks-tool-button{transition:none}
 }
 
 /* Tool title links share the exact Guides card text-link styling. */
