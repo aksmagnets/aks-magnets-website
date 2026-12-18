@@ -152,7 +152,7 @@ function start(data){
   window.addEventListener('hashchange',restore);
   restore();
 }
-fetch('./substitutions.json?v=1').then(r=>{
+fetch('./substitutions.json?v=2').then(r=>{
   if(!r.ok)throw Error('Data unavailable');
   return r.json();
 }).then(start).catch(()=>{
