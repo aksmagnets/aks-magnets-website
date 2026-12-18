@@ -1,5 +1,5 @@
 {
-  "version": "3C.2",
+  "version": "3C.5a",
   "reviewed": "2026-12-18",
   "scope": "Ordinary cooking and baking only. No canning, preservation, infant formula or medical nutrition. No allergy or dietary guarantees. Check every product label and cross-contact information.",
   "sources": {
@@ -1531,6 +1531,1096 @@
           ],
           "note": "Stir into the cooking liquid. It adds flavor without pieces of onion. Avoid onion salt.",
           "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "half-and-half",
+      "name": "Half-and-half",
+      "category": "Dairy & fats",
+      "aliases": [
+        "half & half",
+        "half n half",
+        "half and half cream"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Creaminess",
+      "limit": "For stirring into drinks or soups. Neither option will whip.",
+      "options": [
+        {
+          "id": "half-and-half-1",
+          "uses": [
+            "Coffee",
+            "Cream soups"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "light cream (20% fat)",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "whole milk",
+              "action": "add"
+            }
+          ],
+          "note": "Stir together first. For soup, add near the end over low heat.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "half-and-half-2",
+          "uses": [
+            "Coffee",
+            "Cream soups"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "unsweetened evaporated milk",
+              "action": "add"
+            }
+          ],
+          "note": "Use straight from the can. Expect a slightly cooked milk flavor.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plain-yogurt",
+      "name": "Plain yogurt",
+      "category": "Dairy & fats",
+      "aliases": [
+        "yogurt",
+        "plain yoghurt",
+        "unflavored yogurt",
+        "regular yogurt"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Tang and body",
+      "limit": "For regular unsweetened yogurt. Strained Greek yogurt and live starter cultures need different treatment.",
+      "options": [
+        {
+          "id": "plain-yogurt-1",
+          "uses": [
+            "Cold dips",
+            "Salad dressings"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "sour cream",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk until smooth. The dip will taste richer.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "plain-yogurt-2",
+          "uses": [
+            "Cold dips"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "smooth blended cottage cheese",
+              "action": "add"
+            }
+          ],
+          "note": "Blend before measuring. Taste before salting.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "plain-yogurt-3",
+          "uses": [
+            "Salad dressings",
+            "Pancake batter"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "cultured buttermilk",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a thinner mixture. Pancakes may spread farther on the griddle.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skim-milk",
+      "name": "Skim milk",
+      "category": "Dairy & fats",
+      "aliases": [
+        "nonfat milk",
+        "fat free milk",
+        "skimmed milk",
+        "0% milk"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Liquid and milk solids",
+      "limit": "Use instant nonfat milk powder. Check the package ratio if the powder is concentrated.",
+      "options": [
+        {
+          "id": "skim-milk-1",
+          "uses": [
+            "Pancake batter",
+            "Muffin batter"
+          ],
+          "parts": [
+            {
+              "amount": 0.3333333333333333,
+              "unit": "cup",
+              "name": "instant nonfat dry milk",
+              "action": "add"
+            },
+            {
+              "amount": 0.875,
+              "unit": "cup",
+              "name": "water",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk until the powder dissolves before adding to the batter.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coconut-milk",
+      "name": "Unsweetened canned coconut milk",
+      "category": "Dairy & fats",
+      "aliases": [
+        "coconut milk",
+        "full fat coconut milk",
+        "canned coconut milk"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Creamy liquid",
+      "limit": "Only for mild soups where coconut flavor is optional. This swap contains dairy and has less fat.",
+      "options": [
+        {
+          "id": "coconut-milk-1",
+          "uses": [
+            "Nonacidic cream soups"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "whole milk",
+              "action": "add"
+            }
+          ],
+          "note": "Turn down the heat before stirring in the milk. The soup will be lighter.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coconut-cream",
+      "name": "Unsweetened coconut cream",
+      "category": "Dairy & fats",
+      "aliases": [
+        "coconut cream",
+        "canned coconut cream"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Richness",
+      "limit": "For savory dishes only. Sweetened cream of coconut is a different product.",
+      "options": [
+        {
+          "id": "coconut-cream-1",
+          "uses": [
+            "Cream soups",
+            "Simmered sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "heavy cream",
+              "action": "add"
+            }
+          ],
+          "note": "Stir in near the end. This adds dairy and loses the coconut flavor.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vegetable-oil",
+      "name": "Vegetable oil",
+      "category": "Dairy & fats",
+      "aliases": [
+        "cooking oil",
+        "canola oil",
+        "neutral oil"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Pan fat",
+      "limit": "For gentle sautéing only. Excludes baking, high-heat searing and deep-frying.",
+      "options": [
+        {
+          "id": "vegetable-oil-1",
+          "uses": [
+            "Sautéing vegetables"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "melted butter",
+              "action": "add"
+            }
+          ],
+          "note": "Keep the heat moderate so the milk solids do not burn.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "vegetable-oil-2",
+          "uses": [
+            "Sautéing vegetables"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "melted full-fat stick margarine",
+              "action": "add"
+            }
+          ],
+          "note": "Choose a product labeled for cooking. Taste before adding salt.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "melted-shortening",
+      "name": "Melted shortening",
+      "category": "Dairy & fats",
+      "aliases": [
+        "shortening",
+        "vegetable shortening",
+        "melted vegetable shortening"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Liquid fat",
+      "limit": "The recipe must call for melting the shortening. Solid shortening behaves differently in pie dough and frosting.",
+      "options": [
+        {
+          "id": "melted-shortening-1",
+          "uses": [
+            "Muffins with melted shortening",
+            "Quick breads with melted shortening"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "neutral vegetable oil",
+              "action": "add"
+            }
+          ],
+          "note": "Mix with the wet ingredients. The crumb may feel softer after cooling.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pastry-flour",
+      "name": "Pastry flour",
+      "category": "Flour & starch",
+      "aliases": [
+        "white pastry flour",
+        "unbleached pastry flour"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Tender crumb",
+      "limit": "For white pastry flour in simple doughs. Avoid using this ratio for whole wheat pastry flour.",
+      "options": [
+        {
+          "id": "pastry-flour-1",
+          "uses": [
+            "Pie crust",
+            "Biscuits"
+          ],
+          "parts": [
+            {
+              "amount": 0.875,
+              "unit": "cup",
+              "name": "all-purpose flour",
+              "action": "add"
+            }
+          ],
+          "note": "Spoon and level the flour. Mix lightly to keep the dough tender.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corn-syrup",
+      "name": "Light corn syrup",
+      "category": "Sweeteners",
+      "aliases": [
+        "corn syrup",
+        "white corn syrup",
+        "clear corn syrup"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Sweetness and gloss",
+      "limit": "For simple glazes only. Candy and caramel depend on how the sugars crystallize.",
+      "options": [
+        {
+          "id": "corn-syrup-1",
+          "uses": [
+            "Sweet glazes"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "honey",
+              "action": "add"
+            }
+          ],
+          "note": "Brush on near the end of cooking. Honey brings a floral note and browns quickly.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "corn-syrup-2",
+          "uses": [
+            "Stovetop glazes"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "granulated sugar",
+              "action": "add"
+            },
+            {
+              "amount": 0.25,
+              "unit": "cup",
+              "name": "water",
+              "action": "add"
+            }
+          ],
+          "note": "Warm gently until clear. The glaze may turn grainy as it cools.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "category": "Sweeteners",
+      "aliases": [
+        "liquid honey",
+        "runny honey"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Sweetness",
+      "limit": "For warm sauces where honey flavor and stickiness are optional. This mixture can crystallize as it cools.",
+      "options": [
+        {
+          "id": "honey-1",
+          "uses": [
+            "Warm sweet sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1.25,
+              "unit": "cup",
+              "name": "granulated sugar",
+              "action": "add"
+            },
+            {
+              "amount": 0.25,
+              "unit": "cup",
+              "name": "water",
+              "action": "add"
+            }
+          ],
+          "note": "Dissolve the sugar in the water over low heat. Stir the syrup into the sauce.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chicken-broth",
+      "name": "Chicken broth",
+      "category": "Pantry staples",
+      "aliases": [
+        "chicken stock",
+        "chicken bouillon broth"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Savory liquid",
+      "limit": "Bouillon strength varies. Use the label dilution if it differs. Avoid for recipes that reduce the broth heavily.",
+      "options": [
+        {
+          "id": "chicken-broth-1",
+          "uses": [
+            "Soups and stews",
+            "Cooking rice"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "chicken bouillon granules",
+              "action": "add"
+            },
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "hot water",
+              "action": "add"
+            }
+          ],
+          "note": "Stir until dissolved. Check the seasoning before adding salt.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beef-broth",
+      "name": "Beef broth",
+      "category": "Pantry staples",
+      "aliases": [
+        "beef stock",
+        "beef bouillon broth"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Savory liquid",
+      "limit": "Follow the label if the concentration differs. This lacks the body of a rich stock for reductions.",
+      "options": [
+        {
+          "id": "beef-broth-1",
+          "uses": [
+            "Soups and stews",
+            "Pan gravy"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "beef bouillon granules",
+              "action": "add"
+            },
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "hot water",
+              "action": "add"
+            }
+          ],
+          "note": "Dissolve fully before adding to the pot. Hold back extra salt until you taste the dish.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cracker-crumbs",
+      "name": "Cracker crumbs",
+      "category": "Pantry staples",
+      "aliases": [
+        "crushed crackers",
+        "saltine crumbs",
+        "crushed saltines"
+      ],
+      "basis": {
+        "amount": 0.75,
+        "unit": "cup"
+      },
+      "role": "Dry coating",
+      "limit": "For fine, dry crumbs. Large panko flakes will coat differently.",
+      "options": [
+        {
+          "id": "cracker-crumbs-1",
+          "uses": [
+            "Breading",
+            "Casserole toppings"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "plain dry breadcrumbs",
+              "action": "add"
+            }
+          ],
+          "note": "Distribute evenly. Plain crumbs may need more seasoning than salted crackers.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cooked-rice",
+      "name": "Cooked white rice",
+      "category": "Pantry staples",
+      "aliases": [
+        "cooked rice",
+        "leftover rice",
+        "white rice cooked"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Grain base",
+      "limit": "Measure after cooking. Excludes uncooked rice, sushi and risotto.",
+      "options": [
+        {
+          "id": "cooked-rice-1",
+          "uses": [
+            "Grain bowls",
+            "Rice salads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "cooked brown rice",
+              "action": "add"
+            }
+          ],
+          "note": "Expect firmer grains and a nutty flavor.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "cooked-rice-2",
+          "uses": [
+            "Grain bowls",
+            "Rice salads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "cooked pearl barley",
+              "action": "add"
+            }
+          ],
+          "note": "Barley stays chewy and contains gluten.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "cooked-rice-3",
+          "uses": [
+            "Grain bowls",
+            "Rice salads"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "cooked bulgur",
+              "action": "add"
+            }
+          ],
+          "note": "Fluff before measuring. Bulgur is wheat and contains gluten.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tomato-juice",
+      "name": "Tomato juice",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "plain tomato juice",
+        "unsweetened tomato juice"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Tomato liquid",
+      "limit": "For cooking with plain tomato products only. Excludes canning and preserving.",
+      "options": [
+        {
+          "id": "tomato-juice-1",
+          "uses": [
+            "Soup bases",
+            "Stews"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "plain tomato sauce",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "water",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk together. Use plain American-style canned sauce and check the salt level.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worcestershire",
+      "name": "Worcestershire sauce",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "worcestershire",
+        "worcester sauce",
+        "worchestershire sauce"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Tangy seasoning",
+      "limit": "Best where a thicker, sweeter sauce blends into the dish. Check both labels for allergens.",
+      "options": [
+        {
+          "id": "worcestershire-1",
+          "uses": [
+            "Meatloaf",
+            "Burger mixtures"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "bottled steak sauce",
+              "action": "add"
+            }
+          ],
+          "note": "Mix into the other seasonings. Expect more tomato flavor and less sharpness.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lemon-juice",
+      "name": "Lemon juice",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "fresh lemon juice",
+        "squeezed lemon juice"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Acidity",
+      "limit": "For seasoning only. Excludes canning, baking, curing and dishes that need a lemon flavor.",
+      "options": [
+        {
+          "id": "lemon-juice-1",
+          "uses": [
+            "Salad dressings",
+            "Finishing savory soups"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "white wine vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Stir in gradually and taste. Vinegar adds sharpness without citrus aroma.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "onion-powder",
+      "name": "Onion powder",
+      "category": "Herbs & spices",
+      "aliases": [
+        "powdered onion",
+        "ground onion"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Onion flavor",
+      "limit": "For dishes with time to soften fresh onion. Avoid in dry rubs.",
+      "options": [
+        {
+          "id": "onion-powder-1",
+          "uses": [
+            "Soups and stews",
+            "Cooked sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "cup",
+              "name": "finely chopped fresh onion",
+              "action": "add"
+            }
+          ],
+          "note": "Soften early in cooking. The onion adds moisture and small pieces.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white-pepper",
+      "name": "Ground white pepper",
+      "category": "Herbs & spices",
+      "aliases": [
+        "white pepper",
+        "white pepper powder"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Peppery heat",
+      "limit": "Use when visible dark specks are acceptable.",
+      "options": [
+        {
+          "id": "white-pepper-1",
+          "uses": [
+            "Cream soups",
+            "Mashed potatoes"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "ground black pepper",
+              "action": "add"
+            }
+          ],
+          "note": "Season gradually. Black pepper has a sharper aroma and will show in pale dishes.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horseradish",
+      "name": "Fresh grated horseradish",
+      "category": "Herbs & spices",
+      "aliases": [
+        "horseradish root",
+        "fresh horseradish",
+        "grated horseradish"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Pungency",
+      "limit": "Choose plain prepared horseradish packed in vinegar. Creamy sandwich sauce is much milder.",
+      "options": [
+        {
+          "id": "horseradish-1",
+          "uses": [
+            "Cold dips",
+            "Cocktail sauce"
+          ],
+          "parts": [
+            {
+              "amount": 2,
+              "unit": "tbsp",
+              "name": "prepared horseradish",
+              "action": "add"
+            }
+          ],
+          "note": "Stir in gradually. Taste before adding any other vinegar.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mint",
+      "name": "Fresh mint",
+      "category": "Herbs & spices",
+      "aliases": [
+        "mint leaves",
+        "chopped mint",
+        "fresh mint leaves"
+      ],
+      "basis": {
+        "amount": 0.25,
+        "unit": "cup"
+      },
+      "role": "Herbal flavor",
+      "limit": "Measure chopped leaves. This works for infused flavor only, excluding garnish and drinks.",
+      "options": [
+        {
+          "id": "mint-1",
+          "uses": [
+            "Simmered sauces",
+            "Lamb stews"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "dried mint leaves",
+              "action": "add"
+            }
+          ],
+          "note": "Crumble into the liquid and let the leaves soften. Expect less fresh aroma.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basil",
+      "name": "Fresh basil",
+      "category": "Herbs & spices",
+      "aliases": [
+        "basil",
+        "chopped basil",
+        "fresh basil leaves"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Herbal flavor",
+      "limit": "Measure finely chopped fresh leaves without stems. Use dried leaves only. Ground powder is stronger.",
+      "options": [
+        {
+          "id": "basil-1",
+          "uses": [
+            "Tomato sauces",
+            "Vegetable soups"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "dried basil leaves",
+              "action": "add"
+            }
+          ],
+          "note": "Simmer with the tomatoes or broth. Dried basil loses the fresh sweetness needed for pesto.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oregano",
+      "name": "Fresh oregano",
+      "category": "Herbs & spices",
+      "aliases": [
+        "oregano",
+        "chopped oregano",
+        "fresh oregano leaves"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Herbal flavor",
+      "limit": "Measure finely chopped fresh leaves without stems. Use dried leaves only. Ground powder is stronger.",
+      "options": [
+        {
+          "id": "oregano-1",
+          "uses": [
+            "Tomato sauces",
+            "Braised vegetables"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "dried oregano leaves",
+              "action": "add"
+            }
+          ],
+          "note": "Rub the leaves between your fingers and add early. Taste before adding more.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thyme",
+      "name": "Fresh thyme",
+      "category": "Herbs & spices",
+      "aliases": [
+        "thyme",
+        "chopped thyme",
+        "fresh thyme leaves"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Herbal flavor",
+      "limit": "Measure finely chopped fresh leaves without stems. Use dried leaves only. Ground powder is stronger.",
+      "options": [
+        {
+          "id": "thyme-1",
+          "uses": [
+            "Stews",
+            "Pan gravy"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "dried thyme leaves",
+              "action": "add"
+            }
+          ],
+          "note": "Add while the liquid simmers so the tiny leaves can soften.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rosemary",
+      "name": "Fresh rosemary",
+      "category": "Herbs & spices",
+      "aliases": [
+        "rosemary",
+        "chopped rosemary",
+        "fresh rosemary leaves"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Herbal flavor",
+      "limit": "Measure finely chopped fresh leaves without stems. Use dried leaves only. Ground powder is stronger.",
+      "options": [
+        {
+          "id": "rosemary-1",
+          "uses": [
+            "Pot roasts",
+            "Bean stews"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "dried rosemary leaves",
+              "action": "add"
+            }
+          ],
+          "note": "Crush the needles finely before adding them. Give them time to soften in the cooking liquid.",
+          "sources": [
+            "UNL",
             "CSU"
           ]
         }
