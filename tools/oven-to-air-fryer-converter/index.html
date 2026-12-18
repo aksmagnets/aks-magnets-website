@@ -21,20 +21,22 @@
 .topline{justify-content:space-between}.fields label{flex:1;min-width:0;font-weight:750;font-size:15px}.fields label:first-child{flex:1.25}
 #app input,#app select,#app button{font:inherit;color:#111;background:white;border:1px solid #869e8d;border-radius:10px;padding:10px 12px;min-height:46px}
 #app input,#app select{display:block;width:100%;margin-top:5px;font-size:17px}
-#app button{font-weight:800;cursor:pointer}#app button:hover{box-shadow:inset 0 0 0 2px #106335}
+#app button{font-weight:800;cursor:pointer}#app .units button:hover{box-shadow:inset 0 0 0 2px #066c36}
 #app .units{display:flex;gap:3px;padding:3px;border:1px solid #b3c9bb;border-radius:12px;background:white}
-#app .units button{min-height:38px;border:0;padding:6px 14px;background:transparent}
+#app .units button{min-height:38px;border:0;padding:6px 14px;background:#e3f7eb;color:#065d32}
 #app .units [aria-pressed=true]{background:#066c36;color:white;border-radius:8px}
-#app #go{margin:18px 0 0;width:100%;background:#fef200;border:2px solid #111;text-transform:uppercase;letter-spacing:.015em;box-shadow:0 3px #111}
-#app #go:hover{background:#ffe820}
+#app #go,#app .actions button{border:2px solid transparent;box-shadow:0 4px 0 #047a3d}
+#app #go{margin:18px 0 0;width:100%;background:#07ae58;color:#101b12;text-transform:uppercase;letter-spacing:.015em}
+#app .actions button{background:#047638;color:#fff;box-shadow:0 3px 0 #035830}
+@media(hover:hover){#app #go:hover,#app .actions button:hover{background:#065f33;color:#fff;box-shadow:0 4px 0 #034323}}
+#app #go:active,#app .actions button:active{transform:translateY(2px);box-shadow:none}
 #answer{padding-top:20px;scroll-margin-top:100px}
 .numbers{margin:12px 0;gap:0;background:white;border-radius:14px;border:1px solid #bedbc6;padding:16px 0;text-align:center}
 .numbers div{width:33.333%;font-size:14px;font-weight:700}.numbers div+div{border-left:1px solid #bedbc6}
 .numbers strong{display:block;font-size:clamp(24px,2.6vw,36px);line-height:1.25;color:#046532;letter-spacing:-.04em}
 #app a,#more a{color:#065d32;font-weight:bold;text-decoration:underline}
 #app #notice{color:#90240b;font-weight:bold;margin:12px 0}
-#app #reset{background:transparent;border-color:transparent;text-decoration:underline}
-#app .actions{margin-top:12px;gap:6px}#app #status{font-size:14px;margin:6px 0 0}
+#app .actions{margin-top:12px;gap:10px;flex-wrap:wrap}#app #status{font-size:14px;margin:6px 0 0}
 #app [hidden]{display:none}#app :focus-visible,summary:focus-visible,.menu-button:focus-visible{outline:3px solid #254bb6;outline-offset:3px}
 #more h2{font-size:23px;margin:0 0 10px}#more table{width:100%;border-collapse:collapse;text-align:center;font-size:15px;margin:12px 0 18px}
 #more td,#more th{padding:9px 4px;border-bottom:1px solid #d8e8de}#more th{background:#066a34;color:white}
