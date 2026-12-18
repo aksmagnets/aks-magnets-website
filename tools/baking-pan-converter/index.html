@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../../favicon.png?v=transparent-corners-2">
+<title>Baking Pan Converter | AKS Magnets</title>
+<meta name="description" content="Adjust a recipe for round, square or rectangular baking pans in inches or centimeters. Compare batter depth and scale ingredients for one or more pans.">
+<link rel="canonical" href="https://aksmagnets.com/tools/baking-pan-converter/">
+<link rel="stylesheet" href="../../styles.css?v=tool-actions-45"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Baking Pan Converter","url":"https://aksmagnets.com/tools/baking-pan-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Adjust a recipe for round, square or rectangular baking pans in inches or centimeters. Compare batter depth and scale ingredients for one or more pans.","publisher":{"@id":"https://aksmagnets.com/#organization"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Baking Pan Converter | AKS Magnets">
+<meta property="og:description" content="Adjust a recipe for round, square or rectangular baking pans in inches or centimeters. Compare batter depth and scale ingredients for one or more pans.">
+<meta property="og:url" content="https://aksmagnets.com/tools/baking-pan-converter/">
+<meta property="og:site_name" content="AKS Magnets">
+<meta property="og:image" content="https://aksmagnets.com/guides/kitchen-measurement-conversions-thumb.webp">
+<meta property="og:image:alt" content="Measuring cups, spoons, flour and a liquid jug on a kitchen counter">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="pan.css?v=1"><noscript><style>#app form,#app .pan-actions{display:none}</style></noscript></head><body><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="../../" aria-label="AKS Magnets home"><img class="brand-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="brand-fallback">AKS MAGNETS</span></a><button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="../../">Home</a><a href="../../#products">Products</a><a href="../">Tools</a><a href="../../guides/">Guides</a><a href="../../recipes/">Recipes</a><a href="../../#about">About</a><a href="mailto:aksmagnets@gmail.com">Contact</a></nav></div></header>
+<main><section class="section guides-library aks-tools-library aft-page"><div class="shell">
+<p class="af-breadcrumb"><a href="../">← All Tools</a></p>
+<div class="section-heading guide-library-heading-row"><span aria-hidden="true"></span><h1 class="guide-library-art-heading aks-tools-svg-title aks-tool-detail-title" style="--tool-heading-width:474.6px"><img src="../baking-pan-converter-title.svg" alt="Baking Pan Converter" width="475" height="46"></h1><span aria-hidden="true"></span></div>
+<div class="aft-layout"><section id="app" class="aks-tool-interactive-frame">
+<noscript>Enable JavaScript to calculate a result or use the conversion chart below.</noscript>
+<form id="pans" novalidate>
+<h2>Compare baking pans</h2>
+<p>Measure inside the rim of straight-sided pans. Enter decimals or fractions such as 8.5 or 8 1/2. You can use a different unit for each pan.</p>
+<div class="pans"><fieldset id="from"><legend>Original recipe pan</legend>
+<label>Common sizes<select id="fromPreset"><option value="">Custom size</option></select></label>
+<div class="pair"><label>Shape<select id="fromShape"><option value="rect">Rectangle</option><option value="square">Square</option><option value="round">Round</option></select></label>
+<label>Unit<select id="fromUnit"><option value="in">Inches</option><option value="cm">Centimeters</option></select></label></div>
+<div class="pair"><label><span id="fromLabel">Length</span><input id="fromA" type="text" maxlength="24" autocomplete="off" required></label>
+<label id="fromWidth">Width<input id="fromB" type="text" maxlength="24" autocomplete="off"></label></div>
+<label style="margin-top:10px">Number of pans<input id="fromCount" inputmode="numeric" maxlength="3" value="1" required></label></fieldset><fieldset id="to"><legend>Your baking pan</legend>
+<label>Common sizes<select id="toPreset"><option value="">Custom size</option></select></label>
+<div class="pair"><label>Shape<select id="toShape"><option value="rect">Rectangle</option><option value="square">Square</option><option value="round">Round</option></select></label>
+<label>Unit<select id="toUnit"><option value="in">Inches</option><option value="cm">Centimeters</option></select></label></div>
+<div class="pair"><label><span id="toLabel">Length</span><input id="toA" type="text" maxlength="24" autocomplete="off" required></label>
+<label id="toWidth">Width<input id="toB" type="text" maxlength="24" autocomplete="off"></label></div>
+<label style="margin-top:10px">Number of pans<input id="toCount" inputmode="numeric" maxlength="3" value="1" required></label></fieldset></div>
+<button class="button button-guides guide-read-link aks-tool-button" id="go"><svg class="guide-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg><span>Convert Pan Size</span></button>
+<p id="notice" role="alert" hidden></p></form>
+<section id="answer" hidden aria-labelledby="results">
+<div aria-live="polite" aria-atomic="true">
+<h2 id="results">Your recipe adjustment</h2>
+<div class="stats"><div>Multiply by<strong id="factor"></strong></div><div>Recipe needed<strong id="percent"></strong></div><div>Adjustment<strong id="change"></strong></div></div>
+<p id="advice"></p><p id="depth"></p></div>
+<details id="adjust"><summary>Adjust an ingredient</summary>
+<div class="pair"><label>Original amount<input type="text" id="amount" maxlength="24" value="200" autocomplete="off"></label>
+<label>Unit<select id="measure"><option>g</option><option>kg</option><option>oz</option><option>lb</option><option>mL</option><option>L</option><option>cups</option><option>tbsp</option><option>tsp</option><option>eggs</option><option>other</option></select></label></div>
+<p id="ingredientError" role="alert"></p><output id="adjusted" for="amount measure"></output>
+<p id="eggTip" hidden>For part of a whole egg, lightly whisk it and weigh the fraction you need. For 1.6 eggs, use one egg plus 60% of another beaten egg.</p>
+<p>Each amount uses the unrounded multiplier. Change the amount to check another ingredient.</p></details>
+</section>
+<div class="pan-actions"><button class="button button-guides guide-read-link aks-tool-button" id="copy" hidden><svg class="guide-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h12v13H9z M15 5V3H3v12h3"/></svg><span>Copy Result Link</span></button><button class="button button-guides guide-read-link aks-tool-button" type="button" id="swap"><svg class="guide-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg><span>Swap Pans</span></button><button class="button button-guides guide-read-link aks-tool-button" id="reset"><svg class="guide-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6 M3 11a9 9 0 1 1 2 7"/></svg><span>Reset</span></button></div>
+<p id="status" role="status"></p><input id="manual" aria-label="Result link" readonly hidden>
+<p style="margin:16px 0 0">Measuring by weight? <a href="../cups-to-grams-converter/">Convert cups to grams →</a></p></section><aside class="aft-sidebar" aria-label="Related AKS Magnets product"><div class="af-product aft-product"><p class="af-eyebrow">KEEP IT ON YOUR FRIDGE</p><a class="af-amazon-image" href="https://www.amazon.com/dp/B08TRRTNWQ?maas=maas_adg_6766FC894E970C5497D9DC88D7A27D15_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer" aria-label="View Kitchen Conversion Chart on Amazon"><img src="../../KCM.webp" alt="AKS Magnets Kitchen Conversion Chart reference magnet" loading="lazy"><span class="af-amazon-overlay" aria-hidden="true"></span></a><h2><a class="af-amazon-title" href="https://www.amazon.com/dp/B08TRRTNWQ?maas=maas_adg_6766FC894E970C5497D9DC88D7A27D15_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer" aria-label="View Kitchen Conversion Chart on Amazon">Kitchen Conversion Chart Magnet</a></h2><p>Prefer a quick reference without reaching for your phone? Keep common kitchen measurement conversions right on your refrigerator.</p><a class="amazon-link button button-primary product-amazon-button" href="https://www.amazon.com/dp/B08TRRTNWQ?maas=maas_adg_6766FC894E970C5497D9DC88D7A27D15_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer" aria-label="View Kitchen Conversion Chart on Amazon"><svg class="amazon-mark" viewBox="0 0 30 26" aria-hidden="true" focusable="false"><text x="6" y="19" font-size="23" font-family="Arial,Helvetica,sans-serif" font-weight="bold" fill="currentColor">a</text><path d="M6 22c5 4 13 4 19-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M20.5 21l4.8-.7-.7 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>View On Amazon</span></a><p class="af-variant">Prefer gray? <a href="https://www.amazon.com/dp/B0CJLXDHH4?maas=maas_adg_9300ED968EB7F4656950F4FB79C18205_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer">View gray version ↗</a></p></div></aside><section id="more"><h2>Common baking pan conversions</h2>
+<p>These amounts aim for the same starting batter depth. Check that your pan has enough room for the batter to rise.</p>
+<table><thead><tr><th>Recipe pan</th><th>Your pan</th><th>Multiply by</th></tr></thead><tbody>
+<tr><td>8″ square</td><td>9″ round</td><td>0.99×</td></tr>
+<tr><td>8″ square</td><td>9″ square</td><td>1.27×</td></tr>
+<tr><td>9″ × 13″</td><td>8″ square</td><td>0.55×</td></tr>
+<tr><td>8″ square</td><td>9″ × 13″</td><td>1.83×</td></tr>
+<tr><td>Two 8″ rounds</td><td>9″ × 13″</td><td>1.16×</td></tr>
+<tr><td>20 cm round</td><td>25 cm round</td><td>1.56×</td></tr>
+</tbody></table>
+<details><summary>How do I measure my pan?</summary><p>Measure across the inside from edge to edge, excluding handles and lips. For round pans, measure through the center. Use the count only for identical pans filled evenly.</p></details>
+<details><summary>How does this calculation work?</summary><p>Divide the total base area of your pans by the total base area in the recipe. A rectangle uses length times width. A square uses side times side. A circle uses π times the radius squared. The calculator converts measurements using 2.54 cm per inch before comparing them.</p><p>This estimates batter depth for straight sides. It cannot tell whether a shorter pan will overflow. For Bundt, tube, tapered loaf, muffin or specialty pans, use a recipe tested for that pan.</p></details>
+<details><summary>Do I need to change the baking time?</summary><p>Thinner layers may finish sooner. Thicker layers can take longer in the center. Pan material and shape matter too. Use the recipe’s doneness cues and check early. A recipe multiplier does not scale time or temperature.</p></details>
+<details><summary>What if the recipe calls for part of an egg?</summary><p>Lightly beat a whole egg until blended and weigh it without the shell. If you need three quarters of an egg, use 75% of that weight.</p></details>
+<p>More help from AKS · <a href="../../guides/kitchen-measurement-conversions/">Kitchen Measurement Conversions</a></p>
+<p>References · <a href="https://www.kingarthurbaking.com/blog/2019/04/23/the-essential-alternative-baking-pan-sizes">King Arthur Baking on pan sizes</a> · <a href="https://joyofbaking.com/printpages/PanSizesprint.html">Joy of Baking on measurements</a> · <a href="https://www.kingarthurbaking.com/blog/2020/11/23/how-to-reduce-a-recipe">Scaling ingredients and eggs</a></p></section></div></div></section></main><footer class="site-footer" id="contact"><div class="shell footer-grid"><div><a class="footer-logo-link" href="../../" aria-label="AKS Magnets home"><img class="footer-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets"></a></div><div><h3>Quick Links</h3><a href="../../">Home</a><a href="../../#products">Products</a><a href="../">Tools</a><a href="../../guides/">Guides</a><a href="../../recipes/">Recipes</a><a href="../../#about">About</a></div><div><h3>Contact</h3><p><a href="mailto:aksmagnets@gmail.com">aksmagnets@gmail.com</a></p></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> AKS Magnets. All rights reserved.</span></div></footer><script src="../../script.js"></script><script src="pan.js?v=1"></script></body></html>
