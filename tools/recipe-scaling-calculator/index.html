@@ -10,7 +10,7 @@
 <meta name="description" content="Adjust ingredient quantities by servings. Halve, double or triple a recipe, compare fractions and copy your updated ingredient list.">
 <link rel="canonical" href="https://aksmagnets.com/tools/recipe-scaling-calculator/">
 <link rel="stylesheet" href="../../styles.css?v=tool-actions-45">
-<style>#title{text-align:center;font:900 clamp(26px,4vw,44px)/1.06 Arial,sans-serif;letter-spacing:-.045em;color:#075b30;margin:6px auto 26px}
+<style>.aft-page .guide-library-heading-row{gap:8px}
 .aft-sidebar{grid-column:2;grid-row:1/3}
 #app,#more{grid-column:1;min-width:0;overflow-wrap:anywhere}
 #app h2,#more h2{font-size:1.42rem;line-height:1.2;margin:0 0 8px}
@@ -24,11 +24,11 @@
 .fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:14px}
 #factor{background:#d2f3da;border-radius:30px;color:#075b30;padding:6px 12px;margin-bottom:7px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 22px}
-#app button.aks-tool-button{margin:0;padding:9px 18px;min-height:44px;min-width:0;width:auto;background:#087b3e;color:white;border:0;box-shadow:0 4px 0 #04572b;font-size:16px}
-#app button.aks-tool-button:hover{background:#056333}
-#app button.aks-tool-button:active,#app button[aria-pressed=true]{background:#064c2b;transform:translateY(2px);box-shadow:0 2px 0 #043c21}
+#app button.aks-tool-button{margin:0;min-height:44px;min-width:0;width:auto}
+#app button.aks-tool-button[aria-pressed=true]{outline:2px solid #075b30;outline-offset:2px}
+#app button.aks-tool-button:active{transform:translateY(2px);box-shadow:0 2px 0 #047a3d}
 #app button:disabled{background:#52655b;cursor:default;transform:none;box-shadow:none}
-#app :is(button,input,textarea):focus-visible{outline:3px solid #254bb6;outline-offset:3px}
+#app :is(button.aks-tool-button,input,textarea):focus-visible{outline:3px solid #254bb6;outline-offset:3px}
 #error{color:#902608;font-weight:bold;margin-bottom:14px}
 #app .privacy,#app #hint{font-size:14px;color:#395342;margin-bottom:8px}
 #answer{border-top:1px solid #b5d7be;margin-top:20px;padding-top:20px}
@@ -42,7 +42,7 @@
 </style></head><body><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="../../" aria-label="AKS Magnets home"><img class="brand-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="brand-fallback">AKS MAGNETS</span></a><button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="../../">Home</a><a href="../../#products">Products</a><a href="../">Tools</a><a href="../../guides/">Guides</a><a href="../../recipes/">Recipes</a><a href="../../#about">About</a><a href="mailto:aksmagnets@gmail.com">Contact</a></nav></div></header>
 <main><section class="section guides-library aks-tools-library aft-page"><div class="shell">
 <p class="af-breadcrumb"><a href="../">← All Tools</a></p>
-<h1 id="title">Recipe Scaling Calculator</h1>
+<div class="section-heading guide-library-heading-row"><span aria-hidden="true"></span><h1 class="guide-library-art-heading aks-tools-svg-title aks-tool-detail-title" style="--tool-heading-width:561.3px"><img src="../recipe-scaling-calculator-title.svg" alt="Recipe Scaling Calculator" width="561" height="46"></h1><span aria-hidden="true"></span></div>
 <div class="aft-layout"><section id="app" class="aks-tool-interactive-frame">
 <h2>Adjust your servings</h2>
 <p>Enter the original yield and how many servings you need.</p>
@@ -52,12 +52,12 @@
 <strong id="factor"></strong>
 <label>Desired servings<input id="target" inputmode="decimal" autocomplete="off" value="6" aria-describedby="error"></label>
 </div>
-<div class="actions" aria-label="Quick adjustments" role="group"><button type="button" class="button button-guides aks-tool-button" data-factor="0.5">½×</button><button type="button" class="button button-guides aks-tool-button" data-factor="2">2×</button><button type="button" class="button button-guides aks-tool-button" data-factor="3">3×</button></div>
+<div class="actions" aria-label="Quick adjustments" role="group"><button type="button" class="button button-guides guide-read-link aks-tool-button" data-factor="0.5">½×</button><button type="button" class="button button-guides guide-read-link aks-tool-button" data-factor="2">2×</button><button type="button" class="button button-guides guide-read-link aks-tool-button" data-factor="3">3×</button></div>
 <div id="error" role="alert"></div>
 <label for="ingredients">Ingredients</label>
 <p id="hint">Paste one ingredient per line. Start with the amount.</p>
 <textarea id="ingredients" rows="6" spellcheck="false" autocomplete="off" aria-describedby="hint error" placeholder="1½ cups flour&#10;1/2 tsp salt&#10;1 egg"></textarea>
-<div class="actions"><button type="button" class="button button-guides aks-tool-button" id="example">Try an Example</button><button type="button" class="button button-guides aks-tool-button" id="reset">Reset</button></div>
+<div class="actions"><button type="button" class="button button-guides guide-read-link aks-tool-button" id="example">Try an Example</button><button type="button" class="button button-guides guide-read-link aks-tool-button" id="reset">Reset</button></div>
 <p class="privacy">Your list stays in this browser. Nothing is sent to AKS.</p>
 <div class="visually-hidden" role="status" id="summary"></div>
 <section id="answer" hidden>
@@ -65,7 +65,7 @@
 <div class="pair legend"><div>Original</div><div>Adjusted</div></div>
 <div id="rows"></div>
 <p>Check the notes before copying. The copy includes all lines, without the notes.</p>
-<button type="button" class="button button-guides aks-tool-button" id="copy">Copy Ingredients</button>
+<button type="button" class="button button-guides guide-read-link aks-tool-button" id="copy">Copy Ingredients</button>
 <p id="feedback" role="status"></p>
 <textarea id="manual" hidden readonly aria-label="Adjusted list for manual copying"></textarea>
 </section>
