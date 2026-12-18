@@ -1,0 +1,604 @@
+{
+  "version": "3D.2",
+  "reviewed": "2026-12-18",
+  "sources": {
+    "care": {
+      "title": "FTC · Garment care labels",
+      "url": "https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule"
+    },
+    "mix": {
+      "title": "CDC · Bleach safety",
+      "url": "https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html"
+    },
+    "fire": {
+      "title": "Whirlpool · Appliance fire warnings, page 4",
+      "url": "https://www.whirlpool.com/content/dam/global/documents/202311/owners-manual-w11693242-revA.pdf"
+    },
+    "wash": {
+      "title": "Tide US · Laundry and drying",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains"
+    },
+    "test": {
+      "title": "Iowa State Extension · Blotting and colorfastness",
+      "url": "https://blogs.extension.iastate.edu/answerline/category/laundry/"
+    },
+    "wool": {
+      "title": "Woolmark · Detergent restrictions",
+      "url": "https://www.woolmark.com/care/best-detergent-when-washing-wool/"
+    },
+    "coffee": {
+      "title": "University of Georgia Extension · Coffee and tea on clothing",
+      "url": "https://site.extension.uga.edu/textiles/care/stain-removal/remove-stains-from-coffee-tea/"
+    },
+    "blood": {
+      "title": "Tide US · Blood",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/blood-stains"
+    },
+    "marker": {
+      "title": "Crayola · Ultra-Clean Washable Markers on clothing",
+      "url": "https://www.crayola.com/stain-tips/ultra-clean-washable-markers-on-clothing-or-fabric-stain-tip"
+    },
+    "pollen": {
+      "title": "Persil UK · Dry pollen removal",
+      "url": "https://www.persil.com/uk/laundry/laundry-tips/stains/how-to-remove-pollen-stains.html"
+    },
+    "poison": {
+      "title": "Poison Control · US emergency guidance",
+      "url": "https://www.poison.org/first-aid-for-poisonings"
+    },
+    "t17": {
+      "title": "Tide US · How to Remove Deodorant Stains - Stain Removal",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/deodorant-stains"
+    },
+    "t19": {
+      "title": "Tide US · How to Get Makeup Out of Clothes: Comprehensive Guide",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/makeup-stains"
+    },
+    "t20": {
+      "title": "Tide US · How to Remove Sunscreen Stains - Stain Removal",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/sunscreen-stains"
+    },
+    "t34": {
+      "title": "Tide US · How to Get Ink Out of Clothes- Stain Removal Guide",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/ink-stains"
+    },
+    "t40": {
+      "title": "Tide US · How to Remove Sweat Stains and Armpit Stains",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/sweat-stains"
+    },
+    "t48": {
+      "title": "Tide US · How to Remove Coffee Stains Fast and Effectively",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/coffee-stains"
+    },
+    "t49": {
+      "title": "Tide US · How to Remove Fruit Juice Stains: Grape Juice & More",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/fruit-juice-stains"
+    },
+    "t52": {
+      "title": "Tide US · How to Get Red Wine Out of Clothes: An Expert Guide",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/wine-stains"
+    },
+    "t53": {
+      "title": "Tide US · How to Get Soda Stains Out of Clothes",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/soft-drink-stains"
+    },
+    "t55": {
+      "title": "Tide US · Best Way to Remove Tomato Sauce Stains from Clothes",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/spaghetti-sauce-stains"
+    },
+    "t56": {
+      "title": "Tide US · How to Get Ketchup Out of Clothes: Expert Stain Removal Tips",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/ketchup-stains"
+    },
+    "t57": {
+      "title": "Tide US · How to Get Chocolate Out of Clothes",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/chocolate-stains"
+    },
+    "t58": {
+      "title": "Tide US · How to Get Milk, Ice Cream and Yogurt Out of Clothes",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/dairy-products-stains"
+    },
+    "t60": {
+      "title": "Tide US · How to Remove Cooking Oil Stains - Stain Removal",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/oil-stains"
+    },
+    "t62": {
+      "title": "Tide US · Does Avocado Stain Clothes? Your Guide on Removing Fruit Stains",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/fruit-stains"
+    },
+    "t65": {
+      "title": "Tide US · How to Remove Mustard Stains - Stain Removal",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/mustard-stains"
+    },
+    "t70": {
+      "title": "Tide US · How to Get Egg Yolk Out of Clothes",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/egg-stains"
+    },
+    "t73": {
+      "title": "Tide US · Remove Mud Stains from Clothes Easily",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/how-to-remove-mud-stains"
+    },
+    "t78": {
+      "title": "Tide US · How to Get Pollen Out of Clothes - Pollen Stain Remover",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/pollen-stains"
+    },
+    "t80": {
+      "title": "Tide US · How to Remove Grass Stains - Stain Removal",
+      "url": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/grass-stains"
+    }
+  },
+  "stains": [
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "aliases": [
+        "black coffee",
+        "iced coffee",
+        "latte",
+        "espresso",
+        "cappuccino"
+      ],
+      "category": "Drinks",
+      "first": "Blot any liquid with a clean white cloth. Rinse the mark in cool water.",
+      "avoid": "Avoid scrubbing the wet fabric.",
+      "sources": [
+        "coffee",
+        "t48",
+        "t58"
+      ],
+      "mode": "standard",
+      "variant": "dairy",
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "tea",
+      "name": "Tea",
+      "aliases": [
+        "black tea",
+        "iced tea",
+        "sweet tea",
+        "milk tea"
+      ],
+      "category": "Drinks",
+      "first": "Blot any liquid with a clean white cloth. Rinse the mark in cool water.",
+      "avoid": "Avoid scrubbing the wet fabric.",
+      "sources": [
+        "coffee",
+        "t48",
+        "t58"
+      ],
+      "mode": "standard",
+      "variant": "dairy",
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "wine",
+      "name": "Red wine",
+      "aliases": [
+        "merlot",
+        "cabernet",
+        "pinot noir"
+      ],
+      "category": "Drinks",
+      "first": "Run cold water over the mark. Blot with a clean absorbent cloth.",
+      "avoid": "Avoid spreading the wine across clean fabric.",
+      "sources": [
+        "t52"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "juice",
+      "name": "Fruit juice",
+      "aliases": [
+        "grape juice",
+        "orange juice",
+        "apple juice",
+        "cranberry juice"
+      ],
+      "category": "Drinks",
+      "first": "Flush the mark with cold water to dilute the juice.",
+      "avoid": "Check the area even if the color seems to have faded.",
+      "sources": [
+        "t49"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "soda",
+      "name": "Soda",
+      "aliases": [
+        "pop",
+        "cola",
+        "soft drink",
+        "root beer"
+      ],
+      "category": "Drinks",
+      "first": "Blot any liquid. Rinse the sticky patch thoroughly with cold water.",
+      "avoid": "Check for a sticky ring before drying.",
+      "sources": [
+        "t53"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "chocolate",
+      "name": "Chocolate",
+      "aliases": [
+        "chocolate bar",
+        "milk chocolate",
+        "cocoa candy"
+      ],
+      "category": "Food",
+      "first": "Lift loose chocolate with a spoon, then rinse with cold water.",
+      "avoid": "Keep melted chocolate from smearing into the fibers.",
+      "sources": [
+        "t57"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "aliases": [
+        "catsup",
+        "tomato ketchup"
+      ],
+      "category": "Food",
+      "first": "Blot fresh sauce or lift dried crust with a spoon. Turn the garment inside out and rinse the back of the mark with cold water.",
+      "avoid": "Avoid grinding colored residue into the weave.",
+      "sources": [
+        "t56"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "mustard",
+      "name": "Mustard",
+      "aliases": [
+        "yellow mustard",
+        "dijon mustard"
+      ],
+      "category": "Food",
+      "first": "Blot fresh sauce or lift dried crust with a spoon. Turn the garment inside out and rinse the back of the mark with cold water.",
+      "avoid": "Avoid grinding colored residue into the weave.",
+      "sources": [
+        "t65"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato sauce",
+      "aliases": [
+        "marinara",
+        "spaghetti sauce",
+        "pasta sauce"
+      ],
+      "category": "Food",
+      "first": "Scoop away sauce. Flush the reverse side with cold water.",
+      "avoid": "Do not spread the sauce onto other layers. Report any separate cooking oil spill first.",
+      "sources": [
+        "t55"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "berries",
+      "name": "Berries",
+      "aliases": [
+        "blueberry",
+        "blueberries",
+        "raspberry",
+        "raspberries",
+        "blackberry",
+        "blackberries",
+        "strawberry",
+        "strawberries"
+      ],
+      "category": "Food",
+      "first": "Lift fruit pulp with a spoon and dab away loose pieces with a clean cloth.",
+      "avoid": "Avoid crushing seeds into the fabric.",
+      "sources": [
+        "t62"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "aliases": [
+        "cow milk",
+        "dairy milk",
+        "whole milk"
+      ],
+      "category": "Food",
+      "first": "Blot excess milk and rinse with cold water.",
+      "avoid": "Avoid a hot first rinse on dairy residue.",
+      "sources": [
+        "t58"
+      ],
+      "mode": "cold",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "egg",
+      "name": "Egg",
+      "aliases": [
+        "egg yolk",
+        "egg white",
+        "raw egg"
+      ],
+      "category": "Food",
+      "first": "Lift loose egg with a spoon and rinse with cold water.",
+      "avoid": "Avoid a hot first rinse on egg residue.",
+      "sources": [
+        "t70"
+      ],
+      "mode": "cold",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "ice-cream",
+      "name": "Ice cream",
+      "aliases": [
+        "gelato",
+        "vanilla ice cream",
+        "chocolate ice cream"
+      ],
+      "category": "Food",
+      "first": "Spoon off any solids and rinse the dairy residue in cold water.",
+      "avoid": "Check for colored syrup or chocolate left behind.",
+      "sources": [
+        "t58",
+        "t57"
+      ],
+      "mode": "cold",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "grass",
+      "name": "Grass",
+      "aliases": [
+        "grass stains",
+        "grass marks",
+        "grass stain"
+      ],
+      "category": "Outdoor and household",
+      "first": "Pick off loose blades. Keep the green mark exposed for pretreatment.",
+      "avoid": "Avoid hard scrubbing that roughens the fibers.",
+      "sources": [
+        "t80"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "mud",
+      "name": "Mud",
+      "aliases": [
+        "muddy clothes",
+        "dirt",
+        "soil"
+      ],
+      "category": "Outdoor and household",
+      "first": "Let ordinary mud dry naturally. Gently lift dry clumps away, then rinse the residue in cold water.",
+      "avoid": "Do not rub wet mud deeper into the weave. Excludes floodwater and sewage.",
+      "sources": [
+        "t73"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "pollen",
+      "name": "Pollen",
+      "aliases": [
+        "lily pollen",
+        "flower pollen",
+        "pollen dust"
+      ],
+      "category": "Outdoor and household",
+      "first": "Keep loose pollen dry. Gently shake it away from the garment without touching the mark.",
+      "avoid": "Do not rub or wet loose powder. If grains remain, stop and ask a cleaner before wetting.",
+      "sources": [
+        "pollen",
+        "t78"
+      ],
+      "mode": "pollen",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "marker",
+      "name": "Washable marker",
+      "aliases": [
+        "washable markers",
+        "crayola ultra clean",
+        "washable felt tip"
+      ],
+      "category": "Outdoor and household",
+      "first": "Use a direct cold machine wash with laundry detergent.",
+      "avoid": "Skip prewash, spot treatment and chlorine bleach. Inspect before any heat.",
+      "sources": [
+        "marker"
+      ],
+      "mode": "marker",
+      "variant": "markerType",
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "ink",
+      "name": "Ballpoint ink",
+      "aliases": [
+        "ballpoint pen",
+        "biro",
+        "ball point ink",
+        "ballpoint"
+      ],
+      "category": "Outdoor and household",
+      "first": "Put a clean white absorbent pad under the spot and blot loose ink gently with a second pad.",
+      "avoid": "Avoid spreading ink. Do not improvise with solvents, alcohol or hairspray.",
+      "sources": [
+        "t34",
+        "fire"
+      ],
+      "mode": "ink",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "sweat",
+      "name": "Sweat",
+      "aliases": [
+        "perspiration",
+        "armpit stains",
+        "underarm sweat"
+      ],
+      "category": "Personal care",
+      "first": "Rinse the affected area with water within the label limits.",
+      "avoid": "Check seams and both sides of the underarm area.",
+      "sources": [
+        "t40"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "deodorant",
+      "name": "Deodorant",
+      "aliases": [
+        "antiperspirant",
+        "deodorant marks",
+        "deodorant residue"
+      ],
+      "category": "Personal care",
+      "first": "Brush off loose residue, then rinse the area with cold water.",
+      "avoid": "Avoid grinding waxy deposits into the fabric.",
+      "sources": [
+        "t17"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "foundation",
+      "name": "Foundation",
+      "aliases": [
+        "liquid foundation",
+        "foundation makeup",
+        "makeup foundation"
+      ],
+      "category": "Personal care",
+      "first": "Use the edge of a spoon to lift excess makeup from the outside inward.",
+      "avoid": "Avoid spreading the pigment onto the next layer.",
+      "sources": [
+        "t19"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "lipstick",
+      "name": "Lipstick",
+      "aliases": [
+        "lip color",
+        "lip colour",
+        "lip stick"
+      ],
+      "category": "Personal care",
+      "first": "Lift waxy residue with the edge of a spoon. Keep nearby fabric clear.",
+      "avoid": "Avoid smearing pigment or using heat to melt the wax.",
+      "sources": [
+        "t19"
+      ],
+      "mode": "standard",
+      "variant": null,
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "sunscreen",
+      "name": "Sunscreen",
+      "aliases": [
+        "sunblock",
+        "sun cream",
+        "suntan lotion",
+        "spf lotion"
+      ],
+      "category": "Personal care",
+      "first": "Lift excess lotion and rinse the area with cold water.",
+      "avoid": "If an orange or rust-like mark remains, stop and ask a cleaner. Do not add bleach.",
+      "sources": [
+        "t20"
+      ],
+      "mode": "standard",
+      "variant": "sunscreenType",
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "blood",
+      "name": "Blood",
+      "aliases": [
+        "blood spot",
+        "nosebleed",
+        "period blood",
+        "menstrual blood"
+      ],
+      "category": "Special handling",
+      "first": "For a small spot of your own blood, rinse with cold water.",
+      "avoid": "Avoid hot water. Stain removal does not disinfect clothing.",
+      "sources": [
+        "blood"
+      ],
+      "mode": "cold",
+      "variant": "bloodType",
+      "reviewed": "2026-12-18"
+    },
+    {
+      "id": "oil",
+      "name": "Cooking oil",
+      "aliases": [
+        "olive oil",
+        "canola oil",
+        "vegetable oil",
+        "frying oil",
+        "sunflower oil",
+        "cooking grease"
+      ],
+      "category": "Special handling",
+      "first": "For a small cooking oil splash only, rinse by hand with cold water. If the label allows, gently work in a little dishwashing liquid by hand and rinse it out completely.",
+      "avoid": "Keep out of the dryer even if the mark disappears. Never put dishwashing liquid in a washing machine.",
+      "sources": [
+        "fire",
+        "t60"
+      ],
+      "mode": "oil",
+      "variant": "oilAmount",
+      "reviewed": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+.aft-sidebar{grid-column:2;grid-row:1/3}
+#app,#reference{grid-column:1;min-width:0;overflow-wrap:anywhere}
+#app [hidden]{display:none!important}
+#app h2,#reference h2{font-size:1.46rem;line-height:1.18;margin:0 0 9px}
+#app p,#reference p{margin:8px 0 13px;line-height:1.48}
+#app a,#reference a,#app summary,#reference summary{color:#055d30;font-weight:750;text-underline-offset:3px}
+#app summary,#reference summary{cursor:pointer}
+#app .caution,#warnings p{background:#fff8d6;color:#543c09;border-left:4px solid #e8b908;border-radius:0 9px 9px 0;padding:10px 13px;font-size:.93rem}
+#app #warnings p{color:#802b10;background:#fff1e6;border-color:#b9411b;font-weight:650}
+.pair{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin:18px 0}
+#app label,#count{font-weight:750;color:#183526;font-size:.95rem}
+#app input,#app select{display:block;width:100%;background:white;color:#162e1d;font:16px Arial,sans-serif;margin-top:5px;padding:0 10px;min-height:47px;border:1px solid #627a6a;border-radius:9px}
+.options,.actions,#answers{display:flex;flex-wrap:wrap;gap:9px}
+#app .aft-chip{font-size:.94rem;min-height:42px;padding:9px 15px;max-width:100%;white-space:normal;text-align:left}
+#app .aft-chip:not(:hover){border-color:#749b80;color:#065d30}
+#app #answers .aft-chip{font-size:.84rem;min-height:36px;padding:7px 11px}
+#answers{margin:12px 0}
+#panel:not(:empty){background:white;border:1px solid #b4d1bd;border-radius:14px;margin:14px 0;padding:18px}
+#panel h3,#reference h3{font-size:1.13rem;line-height:1.35;margin:0 0 12px}
+#panel.stop{border-left:5px solid #aa371a}
+#panel.stop h3{color:#8d280d}
+#panel.wash{border-top:4px solid #07ae58}
+#panel ol,#reference ul{padding-left:1.35em;margin:10px 0}
+#panel li,#reference li{margin:8px 0;line-height:1.5}
+#panel details a{display:block;padding-top:9px;font-size:.92rem}
+#reference details{border-bottom:1px solid #d9e6de;padding:12px 0}
+#reference h3{margin-top:18px}
+#app .actions{margin-top:17px;gap:14px 10px}
+#app .actions button{margin:0}
+#app .scope{border-top:1px solid #badac5;color:#354d40;padding-top:14px;margin:20px 0 0;font-size:.94rem}
+#app #feedback:empty{display:none}
+#app :focus-visible,#reference :focus-visible{outline:3px solid #2151a3;outline-offset:3px}
+#app,#controls,#panel,#warnings,#app :focus{scroll-margin-top:120px}
+#panel h3:focus{outline:none}
+@media(max-width:1020px){.aft-layout .aft-sidebar{grid-column:1;grid-row:2;position:static;margin:auto;max-width:390px}}
+@media(max-width:740px){.pair{grid-template-columns:1fr}.aft-page #app{padding:18px 13px}#app h2,#reference h2{font-size:1.22rem}.aft-page .guide-library-heading-row{gap:6px}#panel:not(:empty){padding:13px}#app .actions button{flex:1 0 auto}}
+#app .actions button{background:#087b3e;color:#fff;box-shadow:0 5px 0 #045e31}
+#app .actions button:hover{background:#047a3d;box-shadow:0 5px 0 #034e28}
+#app .actions button:focus-visible{outline:3px solid #2151a3;outline-offset:4px}
+#app .actions button:active{transform:translateY(2px);box-shadow:0 3px 0 #034e28}
+@media(max-width:420px){#app #copy{flex-basis:100%}}
