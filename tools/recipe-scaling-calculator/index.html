@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Scaling Calculator – Halve, Double or Triple Recipes | AKS Magnets</title>
+<meta name="description" content="Adjust ingredient quantities by servings. Halve, double or triple a recipe, compare fractions and copy your updated ingredient list.">
+<link rel="canonical" href="https://aksmagnets.com/tools/recipe-scaling-calculator/">
+<link rel="stylesheet" href="../../styles.css?v=tool-actions-45">
+<style>#title{text-align:center;font:900 clamp(26px,4vw,44px)/1.06 Arial,sans-serif;letter-spacing:-.045em;color:#075b30;margin:6px auto 26px}
+.aft-sidebar{grid-column:2;grid-row:1/3}
+#app,#more{grid-column:1;min-width:0;overflow-wrap:anywhere}
+#app h2,#more h2{font-size:1.42rem;line-height:1.2;margin:0 0 8px}
+#app p,#more p{margin:6px 0 14px;line-height:1.45}
+#more a{color:#065d32;font-weight:bold;text-decoration:underline}
+#app label{display:block;font-size:16px;font-weight:700;min-width:0}
+#app input,#app textarea{width:100%;border:1px solid #658471;border-radius:9px;background:white;color:#162e1d;font:500 16px/1.5 Arial,sans-serif;padding:10px 12px;resize:vertical}
+#app input{display:block;margin-top:5px;font-size:18px;font-weight:bold}
+#app textarea::placeholder{color:#59685d}
+#app [aria-invalid=true]{border:2px solid #a42a0b}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:14px}
+#factor{background:#d2f3da;border-radius:30px;color:#075b30;padding:6px 12px;margin-bottom:7px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 22px}
+#app button.aks-tool-button{margin:0;padding:9px 18px;min-height:44px;min-width:0;width:auto;background:#087b3e;color:white;border:0;box-shadow:0 4px 0 #04572b;font-size:16px}
+#app button.aks-tool-button:hover{background:#056333}
+#app button.aks-tool-button:active,#app button[aria-pressed=true]{background:#064c2b;transform:translateY(2px);box-shadow:0 2px 0 #043c21}
+#app button:disabled{background:#52655b;cursor:default;transform:none;box-shadow:none}
+#app :is(button,input,textarea):focus-visible{outline:3px solid #254bb6;outline-offset:3px}
+#error{color:#902608;font-weight:bold;margin-bottom:14px}
+#app .privacy,#app #hint{font-size:14px;color:#395342;margin-bottom:8px}
+#answer{border-top:1px solid #b5d7be;margin-top:20px;padding-top:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:11px 14px;background:white;border-bottom:1px solid #cce6d4;white-space:pre-wrap}
+.pair>div:last-child{font-weight:bold;color:#075b30}
+.pair.legend,.pair.legend>div{color:white;background:#066335;border-radius:9px 9px 0 0;font-weight:bold}
+.pair small{display:block;font-weight:500;color:#854100;line-height:1.4;margin-top:4px}
+#summary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1020px){.aft-layout .aft-sidebar{grid-column:1;grid-row:2;position:static;margin:auto;max-width:390px}}
+@media(max-width:600px){.aft-page #app{padding:18px 13px}.fields{gap:6px;align-items:stretch}.fields label{display:flex!important;flex-direction:column;justify-content:space-between;font-size:14px!important}#factor{align-self:end;padding:6px;font-size:14px}.pair{grid-template-columns:1fr;gap:4px}.legend{display:none}.pair>div:first-child{font-size:14px;color:#505b53}.pair>div:first-child:before{content:"Original · "}.pair>div:last-child:before{content:"Adjusted · "}#app button.aks-tool-button{flex:1 0 auto;padding-inline:10px}.actions{gap:9px}#app #copy{width:100%}}
+</style></head><body><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="../../" aria-label="AKS Magnets home"><img class="brand-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="brand-fallback">AKS MAGNETS</span></a><button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="../../">Home</a><a href="../../#products">Products</a><a href="../">Tools</a><a href="../../guides/">Guides</a><a href="../../recipes/">Recipes</a><a href="../../#about">About</a><a href="mailto:aksmagnets@gmail.com">Contact</a></nav></div></header>
+<main><section class="section guides-library aks-tools-library aft-page"><div class="shell">
+<p class="af-breadcrumb"><a href="../">← All Tools</a></p>
+<h1 id="title">Recipe Scaling Calculator</h1>
+<div class="aft-layout"><section id="app" class="aks-tool-interactive-frame">
+<h2>Adjust your servings</h2>
+<p>Enter the original yield and how many servings you need.</p>
+<noscript>Enable JavaScript to scale your ingredients.</noscript>
+<div class="fields">
+<label>Original servings<input id="source" inputmode="decimal" autocomplete="off" value="4" aria-describedby="error"></label>
+<strong id="factor"></strong>
+<label>Desired servings<input id="target" inputmode="decimal" autocomplete="off" value="6" aria-describedby="error"></label>
+</div>
+<div class="actions" aria-label="Quick adjustments" role="group"><button type="button" class="button button-guides aks-tool-button" data-factor="0.5">½×</button><button type="button" class="button button-guides aks-tool-button" data-factor="2">2×</button><button type="button" class="button button-guides aks-tool-button" data-factor="3">3×</button></div>
+<div id="error" role="alert"></div>
+<label for="ingredients">Ingredients</label>
+<p id="hint">Paste one ingredient per line. Start with the amount.</p>
+<textarea id="ingredients" rows="6" spellcheck="false" autocomplete="off" aria-describedby="hint error" placeholder="1½ cups flour&#10;1/2 tsp salt&#10;1 egg"></textarea>
+<div class="actions"><button type="button" class="button button-guides aks-tool-button" id="example">Try an Example</button><button type="button" class="button button-guides aks-tool-button" id="reset">Reset</button></div>
+<p class="privacy">Your list stays in this browser. Nothing is sent to AKS.</p>
+<div class="visually-hidden" role="status" id="summary"></div>
+<section id="answer" hidden>
+<h2 id="resultTitle"></h2>
+<div class="pair legend"><div>Original</div><div>Adjusted</div></div>
+<div id="rows"></div>
+<p>Check the notes before copying. The copy includes all lines, without the notes.</p>
+<button type="button" class="button button-guides aks-tool-button" id="copy">Copy Ingredients</button>
+<p id="feedback" role="status"></p>
+<textarea id="manual" hidden readonly aria-label="Adjusted list for manual copying"></textarea>
+</section>
+</section><aside class="aft-sidebar" aria-label="Related AKS Magnets product"><div class="af-product aft-product"><p class="af-eyebrow">KEEP IT ON YOUR FRIDGE</p><a class="af-amazon-image" href="https://www.amazon.com/dp/B08TRRTNWQ?maas=maas_adg_6766FC894E970C5497D9DC88D7A27D15_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer" aria-label="View Kitchen Conversion Chart on Amazon"><img src="../../KCM.webp" alt="AKS Magnets Kitchen Conversion Chart reference magnet" loading="lazy"><span class="af-amazon-overlay" aria-hidden="true"></span></a><h2><a class="af-amazon-title" href="https://www.amazon.com/dp/B08TRRTNWQ?maas=maas_adg_6766FC894E970C5497D9DC88D7A27D15_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer" aria-label="View Kitchen Conversion Chart on Amazon">Kitchen Conversion Chart Magnet</a></h2><p>Prefer a quick reference without reaching for your phone? Keep common kitchen measurement conversions right on your refrigerator.</p><a class="amazon-link button button-primary product-amazon-button" href="https://www.amazon.com/dp/B08TRRTNWQ?maas=maas_adg_6766FC894E970C5497D9DC88D7A27D15_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer" aria-label="View Kitchen Conversion Chart on Amazon"><svg class="amazon-mark" viewBox="0 0 30 26" aria-hidden="true" focusable="false"><text x="6" y="19" font-size="23" font-family="Arial,Helvetica,sans-serif" font-weight="bold" fill="currentColor">a</text><path d="M6 22c5 4 13 4 19-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M20.5 21l4.8-.7-.7 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>View On Amazon</span></a><p class="af-variant">Prefer gray? <a href="https://www.amazon.com/dp/B0CJLXDHH4?maas=maas_adg_9300ED968EB7F4656950F4FB79C18205_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer">View gray version ↗</a></p></div></aside><section id="more">
+<h2>How to scale a recipe</h2>
+<p>Divide the desired servings by the original servings, then multiply each ingredient by that number. Going from 4 to 6 servings makes 1½ cups of flour into 2¼ cups.</p>
+<p>Keep package sizes in parentheses, as in “2 (14 oz) cans tomatoes.” Check unfamiliar formats against your recipe. An ≈ means the displayed amount is approximate.</p>
+<p>Keep the original oven temperature. Check for doneness instead of multiplying cooking time. If the pan changes, use the <a href="../baking-pan-converter/">Baking Pan Converter</a> to check batter depth before baking. Avoid applying both multipliers to the same ingredients.</p>
+<p><a href="https://www.kingarthurbaking.com/blog/2020/11/23/how-to-reduce-a-recipe">King Arthur Baking’s tips for smaller batches and partial eggs</a></p>
+<p><a href="../cups-to-grams-converter/">Cups-to-Grams Converter</a> · <a href="../ingredient-substitution-finder/">Ingredient Substitution Finder</a> · <a href="../../guides/kitchen-measurement-conversions/">Kitchen Measurement Conversions</a> · <a href="../../recipes/">Recipes</a></p>
+</section></div></div></section></main><footer class="site-footer" id="contact"><div class="shell footer-grid"><div><a class="footer-logo-link" href="../../" aria-label="AKS Magnets home"><img class="footer-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets"></a></div><div><h3>Quick Links</h3><a href="../../">Home</a><a href="../../#products">Products</a><a href="../">Tools</a><a href="../../guides/">Guides</a><a href="../../recipes/">Recipes</a><a href="../../#about">About</a></div><div><h3>Contact</h3><p><a href="mailto:aksmagnets@gmail.com">aksmagnets@gmail.com</a></p></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> AKS Magnets. All rights reserved.</span></div></footer><script src="../../script.js"></script><script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const glyphs='¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞';
+const token='(?:\\d+[- ]+\\d+[/⁄]\\d+|\\d* *['+glyphs+']|\\d+[/⁄]\\d+|\\d*\\.\\d+|\\d+)';
+const lead=new RegExp('^('+token+')(?:\\s*(?:–|—|-|to)\\s*('+token+'))?\\s+(.+)$','i');
+// Keep exact integer ratios until display.
+function ratio(s){
+ s=s.trim().replace(new RegExp('['+glyphs+']'),g=>' '+g.normalize('NFKC')).trim().replace('⁄','/');
+ if(!s||s.length>22)return null;
+ const m=s.match(/^(?:(\d+)[ -]+)?(\d+)\/(\d+)$/);
+ if(m){
+  const d=BigInt(m[3]),n=BigInt(m[2]);
+  return d&&(!m[1]||n<d)?[BigInt(m[1]||0)*d+n,d]:null;
+ }
+ if(!/^(?:\d+|\d*\.\d+)$/.test(s))return null;
+ return [BigInt(s.replace('.','')),10n**BigInt((s.split('.')[1]||'').length)];
+}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function format([n,d]){
+ const g=gcd(n,d);n/=g;d/=g;
+ if(d===1n)return String(n);
+ const r=n%d, f=r+'/'+d;
+ const glyph=[...glyphs].find(c=>c.normalize('NFKC').replace('⁄','/')===f);
+ if(d<=16n)return (n>=d?String(n/d)+(glyph?'':' '):'')+(glyph||f);
+ const val=Number(n)/Number(d);
+ if(1000n%d===0n)return String(val);
+ return '≈'+(val<0.001?val.toPrecision(3):String(Number(val.toFixed(3))));
+}
+function adjust(original,[u,v]){
+ const s=original.trim().replace(/(\d)\s*[/⁄]\s*(?=\d)/g,'$1/');
+ const unchanged=note=>({text:original,note});
+ const review=()=>unchanged('Check quantity · left unchanged');
+ if(!s)return unchanged('');
+ if(/°|℉|℃|\d\s*(?:[cf]\b|["″′]|[x×]\s*\d|[- ]?(?:inch(?:es)?|in\b|cm\b|mm\b|mins?\b|minutes?\b|hours?\b|hrs?\b|secs?|seconds?\b|degrees?\b))|\b(?:preheat|broil|fahrenheit|celsius|bake|roast|simmer|boil|cook|oven|timer|pan|skillet|baking dish|stir|whisk|mix well|chill|rest for|serves|servings|yield)\b/i.test(s))return unchanged('Instruction or dimension · unchanged');
+ const m=s.match(lead);
+ if(!m)return /[\d¼-¾⅐-⅞]/.test(s)?review():unchanged('Unchanged');
+ let [,a,b,tail]=m;
+ const pack=/^\(\d+(?:\.\d+)?[ -]?(?:fl oz|oz|ounces?|lb|g|kg|ml|l)\.?\)\s+(?:cans?|packages?|bags?|boxes|jars?|tins?|packs?)\b/i;
+ if(!/^\p{L}/u.test(tail)&&!pack.test(tail)||/[\d¼-¾⅐-⅞]/.test(tail.replace(pack,''))||/^(?:to|or|and|x)\b/i.test(tail))return review();
+ const A=ratio(a),B=b&&ratio(b);
+ if(!A||!A[0]||b&&(!B||!B[0]||B[0]*A[1]<A[0]*B[1]))return review();
+ const scaled=[A,B].filter(Boolean).map(([n,d])=>[n*u,d*v]);
+ const partial=scaled.some(([n,d])=>n%d);
+ const amount=scaled.map(format).join('–');
+ let note=amount.includes('≈')?'Approximate quantity. ':'';
+ if(/^(?:(?:large|small|medium|extra.large|whole) )?eggs?\b/i.test(tail)){
+  tail=tail.replace(/\beggs?\b/i,amount==='1'?'egg':'eggs');
+  if(partial)note+='For a partial whole egg, whisk one extra egg and weigh out the fraction you need.';
+ }
+ if(pack.test(tail)){
+  tail=tail.replace(/^(\([^)]+\)\s+)(can|package|bag|box|jar|tin|pack)(?:es|s)?\b/i,(_,size,unit)=>size+unit+(amount==='1'?'':unit.toLowerCase()==='box'?'es':'s'));
+ }
+ tail=tail.replace(/^(cup|tablespoon|teaspoon|pound|ounce|stick|clove)s?\b/i,(_,unit)=>unit+(!b&&scaled[0][0]<=scaled[0][1]?'':'s'));
+ if(pack.test(tail)&&partial)note+='Use the indicated fraction of the package contents.';
+ return {text:amount+' '+tail,note};
+}
+const source=$('source'),target=$('target'),list=$('ingredients'),copy=$('copy');
+const quick=document.querySelectorAll('[data-factor]');
+function serving(el){
+ const s=el.value.trim();
+ return /^(?:\d+|\d*\.5)$/.test(s)&&Number(s)>=0.5&&Number(s)<=1000?Number(s):0;
+}
+let output='',timer;
+function render(){
+ const a=serving(source),b=serving(target),lines=list.value.split('\n');
+ const tooLong=list.value.length>10000||lines.length>100;
+ for(const el of [source,target,list])el.setAttribute('aria-invalid',el===list?tooLong:!serving(el));
+ $('error').textContent=!a||!b?'Enter '+(!a?'original':'desired')+' servings from ½ to 1,000 in whole or half steps. Use 0.5 for ½.':tooLong?'Use up to 100 lines and 10,000 characters. Your full text is still above.':'';
+ quick.forEach(btn=>{
+  const n=a*Number(btn.dataset.factor);
+  btn.disabled=!a||n<0.5||n>1000||!Number.isInteger(n*2);
+  btn.setAttribute('aria-pressed',!!b&&b===n);
+ });
+ $('example').disabled=!!list.value;
+ $('feedback').textContent='';
+ $('manual').hidden=true;
+ $('manual').value='';
+ const valid=a&&b&&!tooLong&&list.value.trim();
+ $('answer').hidden=!valid;
+ $('rows').replaceChildren();
+ output='';
+ $('factor').textContent=a&&b?format([BigInt(b*2),BigInt(a*2)])+'×':'—';
+ clearTimeout(timer);
+ if(!valid){$('summary').textContent='';return}
+ const factor=[BigInt(b*2),BigInt(a*2)];
+ const results=lines.map(line=>adjust(line,factor));
+ $('resultTitle').textContent='Adjusted recipe · '+b+(b===1?' serving':' servings');
+ output=results.map(r=>r.text).join('\n');
+ results.forEach(({text,note},i)=>{
+  const row=document.createElement('div');
+  row.className='pair';
+  const before=document.createElement('div'),after=document.createElement('div');
+  before.textContent=lines[i];after.textContent=text;
+  if(note){
+   const hint=document.createElement('small');
+   hint.textContent=note;
+   after.append(hint);
+  }
+  row.append(before,after);$('rows').append(row);
+ });
+ timer=setTimeout(()=>{$('summary').textContent='Updated for '+b+' servings. '+results.filter(r=>r.note).length+' lines with notes.'},300);
+}
+for(const el of [source,target,list])el.addEventListener('input',render);
+quick.forEach(btn=>btn.onclick=()=>{target.value=String(serving(source)*Number(btn.dataset.factor));render()});
+$('reset').onclick=()=>{list.value='';source.value='4';target.value='6';render();source.focus()};
+$('example').onclick=()=>{
+ source.value='4';target.value='6';
+ list.value='1½ cups flour\n1/2 tsp salt\n1 egg\n2 (14 oz) cans tomatoes\n1–2 tbsp lemon juice\nSalt to taste\nBake at 350°F for 25 minutes';
+ render();list.focus();
+};
+copy.onclick=async()=>{
+ const text=output;
+ try{
+  await navigator.clipboard.writeText(text);
+  if(text===output)$('feedback').textContent='List copied.';
+ }catch{
+  if(text!==output)return;
+  $('manual').hidden=false;$('manual').value=text;$('manual').select();
+  $('feedback').textContent='Select Copy on your device or press Ctrl+C or ⌘C.';
+ }
+};
+render();
+})();
+</script></body></html>
