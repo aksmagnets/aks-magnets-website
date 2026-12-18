@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recipe Scaling Calculator – Halve, Double or Triple Recipes | AKS Magnets</title>
+<link rel="icon" type="image/png" href="../../favicon.png?v=transparent-corners-2">
+<meta property="og:title" content="Recipe Scaling Calculator | AKS Magnets">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aksmagnets.com/tools/recipe-scaling-calculator/">
+<meta property="og:description" content="Halve, double or triple recipes and compare the original and adjusted ingredient lists.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Recipe Scaling Calculator","url":"https://aksmagnets.com/tools/recipe-scaling-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <meta name="description" content="Adjust ingredient quantities by servings. Halve, double or triple a recipe, compare fractions and copy your updated ingredient list.">
 <link rel="canonical" href="https://aksmagnets.com/tools/recipe-scaling-calculator/">
 <link rel="stylesheet" href="../../styles.css?v=tool-actions-45">
@@ -105,11 +111,11 @@ function adjust(original,[u,v]){
  const unchanged=note=>({text:original,note});
  const review=()=>unchanged('Check quantity · left unchanged');
  if(!s)return unchanged('');
- if(/°|℉|℃|\d\s*(?:[cf]\b|["″′]|[x×]\s*\d|[- ]?(?:inch(?:es)?|in\b|cm\b|mm\b|mins?\b|minutes?\b|hours?\b|hrs?\b|secs?|seconds?\b|degrees?\b))|\b(?:preheat|broil|fahrenheit|celsius|bake|roast|simmer|boil|cook|oven|timer|pan|skillet|baking dish|stir|whisk|mix well|chill|rest for|serves|servings|yield)\b/i.test(s))return unchanged('Instruction or dimension · unchanged');
+ if(/°|℉|℃|\d{2,}\s*[cf]\b|\d\s*(?:["″′]|[x×]\s*\d|[- ]?(?:inch(?:es)?|in\b|cm\b|mm\b|mins?\b|minutes?\b|hours?\b|hrs?\b|secs?\b|seconds?\b|degrees?\b))|\b(?:preheat|broil|fahrenheit|celsius|bake|roast|simmer|boil|cook|oven|timer|pan|skillet|baking dish|stir|whisk|mix well|chill|rest for|serves|servings|yield)\b/i.test(s))return unchanged('Instruction or dimension · unchanged');
  const m=s.match(lead);
  if(!m)return /[\d¼-¾⅐-⅞]/.test(s)?review():unchanged('Unchanged');
  let [,a,b,tail]=m;
- const pack=/^\(\d+(?:\.\d+)?[ -]?(?:fl oz|oz|ounces?|lb|g|kg|ml|l)\.?\)\s+(?:cans?|packages?|bags?|boxes|jars?|tins?|packs?)\b/i;
+ const pack=/^\(\d+(?:\.\d+)?[ -]?(?:fl oz|oz|ounces?|lb|g|kg|ml|l)\.?\)\s+(?:cans?|packages?|bags?|box(?:es)?|jars?|tins?|packs?)\b/i;
  if(!/^\p{L}/u.test(tail)&&!pack.test(tail)||/[\d¼-¾⅐-⅞]/.test(tail.replace(pack,''))||/^(?:to|or|and|x)\b/i.test(tail))return review();
  const A=ratio(a),B=b&&ratio(b);
  if(!A||!A[0]||b&&(!B||!B[0]||B[0]*A[1]<A[0]*B[1]))return review();
