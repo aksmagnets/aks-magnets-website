@@ -28,9 +28,9 @@
 .modes,.actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 22px}
 #app button.aks-tool-button{margin:0;width:auto;min-width:0;min-height:44px;padding:10px 16px}
 #app button.aks-tool-button:active{transform:translateY(2px);box-shadow:0 2px 0 #047a3d}
-#app .modes button{flex:1 1 auto}
-#app .modes [aria-pressed=true]{box-shadow:0 4px 0 #045e32,inset 0 0 0 3px #06512c}
-.modes [aria-pressed=true]:before{content:'✓';color:#fff}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#app .modes button{position:relative;padding-inline:23px}
+.modes [aria-pressed=true]::before{content:'✓';position:absolute;left:8px;color:#fff}
 #app #hint,#app #status{font-size:14px;color:#35513c;margin:10px 0}
 #app #error{font-weight:bold;color:#912409}
 #app #error:empty,#app #status:empty{display:none}
@@ -54,8 +54,8 @@
 #more details{padding:12px 0;border-bottom:1px solid #cedcd0}
 #more summary{font-weight:bold;cursor:pointer}
 @media(max-width:1020px){.aft-layout .aft-sidebar{grid-column:1;grid-row:2;position:static;margin:auto;max-width:390px}}
-@media(max-width:600px){.aft-page #app{padding:18px 13px}.inputs,.stats{grid-template-columns:minmax(0,1fr)}.stats div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;padding:11px 10px;text-align:left}.stats strong{font-size:19px;margin:0}.stats span{grid-column:1/-1;text-align:right}.stats div+div{border:0;border-top:1px solid #d2e4d6}#app .modes button{padding:9px 5px;font-size:14px;gap:3px}.modes{gap:8px}.actions button{flex:auto}}
-@media(max-width:380px){#app .modes button{flex-basis:100%}}</style><noscript><style>#controls{display:none}</style></noscript></head><body><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="../../" aria-label="AKS Magnets home"><img class="brand-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="brand-fallback">AKS MAGNETS</span></a><button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="../../">Home</a><a href="../../#products">Products</a><a href="../">Tools</a><a href="../../guides/">Guides</a><a href="../../recipes/">Recipes</a><a href="../../#about">About</a><a href="mailto:aksmagnets@gmail.com">Contact</a></nav></div></header>
+@media(max-width:600px){.aft-page #app{padding:18px 13px}.inputs,.stats{grid-template-columns:minmax(0,1fr)}.stats div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;padding:11px 10px;text-align:left}.stats strong{font-size:19px;margin:0}.stats span{grid-column:1/-1;text-align:right}.stats div+div{border:0;border-top:1px solid #d2e4d6}#app .modes button{padding:9px 20px;font-size:14px;gap:3px}.modes{gap:8px}.actions button{flex:auto}}
+@media(max-width:490px){.modes{grid-template-columns:1fr}}</style><noscript><style>#controls{display:none}</style></noscript></head><body><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="../../" aria-label="AKS Magnets home"><img class="brand-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="brand-fallback">AKS MAGNETS</span></a><button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="../../">Home</a><a href="../../#products">Products</a><a href="../">Tools</a><a href="../../guides/">Guides</a><a href="../../recipes/">Recipes</a><a href="../../#about">About</a><a href="mailto:aksmagnets@gmail.com">Contact</a></nav></div></header>
 <main><section class="section guides-library aks-tools-library aft-page"><div class="shell">
 <p class="af-breadcrumb"><a href="../">← All Tools</a></p>
 <div class="section-heading guide-library-heading-row"><span aria-hidden="true"></span><h1 class="guide-library-art-heading aks-tools-svg-title aks-tool-detail-title" style="--tool-heading-width:582.8px"><img src="../instant-pot-rice-calculator-title.svg" alt="Instant Pot Rice Calculator" width="583" height="36"></h1><span aria-hidden="true"></span></div>
