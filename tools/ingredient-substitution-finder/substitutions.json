@@ -1,5 +1,5 @@
 {
-  "version": "3C.5b",
+  "version": "3C.5c",
   "reviewed": "2026-12-18",
   "scope": "Ordinary cooking and baking only. No canning, preservation, infant formula or medical nutrition. No allergy or dietary guarantees. Check every product label and cross-contact information.",
   "sources": {
@@ -98,6 +98,102 @@
     "MU": {
       "title": "In a Pinch | University of Missouri Extension",
       "url": "https://extension.missouri.edu/publications/mp564"
+    },
+    "ACC-ricotta": {
+      "title": "Best Substitute for Ricotta Cheese – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-substitute-for-ricotta-cheese/"
+    },
+    "ACC-olive-oil": {
+      "title": "Best Olive Oil Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-olive-oil-substitute/"
+    },
+    "ACC-garlic-powder": {
+      "title": "Best Substitutes for Garlic Powder",
+      "url": "https://www.acouplecooks.com/garlic-powder-substitute/"
+    },
+    "ACC-shallot": {
+      "title": "Best Shallot Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-shallot-substitute/"
+    },
+    "ACC-cilantro": {
+      "title": "Best Cilantro Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-cilantro-substitute/"
+    },
+    "ACC-smoked-paprika": {
+      "title": "Best Substitutes for Smoked Paprika",
+      "url": "https://www.acouplecooks.com/best-substitute-for-smoked-paprika/"
+    },
+    "ACC-fish-sauce": {
+      "title": "Best Fish Sauce Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-fish-sauce-substitute/"
+    },
+    "ACC-tamari": {
+      "title": "Best Tamari Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/tamari-substitute/"
+    },
+    "ACC-miso": {
+      "title": "Best Miso Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/miso-substitute/"
+    },
+    "ACC-tahini": {
+      "title": "Best Tahini Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-tahini-substitute/"
+    },
+    "ACC-coconut-aminos": {
+      "title": "Best Coconut Aminos Substitutes",
+      "url": "https://www.acouplecooks.com/best-coconut-aminos-substitute/"
+    },
+    "ACC-white-vinegar": {
+      "title": "Best White Vinegar Substitutes",
+      "url": "https://www.acouplecooks.com/white-vinegar-substitute/"
+    },
+    "ACC-sherry-vinegar": {
+      "title": "Sherry Vinegar Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/sherry-vinegar-substitute/"
+    },
+    "ACC-cardamom": {
+      "title": "Best Cardamom Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-cardamom-substitute/"
+    },
+    "ACC-paprika": {
+      "title": "Best Paprika Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-paprika-substitute/"
+    },
+    "ACC-ground-ginger": {
+      "title": "Best Ginger Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-ginger-substitute/"
+    },
+    "ACC-nutmeg": {
+      "title": "Best Nutmeg Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-nutmeg-substitute/"
+    },
+    "ACC-coriander": {
+      "title": "Best Coriander Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-coriander-substitute/"
+    },
+    "ACC-rice-vinegar": {
+      "title": "Best Rice Vinegar Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-rice-vinegar-substitute/"
+    },
+    "Carnation": {
+      "title": "Cooking with Milk | Carnation",
+      "url": "https://www.verybestbaking.com/carnation/faq/"
+    },
+    "AR": {
+      "title": "My Favorite 1-Ingredient Swap for the Best Lasagna | Allrecipes",
+      "url": "https://www.allrecipes.com/one-ingredient-swap-best-lasagna-8559874"
+    },
+    "ACC-creme-fraiche": {
+      "title": "Best Substitute for Creme Fraiche – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-substitute-for-creme-fraiche/"
+    },
+    "ACC-cotija": {
+      "title": "Best Cotija Cheese Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-cotija-cheese-substitute/"
+    },
+    "ACC-cloves": {
+      "title": "Best Substitute for Cloves – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-substitute-for-cloves/"
     }
   },
   "ingredients": [
@@ -3927,6 +4023,1406 @@
           "sources": [
             "UNL",
             "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ricotta",
+      "name": "Ricotta cheese",
+      "category": "Dairy & fats",
+      "aliases": [
+        "ricotta",
+        "whole milk ricotta",
+        "ricotta cheese filling"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Creamy filling",
+      "limit": "For lasagna or a soft dessert filling. Choose the use before measuring.",
+      "options": [
+        {
+          "id": "ricotta-1",
+          "uses": [
+            "Lasagna"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "small-curd cottage cheese",
+              "action": "add"
+            }
+          ],
+          "note": "Drain excess liquid before measuring. Blend briefly for smoother layers and taste before salting.",
+          "sources": [
+            "AR",
+            "ACC-ricotta"
+          ]
+        },
+        {
+          "id": "ricotta-2",
+          "uses": [
+            "Sweet dessert fillings"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "mascarpone",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a denser, richer filling. Loosen with a little milk if needed.",
+          "sources": [
+            "ACC-ricotta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creme-fraiche",
+      "name": "Crème fraîche",
+      "category": "Dairy & fats",
+      "aliases": [
+        "creme fraiche",
+        "crème fraiche",
+        "creme fraîche",
+        "creme fresh"
+      ],
+      "basis": {
+        "amount": 0.5,
+        "unit": "cup"
+      },
+      "role": "Cultured cream",
+      "limit": "For toppings and simple batters. Avoid boiling these substitutes in sauces.",
+      "options": [
+        {
+          "id": "creme-fraiche-1",
+          "uses": [
+            "Soup topping",
+            "Muffin batter"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "sour cream",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a tangier finish. For soup, spoon it on after serving.",
+          "sources": [
+            "ACC-creme-fraiche"
+          ]
+        },
+        {
+          "id": "creme-fraiche-2",
+          "uses": [
+            "Soup topping"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "plain full-fat Greek yogurt",
+              "action": "add"
+            }
+          ],
+          "note": "Stir until smooth. The yogurt tastes sharper and feels less rich.",
+          "sources": [
+            "ACC-creme-fraiche"
+          ]
+        },
+        {
+          "id": "creme-fraiche-3",
+          "uses": [
+            "Soup topping"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "Mexican crema",
+              "action": "add"
+            }
+          ],
+          "note": "Drizzle over each bowl. Crema is thinner and may already contain salt.",
+          "sources": [
+            "ACC-creme-fraiche"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cotija",
+      "name": "Crumbled Cotija cheese",
+      "category": "Dairy & fats",
+      "aliases": [
+        "cotija",
+        "cotija cheese",
+        "queso cotija"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Salty topping",
+      "limit": "Measure crumbles loosely. Aged Cotija grated to a fine powder packs differently.",
+      "options": [
+        {
+          "id": "cotija-1",
+          "uses": [
+            "Taco topping",
+            "Mexican street corn"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "crumbled ricotta salata",
+              "action": "add"
+            }
+          ],
+          "note": "Choose firm, salted ricotta salata. Sprinkle over the finished dish and check the salt.",
+          "sources": [
+            "ACC-cotija"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light-cream",
+      "name": "Light cream",
+      "category": "Dairy & fats",
+      "aliases": [
+        "coffee cream",
+        "single cream",
+        "20% cream"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Creaminess",
+      "limit": "For coffee or soup only. This swap will change the flavor and cannot be whipped like heavy cream.",
+      "options": [
+        {
+          "id": "light-cream-1",
+          "uses": [
+            "Coffee",
+            "Cream soups"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "unsweetened evaporated milk",
+              "action": "add"
+            }
+          ],
+          "note": "Pour straight from the can without diluting. Expect a slightly caramelized milk flavor.",
+          "sources": [
+            "Carnation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "olive-oil",
+      "name": "Olive oil",
+      "category": "Dairy & fats",
+      "aliases": [
+        "extra virgin olive oil",
+        "evoo",
+        "virgin olive oil"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Cooking fat",
+      "limit": "For sautéing when olive flavor is optional. Avoid in olive oil cakes or as a finishing drizzle.",
+      "options": [
+        {
+          "id": "olive-oil-1",
+          "uses": [
+            "Sautéing vegetables"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "canola oil",
+              "action": "add"
+            }
+          ],
+          "note": "Use a neutral oil to let the vegetables stand out.",
+          "sources": [
+            "ACC-olive-oil"
+          ]
+        },
+        {
+          "id": "olive-oil-2",
+          "uses": [
+            "Sautéing vegetables"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "sunflower oil",
+              "action": "add"
+            }
+          ],
+          "note": "Choose refined sunflower oil for a mild taste.",
+          "sources": [
+            "ACC-olive-oil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garlic-powder",
+      "name": "Garlic powder",
+      "category": "Herbs & spices",
+      "aliases": [
+        "powdered garlic",
+        "ground garlic",
+        "dried garlic powder"
+      ],
+      "basis": {
+        "amount": 0.25,
+        "unit": "tsp"
+      },
+      "role": "Garlic seasoning",
+      "limit": "Use plain, unsalted garlic products. Fresh alternatives add moisture and work poorly in dry rubs.",
+      "options": [
+        {
+          "id": "garlic-powder-1",
+          "uses": [
+            "Soups and stews",
+            "Simmered sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "dried garlic flakes",
+              "action": "add"
+            }
+          ],
+          "note": "Let the flakes soften in the cooking liquid.",
+          "sources": [
+            "ACC-garlic-powder"
+          ]
+        },
+        {
+          "id": "garlic-powder-2",
+          "uses": [
+            "Dry rubs"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "finely ground garlic flakes",
+              "action": "add"
+            }
+          ],
+          "note": "Grind the flakes first, then measure the powder.",
+          "sources": [
+            "ACC-garlic-powder"
+          ]
+        },
+        {
+          "id": "garlic-powder-3",
+          "uses": [
+            "Cold dips"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "minced fresh chives",
+              "action": "add"
+            }
+          ],
+          "note": "Fold in just before serving for a milder onion flavor.",
+          "sources": [
+            "ACC-garlic-powder"
+          ]
+        },
+        {
+          "id": "garlic-powder-4",
+          "uses": [
+            "Simmered sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "minced shallot",
+              "action": "add"
+            }
+          ],
+          "note": "Soften early in cooking. Expect a sweeter flavor and small pieces.",
+          "sources": [
+            "ACC-garlic-powder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shallot",
+      "name": "Chopped shallot",
+      "category": "Herbs & spices",
+      "aliases": [
+        "shallot",
+        "shallots",
+        "minced shallot",
+        "chopped shallots"
+      ],
+      "basis": {
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      "role": "Mild onion flavor",
+      "limit": "Measure after chopping. A whole onion usually supplies much more than a shallot.",
+      "options": [
+        {
+          "id": "shallot-1",
+          "uses": [
+            "Pan sauces",
+            "Soups"
+          ],
+          "parts": [
+            {
+              "amount": 2,
+              "unit": "tbsp",
+              "name": "finely chopped yellow onion",
+              "action": "add"
+            }
+          ],
+          "note": "Cook until soft to mellow the sharper onion flavor.",
+          "sources": [
+            "ACC-shallot"
+          ]
+        },
+        {
+          "id": "shallot-2",
+          "uses": [
+            "Vinaigrettes"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "minced chives",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk in at the end for gentle onion flavor and green flecks.",
+          "sources": [
+            "ACC-shallot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cilantro",
+      "name": "Fresh cilantro",
+      "category": "Herbs & spices",
+      "aliases": [
+        "cilantro",
+        "fresh coriander",
+        "coriander leaves",
+        "chopped cilantro"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Fresh herbal finish",
+      "limit": "For garnish only. These leaves cannot reproduce the main flavor of cilantro chutney.",
+      "options": [
+        {
+          "id": "cilantro-1",
+          "uses": [
+            "Soup garnish",
+            "Curry garnish"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "chopped celery leaves",
+              "action": "add"
+            }
+          ],
+          "note": "Choose tender inner leaves and scatter on top just before serving.",
+          "sources": [
+            "ACC-cilantro"
+          ]
+        },
+        {
+          "id": "cilantro-2",
+          "uses": [
+            "Summer rolls",
+            "Pho garnish"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "chopped Thai basil",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a sweet licorice aroma.",
+          "sources": [
+            "ACC-cilantro"
+          ]
+        },
+        {
+          "id": "cilantro-3",
+          "uses": [
+            "Summer rolls",
+            "Pho garnish"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "chopped fresh mint",
+              "action": "add"
+            }
+          ],
+          "note": "Mint gives the dish a cooling finish.",
+          "sources": [
+            "ACC-cilantro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoked-paprika",
+      "name": "Smoked paprika",
+      "category": "Herbs & spices",
+      "aliases": [
+        "smoked sweet paprika",
+        "pimentón ahumado",
+        "smoked paprika powder"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Color and warm spice",
+      "limit": "For dishes where some loss of smoke flavor is acceptable.",
+      "options": [
+        {
+          "id": "smoked-paprika-1",
+          "uses": [
+            "Bean stews",
+            "Dry rubs"
+          ],
+          "parts": [
+            {
+              "amount": 0.6666666666666666,
+              "unit": "tsp",
+              "name": "sweet paprika",
+              "action": "add"
+            },
+            {
+              "amount": 0.3333333333333333,
+              "unit": "tsp",
+              "name": "ground cumin",
+              "action": "add"
+            }
+          ],
+          "note": "Mix well. The paprika gives color while the cumin adds earthiness.",
+          "sources": [
+            "ACC-smoked-paprika"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hot-paprika",
+      "name": "Hot paprika",
+      "category": "Herbs & spices",
+      "aliases": [
+        "spicy paprika",
+        "hot hungarian paprika"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Heat and color",
+      "limit": "For spicy dishes only. Cayenne strength varies.",
+      "options": [
+        {
+          "id": "hot-paprika-1",
+          "uses": [
+            "Chili",
+            "Stews"
+          ],
+          "parts": [
+            {
+              "amount": 0.6666666666666666,
+              "unit": "tsp",
+              "name": "sweet paprika",
+              "action": "add"
+            },
+            {
+              "amount": 0.3333333333333333,
+              "unit": "tsp",
+              "name": "cayenne pepper",
+              "action": "add"
+            }
+          ],
+          "note": "Add the cayenne gradually and taste as you go.",
+          "sources": [
+            "ACC-paprika"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fish-sauce",
+      "name": "Fish sauce",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "nam pla",
+        "nuoc mam",
+        "nước mắm"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Salt and tang",
+      "limit": "For light seasoning only. These options lose the seafood flavor and introduce soy. Check labels for wheat.",
+      "options": [
+        {
+          "id": "fish-sauce-1",
+          "uses": [
+            "Stir-fry sauces",
+            "Salad dressings"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "soy sauce",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "unseasoned rice vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Mix first and taste before adding more salt.",
+          "sources": [
+            "ACC-fish-sauce"
+          ]
+        },
+        {
+          "id": "fish-sauce-2",
+          "uses": [
+            "Salad dressings",
+            "Dipping sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "soy sauce",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "lime juice",
+              "action": "add"
+            }
+          ],
+          "note": "Use fresh juice for a brighter citrus finish.",
+          "sources": [
+            "ACC-fish-sauce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tamari",
+      "name": "Tamari",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "tamari sauce",
+        "tamari soy sauce",
+        "japanese tamari"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Savory seasoning",
+      "limit": "Check labels carefully. Regular soy sauce often contains wheat.",
+      "options": [
+        {
+          "id": "tamari-1",
+          "uses": [
+            "Stir-fry sauces",
+            "Dipping sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "soy sauce",
+              "action": "add"
+            }
+          ],
+          "note": "Taste before adding salt. Some soy sauces are saltier than tamari.",
+          "sources": [
+            "ACC-tamari"
+          ]
+        },
+        {
+          "id": "tamari-2",
+          "uses": [
+            "Stir-fry sauces",
+            "Dipping sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "coconut aminos",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a sweeter, milder dip. Adjust salt after mixing.",
+          "sources": [
+            "ACC-tamari"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miso",
+      "name": "Miso paste",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "miso",
+        "white miso",
+        "white miso paste",
+        "shiro miso"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Savory depth",
+      "limit": "For a supporting flavor only. Choose a recipe made with miso for miso soup.",
+      "options": [
+        {
+          "id": "miso-1",
+          "uses": [
+            "Stir-fry sauces",
+            "Creamy dressings"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "tahini",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "tbsp",
+              "name": "soy sauce",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk together until smooth. Tahini adds sesame and a nutty flavor. Check the soy sauce label for wheat.",
+          "sources": [
+            "ACC-miso"
+          ]
+        },
+        {
+          "id": "miso-2",
+          "uses": [
+            "Stir-fry sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tbsp",
+              "name": "soy sauce",
+              "action": "add"
+            }
+          ],
+          "note": "Use where a thinner sauce is fine. Taste before adding salt.",
+          "sources": [
+            "ACC-miso"
+          ]
+        },
+        {
+          "id": "miso-3",
+          "uses": [
+            "Stir-fry sauces"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tbsp",
+              "name": "tamari",
+              "action": "add"
+            }
+          ],
+          "note": "Stir into the liquid ingredients. This adds salt without the body of miso.",
+          "sources": [
+            "ACC-miso"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tahini",
+      "name": "Tahini",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "sesame paste",
+        "tahina",
+        "sesame butter"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Creamy texture",
+      "limit": "For creamy dressings only. This option adds dairy and lacks roasted sesame flavor.",
+      "options": [
+        {
+          "id": "tahini-1",
+          "uses": [
+            "Salad dressings",
+            "Yogurt-style drizzles"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "plain Greek yogurt",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk until smooth and season to taste. Reduce other acidic ingredients if the dressing tastes sharp.",
+          "sources": [
+            "ACC-tahini"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coconut-aminos",
+      "name": "Coconut aminos",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "coconut amino sauce",
+        "coconut aminos sauce"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Sweet and savory seasoning",
+      "limit": "Both swaps introduce soy and may contain wheat. Check the label before choosing.",
+      "options": [
+        {
+          "id": "coconut-aminos-1",
+          "uses": [
+            "Stir-fry sauces",
+            "Marinades"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "soy sauce",
+              "action": "add"
+            }
+          ],
+          "note": "Add gradually. Soy sauce is usually saltier and less sweet.",
+          "sources": [
+            "ACC-coconut-aminos"
+          ]
+        },
+        {
+          "id": "coconut-aminos-2",
+          "uses": [
+            "Stir-fry sauces",
+            "Marinades"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "tamari",
+              "action": "add"
+            }
+          ],
+          "note": "Taste before adding extra salt. Tamari gives a deeper savory flavor.",
+          "sources": [
+            "ACC-coconut-aminos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "white-vinegar",
+      "name": "Distilled white vinegar",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "white vinegar",
+        "distilled vinegar",
+        "white distilled vinegar"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Sharp acidity",
+      "limit": "For fresh salads and sauces only. Excludes canning, pickling and preserving.",
+      "options": [
+        {
+          "id": "white-vinegar-1",
+          "uses": [
+            "Salad dressings",
+            "Fresh dipping sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "white wine vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a milder, fruitier finish.",
+          "sources": [
+            "ACC-white-vinegar"
+          ]
+        },
+        {
+          "id": "white-vinegar-2",
+          "uses": [
+            "Salad dressings",
+            "Fresh dipping sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "apple cider vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "This brings an apple note and may tint pale dressings.",
+          "sources": [
+            "ACC-white-vinegar"
+          ]
+        },
+        {
+          "id": "white-vinegar-3",
+          "uses": [
+            "Salad dressings",
+            "Fresh dipping sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "lemon juice",
+              "action": "add"
+            }
+          ],
+          "note": "Use when citrus flavor fits the dish.",
+          "sources": [
+            "ACC-white-vinegar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sherry-vinegar",
+      "name": "Sherry vinegar",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "vinagre de jerez",
+        "sherry wine vinegar"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Fruity acidity",
+      "limit": "For seasoning only. Excludes preserving. Cooking sherry is a different ingredient.",
+      "options": [
+        {
+          "id": "sherry-vinegar-1",
+          "uses": [
+            "Vinaigrettes",
+            "Finishing soups"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "apple cider vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "This preserves some fruitiness but loses the aged flavor.",
+          "sources": [
+            "ACC-sherry-vinegar"
+          ]
+        },
+        {
+          "id": "sherry-vinegar-2",
+          "uses": [
+            "Vinaigrettes",
+            "Finishing soups"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "white wine vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Add gradually because the acidity may taste sharper.",
+          "sources": [
+            "ACC-sherry-vinegar"
+          ]
+        },
+        {
+          "id": "sherry-vinegar-3",
+          "uses": [
+            "Vinaigrettes",
+            "Finishing soups"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "red wine vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Taste as you add it. The flavor is bold and the color deeper.",
+          "sources": [
+            "ACC-sherry-vinegar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rice-vinegar",
+      "name": "Unseasoned rice vinegar",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "rice vinegar",
+        "rice wine vinegar",
+        "plain rice vinegar"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Mild acidity",
+      "limit": "For salads only. Excludes seasoned sushi vinegar, pickling and canning.",
+      "options": [
+        {
+          "id": "rice-vinegar-1",
+          "uses": [
+            "Salad dressings",
+            "Slaws"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "champagne vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk into the dressing. Taste and add a little sugar only if it needs rounding out.",
+          "sources": [
+            "ACC-rice-vinegar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cardamom",
+      "name": "Ground cardamom",
+      "category": "Herbs & spices",
+      "aliases": [
+        "cardamom powder",
+        "ground green cardamom",
+        "cardamom"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Aromatic spice",
+      "limit": "For sweet baking with ground green cardamom. Whole pods and black cardamom need different treatment.",
+      "options": [
+        {
+          "id": "cardamom-1",
+          "uses": [
+            "Spiced cookies",
+            "Sweet breads"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground cinnamon",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground allspice",
+              "action": "add"
+            }
+          ],
+          "note": "This gives a warm clove note without the floral aroma.",
+          "sources": [
+            "ACC-cardamom"
+          ]
+        },
+        {
+          "id": "cardamom-2",
+          "uses": [
+            "Spiced cookies",
+            "Sweet breads"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground cinnamon",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground nutmeg",
+              "action": "add"
+            }
+          ],
+          "note": "Mix with the dry ingredients for a mellow, nutty flavor.",
+          "sources": [
+            "ACC-cardamom"
+          ]
+        },
+        {
+          "id": "cardamom-3",
+          "uses": [
+            "Spiced cookies",
+            "Sweet breads"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground cinnamon",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground ginger",
+              "action": "add"
+            }
+          ],
+          "note": "Use for a little extra warmth and bite.",
+          "sources": [
+            "ACC-cardamom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ground-ginger",
+      "name": "Ground ginger",
+      "category": "Herbs & spices",
+      "aliases": [
+        "ginger powder",
+        "powdered ginger",
+        "dried ground ginger"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Warm spice",
+      "limit": "For sweet baking with ginger as a supporting flavor. Avoid this swap in stir-fries or gingerbread.",
+      "options": [
+        {
+          "id": "ground-ginger-1",
+          "uses": [
+            "Spiced muffins",
+            "Fruit crisps"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "ground allspice",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a clove-like aroma with less heat.",
+          "sources": [
+            "ACC-ground-ginger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nutmeg",
+      "name": "Ground nutmeg",
+      "category": "Herbs & spices",
+      "aliases": [
+        "nutmeg",
+        "nutmeg powder",
+        "grated nutmeg"
+      ],
+      "basis": {
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      "role": "Warm spice",
+      "limit": "For sweet dishes with a background spice note. Measure ground spice only.",
+      "options": [
+        {
+          "id": "nutmeg-1",
+          "uses": [
+            "Fruit pies",
+            "Spiced muffins"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground allspice",
+              "action": "add"
+            }
+          ],
+          "note": "Blend with the other spices. Expect a peppery finish.",
+          "sources": [
+            "ACC-nutmeg"
+          ]
+        },
+        {
+          "id": "nutmeg-2",
+          "uses": [
+            "Fruit pies",
+            "Spiced muffins"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "ground cloves",
+              "action": "add"
+            }
+          ],
+          "note": "Cloves are stronger. Start with this smaller amount.",
+          "sources": [
+            "ACC-nutmeg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ground-cloves",
+      "name": "Ground cloves",
+      "category": "Herbs & spices",
+      "aliases": [
+        "clove powder",
+        "powdered cloves",
+        "ground clove"
+      ],
+      "basis": {
+        "amount": 0.25,
+        "unit": "tsp"
+      },
+      "role": "Warming spice",
+      "limit": "For ground spice in baking. Whole cloves for steeping need a different approach.",
+      "options": [
+        {
+          "id": "ground-cloves-1",
+          "uses": [
+            "Spiced cookies",
+            "Fruit pies"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "ground allspice",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a milder, less pungent spice flavor.",
+          "sources": [
+            "ACC-cloves"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ground-coriander",
+      "name": "Ground coriander seed",
+      "category": "Herbs & spices",
+      "aliases": [
+        "ground coriander",
+        "coriander powder",
+        "ground coriander seeds"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Floral spice",
+      "limit": "For ground seeds only. For fresh coriander leaves, search for cilantro.",
+      "options": [
+        {
+          "id": "ground-coriander-1",
+          "uses": [
+            "Spiced cakes",
+            "Sweet breads"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "ground cardamom",
+              "action": "add"
+            }
+          ],
+          "note": "Start small. Cardamom is stronger and more floral.",
+          "sources": [
+            "ACC-coriander"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "catsup",
+        "tomato ketchup",
+        "tomato catsup"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Sweet and tangy sauce",
+      "limit": "For cooked mixtures only. This makes a thinner blend. Measure the amount your recipe calls for after mixing.",
+      "options": [
+        {
+          "id": "ketchup-1",
+          "uses": [
+            "Meatloaf glaze",
+            "Cooked barbecue sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "plain tomato sauce",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "granulated sugar",
+              "action": "add"
+            },
+            {
+              "amount": 2,
+              "unit": "tbsp",
+              "name": "vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Stir until the sugar dissolves. Use plain US-style tomato sauce and taste before adding more sweetener.",
+          "sources": [
+            "UNL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powdered-sugar",
+      "name": "Powdered sugar",
+      "category": "Sweeteners",
+      "aliases": [
+        "icing sugar",
+        "confectioners sugar",
+        "confectioner's sugar",
+        "confectioners’ sugar",
+        "confectioners' sugar"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Fine sweet topping",
+      "limit": "For dusting only. Homemade powder may feel gritty in smooth frosting or delicate icing.",
+      "options": [
+        {
+          "id": "powdered-sugar-1",
+          "uses": [
+            "Dusting baked goods"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "granulated sugar",
+              "action": "add"
+            },
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "cornstarch",
+              "action": "add"
+            }
+          ],
+          "note": "Process with a metal blade until powdery. Let the dust settle before opening. Sift and measure the finished sugar.",
+          "sources": [
+            "UNL"
           ]
         }
       ]
