@@ -1,5 +1,5 @@
 {
-  "version": "3C.5a",
+  "version": "3C.5b",
   "reviewed": "2026-12-18",
   "scope": "Ordinary cooking and baking only. No canning, preservation, infant formula or medical nutrition. No allergy or dietary guarantees. Check every product label and cross-contact information.",
   "sources": {
@@ -46,6 +46,58 @@
     "KA-sugar": {
       "title": "King Arthur Baking • Sugar substitutions",
       "url": "https://www.kingarthurbaking.com/blog/2023/03/21/a-guide-to-different-types-of-sugars-how-to-use-them-and-when-to-substitute"
+    },
+    "vanilla": {
+      "title": "Nielsen Massey Vanilla Bean Paste | King Arthur Baking Company",
+      "url": "https://shop.kingarthurbaking.com/items/nielsen-massey-vanilla-bean-paste"
+    },
+    "bread": {
+      "title": "How to substitute bread flour for all-purpose flour | King Arthur Baking",
+      "url": "https://www.kingarthurbaking.com/blog/2016/07/21/substitute-bread-flour-for-all-purpose-flour"
+    },
+    "lime": {
+      "title": "Best Substitute for Lime Juice – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-substitute-for-lime-juice/"
+    },
+    "cider": {
+      "title": "Best Apple Cider Vinegar Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-apple-cider-vinegar-substitute/"
+    },
+    "red": {
+      "title": "Best Red Wine Vinegar Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-red-wine-vinegar-substitute/"
+    },
+    "soy": {
+      "title": "Best Soy Sauce Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/soy-sauce-substitute/"
+    },
+    "maple": {
+      "title": "Best Maple Syrup Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-maple-syrup-substitute/"
+    },
+    "puree": {
+      "title": "Best Tomato Puree Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/tomato-puree-substitute/"
+    },
+    "greek": {
+      "title": "Best Greek Yogurt Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/greek-yogurt-substitute/"
+    },
+    "sesame": {
+      "title": "Best Sesame Oil Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-sesame-oil-substitute/"
+    },
+    "dijon": {
+      "title": "Best Dijon Mustard Substitute – A Couple Cooks",
+      "url": "https://www.acouplecooks.com/best-dijon-mustard-substitute/"
+    },
+    "WY": {
+      "title": "Herb and Spice Substitutions | University of Wyoming Extension",
+      "url": "https://uwyoextension.org/uwnutrition/wp-content/uploads/2025/03/Herb-Spice-Substitutions-Chart-2025.pdf"
+    },
+    "MU": {
+      "title": "In a Pinch | University of Missouri Extension",
+      "url": "https://extension.missouri.edu/publications/mp564"
     }
   },
   "ingredients": [
@@ -2619,6 +2671,1259 @@
             }
           ],
           "note": "Crush the needles finely before adding them. Give them time to soften in the cooking liquid.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vanilla-extract",
+      "name": "Vanilla extract",
+      "category": "Baking essentials",
+      "aliases": [
+        "vanilla",
+        "pure vanilla extract",
+        "pure vanilla"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Vanilla flavor",
+      "limit": "Choose a vanilla paste labeled for equal substitution. Concentrated products vary.",
+      "options": [
+        {
+          "id": "vanilla-extract-1",
+          "uses": [
+            "Cookie dough",
+            "Cake batter",
+            "Ice cream"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "vanilla bean paste",
+              "action": "add"
+            }
+          ],
+          "note": "Stir into the wet ingredients. Expect tiny dark flecks in pale mixtures.",
+          "sources": [
+            "vanilla"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bread-flour",
+      "name": "Bread flour",
+      "category": "Flour & starch",
+      "aliases": [
+        "strong white flour",
+        "white bread flour",
+        "strong bread flour"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Dough strength",
+      "limit": "For basic white sandwich loaves. Bagels and very wet doughs rely more on strong flour.",
+      "options": [
+        {
+          "id": "bread-flour-1",
+          "uses": [
+            "Yeast sandwich bread"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "all-purpose flour",
+              "action": "add"
+            }
+          ],
+          "note": "Measure lightly. Hold back a little water until you feel the dough. Expect a softer chew.",
+          "sources": [
+            "bread"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lime-juice",
+      "name": "Lime juice",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "fresh lime juice",
+        "squeezed lime juice",
+        "juice of lime"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Tartness",
+      "limit": "Use for flavor only. Excludes preserving, curing and recipes that depend on lime to set a filling.",
+      "options": [
+        {
+          "id": "lime-juice-1",
+          "uses": [
+            "Salad dressings",
+            "Fresh salsa",
+            "Cold drinks"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "lemon juice",
+              "action": "add"
+            }
+          ],
+          "note": "Start with freshly squeezed juice. The citrus note will be brighter and less floral.",
+          "sources": [
+            "lime"
+          ]
+        },
+        {
+          "id": "lime-juice-2",
+          "uses": [
+            "Salad dressings"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tbsp",
+              "name": "white wine vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk into the dressing gradually. This supplies tang without the lime aroma.",
+          "sources": [
+            "lime"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cider-vinegar",
+      "name": "Apple cider vinegar",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "acv",
+        "cider vinegar",
+        "apple vinegar"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Fruity acidity",
+      "limit": "For dressings and slaws only. Excludes pickling and canning.",
+      "options": [
+        {
+          "id": "cider-vinegar-1",
+          "uses": [
+            "Salad dressings",
+            "Coleslaw"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "white wine vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "This keeps the dressing pale and loses the apple note.",
+          "sources": [
+            "cider"
+          ]
+        },
+        {
+          "id": "cider-vinegar-2",
+          "uses": [
+            "Salad dressings",
+            "Coleslaw"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "red wine vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a bolder flavor and a pink tint in creamy slaws.",
+          "sources": [
+            "cider"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "red-wine-vinegar",
+      "name": "Red wine vinegar",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "redwine vinegar"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Sharp acidity",
+      "limit": "For fresh dressings only. Excludes canning and pickling.",
+      "options": [
+        {
+          "id": "red-wine-vinegar-1",
+          "uses": [
+            "Vinaigrettes",
+            "Coleslaw"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "white wine vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk with your usual oil. The finish will be lighter.",
+          "sources": [
+            "red"
+          ]
+        },
+        {
+          "id": "red-wine-vinegar-2",
+          "uses": [
+            "Coleslaw"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "unseasoned rice vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Use plain rice vinegar. Seasoned varieties add sugar and salt.",
+          "sources": [
+            "red"
+          ]
+        },
+        {
+          "id": "red-wine-vinegar-3",
+          "uses": [
+            "Vinaigrettes"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "raspberry vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Taste before adding any sweetener. This works best with fruit or leafy greens.",
+          "sources": [
+            "red"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soy-sauce",
+      "name": "Soy sauce",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "regular soy sauce",
+        "all purpose soy sauce",
+        "shoyu"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Savory seasoning",
+      "limit": "For regular soy sauce. Dark, thick and sweet soy sauces behave differently.",
+      "options": [
+        {
+          "id": "soy-sauce-1",
+          "uses": [
+            "Stir-fry sauces",
+            "Dipping sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "coconut aminos",
+              "action": "add"
+            }
+          ],
+          "note": "Taste before adjusting the salt. Expect a milder, sweeter sauce. Check the product label for allergens.",
+          "sources": [
+            "soy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maple-syrup",
+      "name": "Maple syrup",
+      "category": "Sweeteners",
+      "aliases": [
+        "pure maple syrup",
+        "real maple syrup"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Sweet topping",
+      "limit": "For drizzling only. Neither option reproduces maple flavor.",
+      "options": [
+        {
+          "id": "maple-syrup-1",
+          "uses": [
+            "Pancake topping",
+            "Yogurt topping"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "honey",
+              "action": "add"
+            }
+          ],
+          "note": "Warm gently if needed for pouring. Expect a floral note in place of maple.",
+          "sources": [
+            "maple"
+          ]
+        },
+        {
+          "id": "maple-syrup-2",
+          "uses": [
+            "Pancake topping",
+            "Yogurt topping"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "agave nectar",
+              "action": "add"
+            }
+          ],
+          "note": "Pour slowly. Agave spreads quickly and has a mild flavor.",
+          "sources": [
+            "maple"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tomato-puree",
+      "name": "Tomato puree (US)",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "tomato puree",
+        "tomato purée",
+        "canned tomato puree"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Smooth tomato base",
+      "limit": "For pourable US puree. British tomato purée often means concentrated tomato paste. Excludes canning.",
+      "options": [
+        {
+          "id": "tomato-puree-1",
+          "uses": [
+            "Soup bases",
+            "Simmered sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "plain canned tomato sauce",
+              "action": "add"
+            }
+          ],
+          "note": "Choose an unseasoned sauce. Simmer a little longer if the mixture looks thin.",
+          "sources": [
+            "puree"
+          ]
+        },
+        {
+          "id": "tomato-puree-2",
+          "uses": [
+            "Soup bases",
+            "Simmered sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "blended canned diced tomatoes",
+              "action": "add"
+            }
+          ],
+          "note": "Blend with the can juices until smooth, then measure. Seeds may remain.",
+          "sources": [
+            "puree"
+          ]
+        },
+        {
+          "id": "tomato-puree-3",
+          "uses": [
+            "Simmered sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "crushed tomatoes",
+              "action": "add"
+            }
+          ],
+          "note": "Leave the small pieces for a rustic texture or blend briefly.",
+          "sources": [
+            "puree"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greek-yogurt",
+      "name": "Plain Greek yogurt",
+      "category": "Dairy & fats",
+      "aliases": [
+        "greek yogurt",
+        "greek yoghurt",
+        "plain greek yoghurt",
+        "unsweetened greek yogurt"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Thickness and tang",
+      "limit": "For unsweetened Greek yogurt. Avoid these swaps for strained desserts or starter cultures.",
+      "options": [
+        {
+          "id": "greek-yogurt-1",
+          "uses": [
+            "Pancake batter",
+            "Muffin batter"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "plain regular yogurt",
+              "action": "add"
+            }
+          ],
+          "note": "Stir gently. Thinner batter may spread more on the griddle.",
+          "sources": [
+            "greek"
+          ]
+        },
+        {
+          "id": "greek-yogurt-2",
+          "uses": [
+            "Muffin batter",
+            "Chili topping",
+            "Taco topping"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "sour cream",
+              "action": "add"
+            }
+          ],
+          "note": "Expect a richer, tangy finish. Use plain sour cream.",
+          "sources": [
+            "greek"
+          ]
+        },
+        {
+          "id": "greek-yogurt-3",
+          "uses": [
+            "Chili topping",
+            "Taco topping"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "smooth blended cottage cheese",
+              "action": "add"
+            }
+          ],
+          "note": "Blend before measuring. Taste before adding salt.",
+          "sources": [
+            "greek"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sesame-oil",
+      "name": "Plain sesame oil",
+      "category": "Dairy & fats",
+      "aliases": [
+        "sesame oil",
+        "untoasted sesame oil",
+        "light sesame oil"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Cooking fat",
+      "limit": "For plain, untoasted oil only. These oils lack the nutty flavor of toasted sesame oil.",
+      "options": [
+        {
+          "id": "sesame-oil-1",
+          "uses": [
+            "Sautéing vegetables"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "canola oil",
+              "action": "add"
+            }
+          ],
+          "note": "Use for a mild flavor that lets the vegetables stand out.",
+          "sources": [
+            "sesame"
+          ]
+        },
+        {
+          "id": "sesame-oil-2",
+          "uses": [
+            "Sautéing vegetables"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "sunflower oil",
+              "action": "add"
+            }
+          ],
+          "note": "Choose a neutral refined oil for a light finish.",
+          "sources": [
+            "sesame"
+          ]
+        },
+        {
+          "id": "sesame-oil-3",
+          "uses": [
+            "Sautéing vegetables"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "olive oil",
+              "action": "add"
+            }
+          ],
+          "note": "Use when a fruity or peppery flavor suits the dish.",
+          "sources": [
+            "sesame"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dijon",
+      "name": "Dijon mustard",
+      "category": "Sauces & condiments",
+      "aliases": [
+        "dijon",
+        "smooth dijon",
+        "french dijon mustard"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Tang and texture",
+      "limit": "For flavor in dressings or sandwiches. Texture and heat vary by brand.",
+      "options": [
+        {
+          "id": "dijon-1",
+          "uses": [
+            "Vinaigrettes",
+            "Sandwiches"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "stone-ground mustard",
+              "action": "add"
+            }
+          ],
+          "note": "Expect visible seeds and a coarser texture. Whisk well for dressings.",
+          "sources": [
+            "dijon"
+          ]
+        },
+        {
+          "id": "dijon-2",
+          "uses": [
+            "Vinaigrettes",
+            "Sandwiches"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "yellow mustard",
+              "action": "add"
+            }
+          ],
+          "note": "The color will be brighter and the flavor milder.",
+          "sources": [
+            "dijon"
+          ]
+        },
+        {
+          "id": "dijon-3",
+          "uses": [
+            "Sandwiches",
+            "Sweet dressings"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "honey mustard",
+              "action": "add"
+            }
+          ],
+          "note": "Taste before adding more sweetener.",
+          "sources": [
+            "dijon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cinnamon",
+      "name": "Ground cinnamon",
+      "category": "Herbs & spices",
+      "aliases": [
+        "cinnamon",
+        "cinnamon powder"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Warm spice",
+      "limit": "For a background spice note. For cinnamon rolls, stick with cinnamon.",
+      "options": [
+        {
+          "id": "cinnamon-1",
+          "uses": [
+            "Spiced muffins",
+            "Fruit crisps"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "ground allspice",
+              "action": "add"
+            }
+          ],
+          "note": "Start with this smaller amount. Allspice has a pronounced clove note.",
+          "sources": [
+            "WY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cumin",
+      "name": "Ground cumin",
+      "category": "Herbs & spices",
+      "aliases": [
+        "cumin powder",
+        "cumin",
+        "powdered cumin"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Earthy seasoning",
+      "limit": "For a supporting spice in cooked dishes. Excludes whole cumin seeds.",
+      "options": [
+        {
+          "id": "cumin-1",
+          "uses": [
+            "Bean stews",
+            "Vegetable soups"
+          ],
+          "parts": [
+            {
+              "amount": 0.5,
+              "unit": "tsp",
+              "name": "ground coriander seed",
+              "action": "add"
+            }
+          ],
+          "note": "Add with the other spices. Expect a citrus note and less earthiness.",
+          "sources": [
+            "WY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "curry-powder",
+      "name": "Curry powder",
+      "category": "Herbs & spices",
+      "aliases": [
+        "mild curry powder",
+        "yellow curry powder"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Spice blend",
+      "limit": "For a small background note. This will change the flavor and color of a curry.",
+      "options": [
+        {
+          "id": "curry-powder-1",
+          "uses": [
+            "Lentil soups",
+            "Roasted vegetables"
+          ],
+          "parts": [
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "garam masala",
+              "action": "add"
+            }
+          ],
+          "note": "Start with the smaller amount. Expect more warming spice and less yellow color.",
+          "sources": [
+            "WY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poultry-seasoning",
+      "name": "Poultry seasoning",
+      "category": "Herbs & spices",
+      "aliases": [
+        "poultry spice",
+        "poultry seasoning blend"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tsp"
+      },
+      "role": "Savory herbs",
+      "limit": "For unsalted dry blends. Season separately if your usual mix contains salt.",
+      "options": [
+        {
+          "id": "poultry-seasoning-1",
+          "uses": [
+            "Stuffing",
+            "Chicken soup"
+          ],
+          "parts": [
+            {
+              "amount": 0.75,
+              "unit": "tsp",
+              "name": "dried sage",
+              "action": "add"
+            },
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "dried thyme",
+              "action": "add"
+            }
+          ],
+          "note": "Crumble the leaves together. Sage will dominate this simple blend.",
+          "sources": [
+            "WY"
+          ]
+        },
+        {
+          "id": "poultry-seasoning-2",
+          "uses": [
+            "Stuffing"
+          ],
+          "parts": [
+            {
+              "amount": 0.75,
+              "unit": "tsp",
+              "name": "dried sage",
+              "action": "add"
+            },
+            {
+              "amount": 0.25,
+              "unit": "tsp",
+              "name": "dried marjoram",
+              "action": "add"
+            }
+          ],
+          "note": "Rub the herbs between your fingers. Marjoram adds a sweeter note.",
+          "sources": [
+            "WY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cream-of-tartar",
+      "name": "Cream of tartar",
+      "category": "Baking essentials",
+      "aliases": [
+        "potassium bitartrate",
+        "tartar cream"
+      ],
+      "basis": {
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      "role": "Acid for egg foam",
+      "limit": "For stabilizing whipped egg whites only. Excludes candy, baking powder blends and cookie dough.",
+      "options": [
+        {
+          "id": "cream-of-tartar-1",
+          "uses": [
+            "Whipping egg whites"
+          ],
+          "parts": [
+            {
+              "amount": 1.5,
+              "unit": "tsp",
+              "name": "lemon juice",
+              "action": "add"
+            }
+          ],
+          "note": "Add as the whites start to foam. A faint lemon flavor may remain.",
+          "sources": [
+            "CSU"
+          ]
+        },
+        {
+          "id": "cream-of-tartar-2",
+          "uses": [
+            "Whipping egg whites"
+          ],
+          "parts": [
+            {
+              "amount": 1.5,
+              "unit": "tsp",
+              "name": "distilled white vinegar",
+              "action": "add"
+            }
+          ],
+          "note": "Use plain white vinegar. It can leave a sharper aroma.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pimiento",
+      "name": "Chopped pimientos",
+      "category": "Pantry staples",
+      "aliases": [
+        "pimentos",
+        "pimento",
+        "pimiento",
+        "chopped pimentos"
+      ],
+      "basis": {
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      "role": "Sweet pepper pieces",
+      "limit": "For mild chopped red peppers in salads and spreads. For ground pimento, search for allspice.",
+      "options": [
+        {
+          "id": "pimiento-1",
+          "uses": [
+            "Cheese spreads",
+            "Pasta salads"
+          ],
+          "parts": [
+            {
+              "amount": 3,
+              "unit": "tbsp",
+              "name": "finely diced fresh red bell pepper",
+              "action": "add"
+            }
+          ],
+          "note": "Pat dry before mixing. Fresh pepper gives more crunch.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chopped-nuts",
+      "name": "Chopped nuts",
+      "category": "Pantry staples",
+      "aliases": [
+        "nuts",
+        "chopped walnuts",
+        "chopped pecans"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Texture in baked goods",
+      "limit": "For optional mix-ins only. Excludes nut flour, nut pastes and nut-based crusts. Check labels for cross-contact.",
+      "options": [
+        {
+          "id": "chopped-nuts-1",
+          "uses": [
+            "Oatmeal cookies",
+            "Muffins"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "cup",
+              "name": "toasted rolled oats",
+              "action": "add"
+            }
+          ],
+          "note": "Cool the oats before folding them in. They add chew and absorb more moisture than nuts.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lemongrass",
+      "name": "Fresh lemongrass",
+      "category": "Herbs & spices",
+      "aliases": [
+        "lemongrass",
+        "lemon grass",
+        "minced lemongrass"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Citrus aroma",
+      "limit": "For minced tender stalks only. Whole stalks used for steeping need a different approach.",
+      "options": [
+        {
+          "id": "lemongrass-1",
+          "uses": [
+            "Soups",
+            "Simmered sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "finely grated lemon zest",
+              "action": "add"
+            }
+          ],
+          "note": "Use only the yellow peel. Expect a stronger lemon note without the grassy flavor.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-tapioca",
+      "name": "Quick-cooking tapioca",
+      "category": "Flour & starch",
+      "aliases": [
+        "instant tapioca",
+        "quick tapioca",
+        "minute tapioca"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Thickening",
+      "limit": "For thickening cooked sauces only. Excludes tapioca starch, pudding and bubble tea.",
+      "options": [
+        {
+          "id": "quick-tapioca-1",
+          "uses": [
+            "Cooked gravy"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tbsp",
+              "name": "all-purpose flour",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk with a little cold liquid from the recipe. Simmer until thick and the raw flour taste is gone. The gravy will be cloudy.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "condensed-milk",
+      "name": "Sweetened condensed milk",
+      "category": "Dairy & fats",
+      "aliases": [
+        "condensed milk",
+        "sweet condensed milk"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Sweet creamy liquid",
+      "limit": "For mixing into drinks only. Avoid in fudge, caramel or fillings that need to set.",
+      "options": [
+        {
+          "id": "condensed-milk-1",
+          "uses": [
+            "Sweetened coffee",
+            "Milk tea"
+          ],
+          "parts": [
+            {
+              "amount": 1.125,
+              "unit": "cup",
+              "name": "dry milk powder",
+              "action": "add"
+            },
+            {
+              "amount": 0.5,
+              "unit": "cup",
+              "name": "warm water",
+              "action": "add"
+            },
+            {
+              "amount": 0.75,
+              "unit": "cup",
+              "name": "granulated sugar",
+              "action": "add"
+            }
+          ],
+          "note": "Whisk the powder into the water, then dissolve the sugar. Measure the finished mixture for your drink.",
+          "sources": [
+            "CSU",
+            "MU"
+          ]
+        },
+        {
+          "id": "condensed-milk-2",
+          "uses": [
+            "Sweetened coffee"
+          ],
+          "parts": [
+            {
+              "amount": 0.3333333333333333,
+              "unit": "cup",
+              "name": "evaporated milk",
+              "action": "add"
+            },
+            {
+              "amount": 0.75,
+              "unit": "cup",
+              "name": "sugar",
+              "action": "add"
+            },
+            {
+              "amount": 2,
+              "unit": "tbsp",
+              "name": "butter",
+              "action": "add"
+            }
+          ],
+          "note": "Warm together until smooth. Stir into hot coffee while warm to keep the butter dispersed.",
+          "sources": [
+            "MU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canned-tomatoes",
+      "name": "Canned tomatoes",
+      "category": "Pantry staples",
+      "aliases": [
+        "canned diced tomatoes",
+        "tinned tomatoes",
+        "tinned chopped tomatoes"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "cup"
+      },
+      "role": "Tomato pieces and juice",
+      "limit": "For everyday cooking only. Excludes home canning and concentrated paste.",
+      "options": [
+        {
+          "id": "canned-tomatoes-1",
+          "uses": [
+            "Stews",
+            "Simmered sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1.3333333333333333,
+              "unit": "cup",
+              "name": "diced fresh tomatoes",
+              "action": "add"
+            }
+          ],
+          "note": "Simmer for 10 minutes before adding. Juiciness varies, so check the consistency.",
+          "sources": [
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sage",
+      "name": "Fresh sage",
+      "category": "Herbs & spices",
+      "aliases": [
+        "sage",
+        "chopped sage",
+        "fresh sage leaves"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Herbal flavor",
+      "limit": "For chopped fresh leaves in cooked dishes. Excludes garnish and pickling.",
+      "options": [
+        {
+          "id": "sage-1",
+          "uses": [
+            "Stuffing",
+            "Bean soups"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "dried sage leaves",
+              "action": "add"
+            }
+          ],
+          "note": "Crumble the leaves into the mixture. Powdered sage is more concentrated.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dill",
+      "name": "Fresh dill",
+      "category": "Herbs & spices",
+      "aliases": [
+        "dill",
+        "chopped dill",
+        "fresh dill leaves"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Herbal flavor",
+      "limit": "For chopped fresh leaves in cooked dishes. Excludes garnish and pickling.",
+      "options": [
+        {
+          "id": "dill-1",
+          "uses": [
+            "Potato soups",
+            "Cream sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "dried dill leaves",
+              "action": "add"
+            }
+          ],
+          "note": "Use dried dill weed. Dill seed gives a different flavor.",
+          "sources": [
+            "UNL",
+            "CSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tarragon",
+      "name": "Fresh tarragon",
+      "category": "Herbs & spices",
+      "aliases": [
+        "tarragon",
+        "chopped tarragon",
+        "fresh tarragon leaves"
+      ],
+      "basis": {
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      "role": "Herbal flavor",
+      "limit": "For chopped fresh leaves in cooked dishes. Excludes garnish and pickling.",
+      "options": [
+        {
+          "id": "tarragon-1",
+          "uses": [
+            "Chicken soups",
+            "Cream sauces"
+          ],
+          "parts": [
+            {
+              "amount": 1,
+              "unit": "tsp",
+              "name": "dried tarragon leaves",
+              "action": "add"
+            }
+          ],
+          "note": "Allow the leaves to soften. Expect a milder licorice aroma.",
           "sources": [
             "UNL",
             "CSU"
