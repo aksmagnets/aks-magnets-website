@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Pot Rice Calculator – Rice &amp; Water by Serving | AKS Magnets</title>
+<link rel="icon" type="image/png" href="../../favicon.png?v=transparent-corners-2">
+<meta property="og:title" content="Instant Pot Rice Calculator | AKS Magnets">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aksmagnets.com/tools/instant-pot-rice-calculator/">
+<meta property="og:description" content="Estimate dry rice, water and cooked portions for your Instant Pot. Check batch sizes and pressure cooking times for four rice varieties.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Instant Pot Rice Calculator","url":"https://aksmagnets.com/tools/instant-pot-rice-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<meta name="description" content="Estimate dry rice, water and cooked portions for your Instant Pot. Check batch sizes and pressure cooking times for four rice varieties.">
+<link rel="canonical" href="https://aksmagnets.com/tools/instant-pot-rice-calculator/">
+<link rel="stylesheet" href="../../styles.css?v=tool-actions-45">
+<style>.aft-page .guide-library-heading-row{gap:8px}
+.aft-sidebar{grid-column:2;grid-row:1/3}
+#app,#more{grid-column:1;min-width:0;overflow-wrap:anywhere}
+#app h2,#more h2{font-size:1.42rem;line-height:1.2;margin:0 0 8px}
+#app p,#more p{margin:6px 0 14px;line-height:1.45}
+#more a{color:#065d32;font-weight:bold;text-decoration:underline}
+#app label{display:block;font-size:16px;font-weight:700;min-width:0}
+#app :is(input,select,textarea){display:block;width:100%;min-width:0;border:1px solid #658471;border-radius:9px;color:#132d1c;background:white;font:normal 16px/1.4 Arial,sans-serif;padding:10px;margin-top:5px}
+#app select,#app input{min-height:46px}
+#app [aria-invalid=true]{border:2px solid #9b3009}
+#app :is(input,select,textarea,button.aks-tool-button):focus-visible{outline:3px solid #254bb6;outline-offset:3px}
+.inputs,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.inputs label{min-width:0}
+
+#unitField:not([hidden])~label:last-child{grid-column:1/-1}
+.modes,.actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 22px}
+#app button.aks-tool-button{margin:0;width:auto;min-width:0;min-height:44px;padding:10px 16px}
+#app button.aks-tool-button:active{transform:translateY(2px);box-shadow:0 2px 0 #047a3d}
+#app .modes button{flex:1 1 auto}
+#app .modes [aria-pressed=true]{box-shadow:0 4px 0 #045e32,inset 0 0 0 3px #06512c}
+.modes [aria-pressed=true]:before{content:'✓';color:#fff}
+#app #hint,#app #status{font-size:14px;color:#35513c;margin:10px 0}
+#app #error{font-weight:bold;color:#912409}
+#app #error:empty,#app #status:empty{display:none}
+#result{border-top:1px solid #bed7c4;margin-top:18px;padding-top:18px}
+#app #batch{margin-bottom:14px}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));background:white;border:1px solid #bddcc6;border-radius:14px;gap:0;overflow:hidden}
+.stats div{padding:15px 6px;text-align:center;font-size:14px;font-weight:bold}
+.stats div+div{border-left:1px solid #d2e4d6}
+.stats strong{display:block;font-size:clamp(20px,2vw,28px);color:#06572f;line-height:1.2;margin:6px 0}
+.stats span{font-size:14px;color:#3c5945;font-weight:normal}
+#app #servings{margin:12px 0}
+#message{border-left:4px solid #087b3e;padding:12px 15px;background:#fff;border-radius:6px}
+#app #detail{margin:4px 0 0}
+#message.warn{background:#fff7da;border-color:#ad6500;color:#613608}
+#app #larger{margin-top:14px}
+#method h3{font-size:18px;margin:18px 0 8px}
+#steps{padding-left:22px;margin:0;line-height:1.5}
+#steps li+li{margin-top:6px}
+#steps li::marker{font-weight:bold;color:#066035}
+#app #manual{height:160px}
+#more details{padding:12px 0;border-bottom:1px solid #cedcd0}
+#more summary{font-weight:bold;cursor:pointer}
+@media(max-width:1020px){.aft-layout .aft-sidebar{grid-column:1;grid-row:2;position:static;margin:auto;max-width:390px}}
+@media(max-width:600px){.aft-page #app{padding:18px 13px}.inputs,.stats{grid-template-columns:minmax(0,1fr)}.stats div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;padding:11px 10px;text-align:left}.stats strong{font-size:19px;margin:0}.stats span{grid-column:1/-1;text-align:right}.stats div+div{border:0;border-top:1px solid #d2e4d6}#app .modes button{padding:9px 5px;font-size:14px;gap:3px}.modes{gap:8px}.actions button{flex:auto}}
+@media(max-width:380px){#app .modes button{flex-basis:100%}}</style><noscript><style>#controls{display:none}</style></noscript></head><body><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="../../" aria-label="AKS Magnets home"><img class="brand-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="brand-fallback">AKS MAGNETS</span></a><button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="../../">Home</a><a href="../../#products">Products</a><a href="../">Tools</a><a href="../../guides/">Guides</a><a href="../../recipes/">Recipes</a><a href="../../#about">About</a><a href="mailto:aksmagnets@gmail.com">Contact</a></nav></div></header>
+<main><section class="section guides-library aks-tools-library aft-page"><div class="shell">
+<p class="af-breadcrumb"><a href="../">← All Tools</a></p>
+<div class="section-heading guide-library-heading-row"><span aria-hidden="true"></span><h1 class="guide-library-art-heading aks-tools-svg-title aks-tool-detail-title" style="--tool-heading-width:582.8px"><img src="../instant-pot-rice-calculator-title.svg" alt="Instant Pot Rice Calculator" width="583" height="36"></h1><span aria-hidden="true"></span></div>
+<div class="aft-layout"><section id="app" class="aks-tool-interactive-frame">
+<h2>How much rice do you need?</h2>
+<p>Plan a batch of plain rice, cooked directly in the inner pot.</p>
+<noscript>Enable JavaScript to calculate a batch. You can still read the measuring guide below.</noscript>
+<div id="controls">
+<div class="modes" role="group" aria-label="Calculate by">
+<button type="button" class="button button-guides guide-read-link aks-tool-button" data-mode="people" aria-pressed="true">People</button>
+<button type="button" class="button button-guides guide-read-link aks-tool-button" data-mode="cooked" aria-pressed="false">Cooked Rice</button>
+<button type="button" class="button button-guides guide-read-link aks-tool-button" data-mode="dry" aria-pressed="false">Dry Rice</button>
+</div>
+<div class="inputs">
+<label><span id="ask">Number of people</span><input id="amount" value="8" inputmode="numeric" autocomplete="off" maxlength="24" aria-describedby="hint error"></label>
+<label id="unitField" hidden>Measure in<select id="units"><option value="cup">U.S. cups</option><option value="ml">Milliliters (mL)</option></select></label>
+<label>Cooked rice per person<select id="portion"><option value="0.5">Small side · ½ cup</option><option value="0.75" selected>Regular side · ¾ cup</option><option value="1">Rice bowl · 1 cup</option><option value="1.5">Large portion · 1½ cups</option></select></label>
+<label>Rice variety<select id="rice"><option value="white">Long-grain white</option><option value="basmati">White basmati</option><option value="jasmine" selected>White jasmine</option><option value="brown">Long-grain brown</option></select></label>
+<label>Instant Pot model<select id="pot"><option value="3">Duo Mini V5 · 3 qt</option><option value="6" selected>Duo 60 V5 · 6 qt</option><option value="8">Duo 80 V5 · 8 qt</option><option value="other">Other or unsure</option></select></label>
+</div>
+<p id="hint"></p><p id="error" role="alert"></p>
+<section id="result" hidden aria-labelledby="batch">
+<h2 id="batch"></h2>
+<div class="stats">
+<div>Dry rice<strong id="grain"></strong><span id="grainAlt"></span></div>
+<div>Water<strong id="water"></strong><span id="waterAlt"></span></div>
+<div>Est. cooked rice<strong id="yield"></strong><span id="yieldAlt"></span></div>
+</div>
+<p id="servings"></p>
+<div id="message"><strong id="headline"></strong><p id="detail"></p></div>
+<button type="button" class="button button-guides guide-read-link aks-tool-button" id="larger" hidden>Show Larger Batch</button>
+<div id="method" hidden><h3 id="time"></h3><ol id="steps"></ol></div>
+</section>
+<div class="actions"><button type="button" class="button button-guides guide-read-link aks-tool-button" id="copy" hidden>Copy Results</button><button type="button" class="button button-guides guide-read-link aks-tool-button" id="reset">Reset</button></div>
+<div id="status" role="status"></div>
+<textarea hidden readonly id="manual" aria-label="Select and copy your results"></textarea>
+</div></section><aside class="aft-sidebar" aria-label="Related AKS Magnets product"><div class="af-product aft-product"><p class="af-eyebrow">KEEP IT ON YOUR FRIDGE</p><a class="af-amazon-image" href="https://www.amazon.com/dp/B096MW1JMS?maas=maas_adg_B4BFB724F1C90676BD795D98097A5B88_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer" aria-label="View Instant Pot Cooking Times on Amazon"><img src="../../IPOT.webp" alt="AKS Magnets Instant Pot Pressure Cooker Times magnet" loading="lazy"><span class="af-amazon-overlay" aria-hidden="true"></span></a><h2><a class="af-amazon-title" href="https://www.amazon.com/dp/B096MW1JMS?maas=maas_adg_B4BFB724F1C90676BD795D98097A5B88_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer" aria-label="View Instant Pot Cooking Times on Amazon">Instant Pot Cooking Times Magnet</a></h2><p>Keep our complete reference on your refrigerator for easy access while you're cooking.</p><a class="amazon-link button button-primary product-amazon-button" href="https://www.amazon.com/dp/B096MW1JMS?maas=maas_adg_B4BFB724F1C90676BD795D98097A5B88_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer" aria-label="View Instant Pot Cooking Times on Amazon"><svg class="amazon-mark" viewBox="0 0 30 26" aria-hidden="true" focusable="false"><text x="6" y="19" font-size="23" font-family="Arial,Helvetica,sans-serif" font-weight="bold" fill="currentColor">a</text><path d="M6 22c5 4 13 4 19-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M20.5 21l4.8-.7-.7 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>View On Amazon</span></a></div></aside><section id="more">
+<h2>How to measure rice and water</h2>
+<p>Use the same measure for both ingredients. For example, 2 U.S. cups of dry jasmine rice and 2 U.S. cups of water make roughly 6 cups cooked, or eight ¾-cup portions. A rice cooker scoop may hold less than a U.S. cup.</p>
+<details><summary>Which rice can I use?</summary>
+<p>This method uses plain, rinsed, drained, unsoaked rice and water in the inner pot. Choose long-grain white, white jasmine, white basmati or long-grain brown. Use a separate tested recipe for instant, parboiled, wild or blended rice, pot-in-pot cooking and added ingredients.</p>
+<p>Use manual high pressure for 4 minutes for these white varieties or 22 minutes for long-grain brown, followed by full natural release. The automatic Rice program works differently. Changing the batch size does not multiply the timer.</p></details>
+<details><summary>How are quantities estimated?</summary>
+<p>We allow roughly 3 cups cooked for each cup dry. Divide the desired cooked volume by three and measure an equal volume of water. Yield varies with rice, drainage and texture. The ≈ symbol marks a rounded conversion. Use the original unit or the same volume for both ingredients.</p></details>
+<details><summary>Why does the calculator suggest a larger batch?</summary>
+<p>For the Duo V5 models listed, we check water against the manual’s metric minimums of 250 mL (3 qt), 375 mL (6 qt) or 500 mL (8 qt). Its cup equivalents are rounded. We use 236.588 mL per U.S. cup. When needed, the larger batch rounds up to the next quarter cup for both ingredients.</p>
+<p>AKS limits this method to 2 U.S. cups of dry rice for the 3 qt and 3 cups for the 6 and 8 qt. These are calculator limits. Always check the actual ½ line with all ingredients inside, follow your manual and never force the lid open.</p></details>
+<details><summary>Sources and related tools</summary>
+<p><a href="https://manuals.plus/instant/instant-pot-duo-v5-multi-cooker-user-manual">Duo V5 manual (hosted by Manuals+)</a> · <a href="https://instantpot.com/pages/cooking-time-tables">Instant Pot cooking times</a> · <a href="https://www.instantpot.nl/en/recipes/pressure-cooking/hoe-maak-je-perfecte-rijst-in-een-instant-pot-en/">Rinsed rice method</a> · <a href="https://www.usarice.com/thinkrice/how-to/how-to-cook-rice">USA Rice</a> · <a href="https://www.rachelcooks.com/instant-pot-brown-rice/">Brown rice yield</a></p></details>
+<p><a href="../instant-pot-time-finder/">Instant Pot Time Finder</a> · <a href="../../guides/instant-pot-cooking-times/">Instant Pot Cooking Times Guide</a> · <a href="../recipe-scaling-calculator/">Recipe Scaling Calculator</a> · <a href="../">All Tools</a></p>
+</section></div></div></section></main><footer class="site-footer" id="contact"><div class="shell footer-grid"><div><a class="footer-logo-link" href="../../" aria-label="AKS Magnets home"><img class="footer-logo" src="../../HeaderImage_01.svg" alt="AKS Magnets"></a></div><div><h3>Quick Links</h3><a href="../../">Home</a><a href="../../#products">Products</a><a href="../">Tools</a><a href="../../guides/">Guides</a><a href="../../recipes/">Recipes</a><a href="../../#about">About</a></div><div><h3>Contact</h3><p><a href="mailto:aksmagnets@gmail.com">aksmagnets@gmail.com</a></p></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> AKS Magnets. All rights reserved.</span></div></footer><script src="../../script.js"></script><script>
+(()=>{
+'use strict';
+const CUP=236.5882365;
+const pots={
+  '3':{min:250,max:2},'6':{min:375,max:3},'8':{min:500,max:3}
+};
+const types={white:{name:'Long-grain white',minutes:4},basmati:{name:'White basmati',minutes:4},jasmine:{name:'White jasmine',minutes:4},brown:{name:'Long-grain brown',minutes:22}};
+const fractions={'¼':1/4,'½':1/2,'¾':3/4,'⅓':1/3,'⅔':2/3,'⅛':1/8,'⅜':3/8,'⅝':5/8,'⅞':7/8};
+function number(s){
+ s=s.trim();
+ if(/^(?:\d+|\d*\.\d{1,6})$/.test(s))return Number(s);
+ let m=s.match(/^(\d*)\s*([¼½¾⅓⅔⅛⅜⅝⅞])$/);
+ if(m)return Number(m[1])+fractions[m[2]];
+ m=s.match(/^(?:(\d+)[ -])?(\d+)\s*\/\s*(\d+)$/);
+ return m&&+m[3]&&(!m[1]||+m[2]<+m[3])?Number(m[1]||0)+Number(m[2])/Number(m[3]):NaN;
+}
+function cups(ml){
+ const n=ml/CUP,whole=Math.floor(n),rem=n-whole;
+ if(n<.001)return '<0.001 cup';
+ const part=Object.keys(fractions).find(k=>Math.abs(rem-fractions[k])<1e-8);
+ const value=part?(whole||'')+part:Math.abs(n-Math.round(n))<1e-8?String(Math.round(n)):'≈ '+Number(n.toFixed(3));
+ return value+(n<=1+1e-8?' cup':' cups');
+}
+function metric(ml){
+ if(ml<1)return '<1 mL';
+ const rounded=Math.round(ml);
+ if(ml<rounded&&[250,375,500].includes(rounded))return '<'+rounded+' mL';
+ return (Math.abs(ml-rounded)<1e-7?'':'≈ ')+rounded+' mL';
+}
+function plan(mode,n,unit,portion,pot,kind,large){
+ const rule=pots[pot],rice=types[kind];
+ const vol=n*(unit==='ml'?1:CUP);
+ const requested=mode==='people'?n*portion*CUP:mode==='dry'?vol*3:vol;
+ const dry=mode==='dry'?vol:requested/3;
+ // Use unrounded volume for all checks. Equal volumes apply only to these four methods.
+ const state=!rule?'unknown':dry<rule.min?'small':dry>rule.max*CUP+1e-8?'big':'ready';
+ const adjusted=state==='small'&&large;
+ const batch=adjusted?Math.ceil(rule.min*4/CUP)*CUP/4:dry;
+ const ready=state==='ready'||adjusted;
+ return {state,rule,rice,ready,adjusted,batch,water:batch,cooked:3*batch,extra:3*batch-requested,portions:3*batch/(portion*CUP)};
+}
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-mode]')];
+let mode='people',large=false,copyText='',timer,previousUnit='cup',exact=null;
+const val=id=>$(id).value;
+const say=s=>{$('status').textContent=s};
+function render(){
+ clearTimeout(timer);say('');copyText='';$('manual').hidden=true;$('manual').value='';
+ $('copy').hidden=$('result').hidden=$('method').hidden=$('larger').hidden=true;
+ const people=mode==='people',unit=people?'cup':val('units'),ml=unit==='ml',raw=val('amount').trim();
+ $('unitField').hidden=people;
+ $('ask').textContent=people?'Number of people':mode==='dry'?'Dry rice available':'Cooked rice needed';
+ $('amount').inputMode=people?'numeric':ml?'decimal':'text';
+ $('hint').textContent=people?'Choose a portion of cooked rice. One U.S. cup is about 237 mL.':ml?'Enter a volume in mL, not a weight in grams.':'Use a U.S. measuring cup. Fractions such as 1 1/2 and 1½ work.';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ const n=exact??number(raw);
+ const err=people?(!/^\d+$/.test(raw)||n<1||n>100?'Enter a whole number of people from 1 to 100.':''):
+ (!Number.isFinite(n)||n<(ml?1:1/100)||n>(ml?25000:100)?(ml?'Enter a volume from 1 to 25,000 mL without commas.':'Enter 0.01 to 100 cups, using a decimal or valid fraction.'):'');
+ $('error').textContent=err;$('amount').setAttribute('aria-invalid',String(!!err));
+ if(err)return;
+ const portion=Number(val('portion'));
+ const p=plan(mode,n,unit,portion,val('pot'),val('rice'),large);
+ const {state,ready,rice,rule,batch,adjusted}=p;
+ $('result').hidden=false;
+ $('batch').textContent=rice.name+' · '+(adjusted?'larger batch':ready?'your batch':'planning estimate only');
+ for(const [id,v] of [['grain',batch],['water',p.water],['yield',p.cooked]]){
+  $(id).textContent=ml?metric(v):cups(v);
+  $(id+'Alt').textContent=ml?cups(v):metric(v);
+ }
+ const portions=Number(p.portions.toFixed(2));
+ $('servings').textContent=(portions<0.01?'Under 0.01':'About '+portions)+' '+(portions===1?'portion':'portions')+' at '+cups(portion*CUP)+' each.'+(adjusted?' Estimated extra cooked rice beyond '+(mode==='dry'?'the original batch':'your target')+' — '+cups(p.extra)+' ('+metric(p.extra)+').':'');
+ $('message').className=ready?'':'warn';
+ let title,detail;
+ if(ready){
+  title='Before cooking · '+val('pot')+' qt Duo V5';
+  detail='Use equal volumes of dry rice and water. Check for at least '+rule.min+' mL of water and keep all ingredients at or below the ½ line. Follow your model’s manual.';
+ }else if(state==='small'){
+  title='Too little water for this method';
+  detail='This batch is below the '+rule.min+' mL water minimum. Increase rice and water together or follow a tested small-batch recipe for your model.'+(mode==='dry'?' The larger batch needs more dry rice than you entered.':'');
+ }else if(state==='big'){
+  title='Split this amount into smaller batches';
+  detail='This calculator supports up to '+rule.max+' U.S. cups of dry rice per batch for this pot. Recalculate each batch separately, checking the minimum water and ½ line each time.';
+ }else{
+  title='Check your model before cooking';
+  detail='This is a quantity estimate. Follow a tested recipe and your manual for the liquid minimum, fill line, settings and pressure release.';
+ }
+ $('headline').textContent=title;$('detail').textContent=detail;
+ $('larger').hidden=state!=='small';
+ $('larger').textContent=adjusted?'Show Original Batch':'Show Larger Batch';
+ $('method').hidden=$('copy').hidden=!ready;
+ $('steps').replaceChildren();
+ if(ready){
+  const heading=rice.minutes+' minutes at high pressure · Full natural release';
+  $('time').textContent=heading;
+  const steps=['Measure the rice dry, then rinse and drain well. Add it to the inner pot with the measured plain water. Check the ½ line before sealing.',
+  'Use Pressure Cook on High for '+rice.minutes+' minutes. Turn off Keep Warm. Allow extra time to come to pressure and release.',
+  'Leave the valve sealed. Wait until pressure has fully released and the float valve has dropped. Never force the lid. Open away from you and fluff the rice.'];
+  steps.forEach(s=>{let li=document.createElement('li');li.textContent=s;$('steps').append(li)});
+  copyText=[$('batch').textContent,title,'Dry rice: '+cups(batch)+' ('+metric(batch)+')','Water: '+cups(batch)+' ('+metric(batch)+')','Estimated cooked rice: '+cups(p.cooked)+' ('+metric(p.cooked)+')',$('servings').textContent,detail,heading,...steps].join('\n');
+ }
+ timer=setTimeout(()=>say(ready?'Updated estimate · '+cups(p.cooked)+' cooked.':title),350);
+}
+function switchMode(next){
+ mode=next;large=false;exact=null;previousUnit=$('units').value='cup';
+ $('amount').value=mode==='people'?'8':mode==='dry'?'2':'6';render();
+}
+buttons.forEach(b=>b.onclick=()=>{if(mode!==b.dataset.mode)switchMode(b.dataset.mode)});
+$('amount').oninput=()=>{exact=null;large=false;render()};
+for(const id of ['pot','portion','rice'])$(id).onchange=()=>{large=false;render()};
+$('units').onchange=()=>{
+ const n=exact??number(val('amount'));
+ if(!$('error').textContent&&Number.isFinite(n)){
+  exact=n*(previousUnit==='ml'?1:CUP)/(val('units')==='ml'?1:CUP);
+  if(val('units')==='cup'&&(exact<0.01||exact>100)){exact=n;$('units').value='ml';render();clearTimeout(timer);say('That volume falls outside the cup range. Kept the measurement in mL.');return}
+  $('amount').value=String(Number(exact.toFixed(6)));
+ }else{$('amount').value='';exact=null}
+ previousUnit=val('units');render();
+};
+$('larger').onclick=()=>{large=!large;render()};
+$('reset').onclick=()=>{$('pot').value='6';$('portion').value='0.75';$('rice').value='jasmine';switchMode('people');$('amount').focus()};
+$('copy').onclick=async()=>{
+ clearTimeout(timer);const current=copyText;if(!current)return;
+ try{await navigator.clipboard.writeText(current);if(copyText===current)say('Results copied.')}
+ catch{if(copyText!==current)return;$('manual').hidden=false;$('manual').value=current;$('manual').select();say('Use Copy on your device or press Ctrl+C or ⌘C.')}
+};
+render();
+})();</script></body></html>
