@@ -1217,3 +1217,58 @@ body{font-family:Arial,Helvetica,sans-serif}
 #aks-find button.aks-tool-button:focus-visible{outline:3px solid #2151a3;outline-offset:3px}
 .aks-tools-library button:is(.aft-copy,.ipt-copy,.aft-show-all,#lsd-copy,#ctg-copy,[data-ctg-mode]):active,
 #aks-find button.aks-tool-button:active{transform:translateY(2px);box-shadow:0 2px 0 #047a3d}
+
+/* AKS reading links and FAQs. Shared by tools, guides, recipes and products.
+   The ID scopes in :is() also cover legacy page styles loaded after this file. */
+main :is(p, li, td, th, details, #more, #reference, .af-notice, .af-section-top,
+         .aft-recipe, .ipt-recipe, .recipe-category-browse, .crumb,
+         .recipe-breadcrumb, .kcm-breadcrumb, .aks-prose) a[href]:where(:not(
+         .button, [role="button"], .af-jump a, .ctg-chart nav a, .ipt-chart nav a,
+         .guide-library-card a, .recipe-preview-card a, .af-amazon-title,
+         .af-amazon-image, #aks-find a, [class*="-cta"])),
+main a:is(.ipt-source, .aks-text-link)[href] {
+  color: var(--aks-link-ink, #111);
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+  overflow-wrap: anywhere;
+}
+main a[href]:is(:hover, :focus-visible) { --aks-link-ink: #065d32; }
+main :is(.af-notice, .aks-prose, #more, #reference) a[href]:not(.button) > :is(strong, b) {
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* Use native disclosure markers and keep each full question row clickable. */
+main :is(.af-faq, .aks-faq, #more, #reference) > details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #d4ded7;
+}
+main :is(.af-faq, .aks-faq, #more, #reference) > details:first-of-type {
+  border-top: 1px solid #d4ded7;
+}
+main :is(.af-faq, .aks-faq, #more, #reference) > details > summary,
+main :is(.swap, #panel) details > summary {
+  display: list-item;
+  padding: 14px 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #111;
+  cursor: pointer;
+}
+main :is(.af-faq, .aks-faq, #more, #reference) > details > :last-child:not(summary) {
+  margin-bottom: 14px;
+}
+main :is(.af-faq, .aks-faq, #more, #reference, .swap, #panel) details > summary::marker {
+  color: #111;
+}
+main :is(.af-faq, .aks-faq, #more, #reference, .swap, #panel) details > summary:focus-visible,
+main :is(.af-faq, .aks-faq, #more, #reference, .aks-prose) a[href]:focus-visible,
+main a.aks-text-link:focus-visible {
+  outline: 3px solid #2151a3;
+  outline-offset: 3px;
+}
