@@ -26,8 +26,6 @@
 #ipt-results .aft-result-card{display:flex;flex-direction:column;overflow-wrap:anywhere}
 #ipt-results .ipt-source{align-self:flex-start}
 .ipt-share{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
-.ipt-copy{background:white;border:1px solid #087b3e;border-radius:9px;color:#075f32;cursor:pointer;font:700 .92rem Arial,Helvetica,sans-serif;min-height:44px;padding:10px 14px}
-.ipt-copy:hover{background:#edf8ef}
 .ipt-copy:focus-visible,.ipt-copy-link:focus-visible{outline:3px solid #087b3e;outline-offset:3px}
 .ipt-copy-status{font-size:.89rem;color:#304b38}
 .ipt-copy-status:empty{display:none}

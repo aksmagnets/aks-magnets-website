@@ -34,8 +34,5 @@
 #panel h3:focus{outline:none}
 @media(max-width:1020px){.aft-layout .aft-sidebar{grid-column:1;grid-row:2;position:static;margin:auto;max-width:390px}}
 @media(max-width:740px){.pair{grid-template-columns:1fr}.aft-page #app{padding:18px 13px}#app h2,#reference h2{font-size:1.22rem}.aft-page .guide-library-heading-row{gap:6px}#panel:not(:empty){padding:13px}#app .actions button{flex:1 0 auto}}
-#app .actions button{background:#087b3e;color:#fff;box-shadow:0 5px 0 #045e31}
-#app .actions button:hover{background:#047a3d;box-shadow:0 5px 0 #034e28}
 #app .actions button:focus-visible{outline:3px solid #2151a3;outline-offset:4px}
-#app .actions button:active{transform:translateY(2px);box-shadow:0 3px 0 #034e28}
 @media(max-width:420px){#app #copy{flex-basis:100%}}

@@ -654,7 +654,8 @@ body{font-family:Arial,Helvetica,sans-serif}
 .aks-tools-home .aks-tool-card .guide-card-description,
 .aks-tools-library .aks-tool-card .guide-card-description{min-height:0;height:auto}
 .aks-tools-home .aks-tool-card .aks-tool-button,
-.aks-tools-library button.aks-tool-button,
+.aks-tools-library button:is(.aks-tool-button,.aft-copy,.ipt-copy,.aft-show-all),
+#aks-find button.aks-tool-button,
 .aks-tools-library .aks-tool-card .aks-tool-button{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   margin-top:auto;background:#07ae58;color:#fff;border:2px solid transparent;
@@ -709,15 +710,18 @@ body{font-family:Arial,Helvetica,sans-serif}
 
 /* Live Tools links: match the Guides call-to-action behavior. */
 .aks-tools-home .aks-tool-card a.aks-tool-button,
-.aks-tools-library button.aks-tool-button,
+.aks-tools-library button:is(.aks-tool-button,.aft-copy,.ipt-copy,.aft-show-all),
+#aks-find button.aks-tool-button,
 .aks-tools-library .aks-tool-card a.aks-tool-button{opacity:1;cursor:pointer;text-decoration:none;transition:background-color .18s ease,transform .18s ease,box-shadow .18s ease}
 @media(hover:hover){
  .aks-tools-home .aks-tool-card a.aks-tool-button:hover,
- .aks-tools-library button.aks-tool-button:hover,
+ .aks-tools-library button:is(.aks-tool-button,.aft-copy,.ipt-copy,.aft-show-all):hover,
+#aks-find button.aks-tool-button:hover,
 .aks-tools-library .aks-tool-card a.aks-tool-button:hover{background:#058e49;transform:translateY(-3px);box-shadow:0 5px 0 #047a3d}
 }
 .aks-tools-home .aks-tool-card a.aks-tool-button:focus-visible,
-.aks-tools-library button.aks-tool-button:focus-visible,
+.aks-tools-library button:is(.aks-tool-button,.aft-copy,.ipt-copy,.aft-show-all):focus-visible,
+#aks-find button.aks-tool-button:focus-visible,
 .aks-tools-library .aks-tool-card a.aks-tool-button:focus-visible{outline:3px solid #fef200;outline-offset:4px}
 .aks-tool-pending{max-width:760px;margin:40px auto;padding:35px;background:#f7faf6;border:1px solid #dce6dc;border-radius:17px;text-align:center}
 .aks-tool-pending h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 15px}
@@ -726,7 +730,8 @@ body{font-family:Arial,Helvetica,sans-serif}
 @media(max-width:720px){.aks-tool-pending{margin:20px auto;padding:24px}}
 @media(prefers-reduced-motion:reduce){
  .aks-tools-home .aks-tool-card a.aks-tool-button,
- .aks-tools-library button.aks-tool-button,
+ .aks-tools-library button:is(.aks-tool-button,.aft-copy,.ipt-copy,.aft-show-all),
+#aks-find button.aks-tool-button,
 .aks-tools-library .aks-tool-card a.aks-tool-button{transition:none}
 }
 
@@ -794,8 +799,6 @@ body{font-family:Arial,Helvetica,sans-serif}
 .aft-empty{grid-column:1/-1;border:1px dashed #aacdb5;border-radius:15px;padding:30px;background:#f7fbf7;text-align:center}
 .aft-empty h3{margin:0 0 8px}.aft-empty p{margin:0;color:#526357}
 .aft-more{text-align:center;margin:25px 0 33px}
-.aft-show-all{display:inline-flex;justify-content:center;align-items:center;background:#fff;border:2px solid #07ae58;color:#047638;padding:11px 20px;border-radius:10px;font-weight:900;cursor:pointer}
-.aft-show-all:hover{background:#eaf8ed}
 .aft-notice{background:#fff9e6;border:1px solid #eadba1;border-left:5px solid #d4a929;border-radius:13px;padding:20px 23px;margin:35px 0}
 .aft-notice h2{font-size:1.22rem;margin:0 0 9px}
 .aft-notice p{font-size:.94rem;line-height:1.65;color:#464631;margin:9px 0}
@@ -1205,3 +1208,12 @@ body{font-family:Arial,Helvetica,sans-serif}
 @media (max-width:720px){
   .recipe-detail .recipe-top > figure{width:100%;aspect-ratio:1}
 }
+
+/* Keep finder actions aligned when results or copy feedback wrap. */
+.aks-tools-library button:is(.aft-copy,.ipt-copy,.aft-show-all,#lsd-copy,#ctg-copy){
+  margin:0 0 5px;max-width:100%;white-space:normal;line-height:1.3
+}
+.aks-tools-library button:is(.aft-copy,.ipt-copy,.aft-show-all,#lsd-copy,#ctg-copy,[data-ctg-mode]):focus-visible,
+#aks-find button.aks-tool-button:focus-visible{outline:3px solid #2151a3;outline-offset:3px}
+.aks-tools-library button:is(.aft-copy,.ipt-copy,.aft-show-all,#lsd-copy,#ctg-copy,[data-ctg-mode]):active,
+#aks-find button.aks-tool-button:active{transform:translateY(2px);box-shadow:0 2px 0 #047a3d}
