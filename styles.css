@@ -1272,3 +1272,8 @@ main a.aks-text-link:focus-visible {
   outline: 3px solid #2151a3;
   outline-offset: 3px;
 }
+
+/* Wide guide tables can be scrolled with touch, trackpad or arrow keys. */
+.af-page p.guide-scroll-hint{font-size:.94rem;line-height:1.45;color:#244c37;margin:8px 0}
+.af-page .guide-scroll-hint[hidden]{display:none}
+.af-page .af-table-wrap[tabindex]:focus-visible{outline:3px solid #065d32;outline-offset:2px}

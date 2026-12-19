@@ -190,7 +190,15 @@
       } else if (/pot pie/i.test(food.name)) {
         food.safeTemp = "Meat-containing pot pie centers must reach 165°F (74°C)";
       }
-      food.note = [food.note, "Follow package directions; cooking times vary by brand and whether food is raw or fully cooked."].filter(Boolean).join(" ");
+      if ([72, 73, 74].includes(originalId)) {
+        // Preserve bookmarks made before the portion wording changed.
+        food.previousPortion = food.portion;
+        food.portion = "Fully cooked only. Follow the package’s air fryer directions for quantity, spacing, temperature and time.";
+        food.safeTemp = "Check the center with a food thermometer for 165°F (74°C).";
+        food.note = "If the package has no air fryer instructions, use its specified cooking method. For raw frozen breaded stuffed chicken, follow the oven directions.";
+      } else {
+        food.note = [food.note, "Follow package directions; cooking times vary by brand and whether food is raw or fully cooked."].filter(Boolean).join(" ");
+      }
     }
   }
   // Keep ambiguous records in the audit ledger but exclude them from public results.
