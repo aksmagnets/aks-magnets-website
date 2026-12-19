@@ -49,7 +49,7 @@
     // A combined filter label cannot identify the meat in a particular cut.
     const group = food.category === "Pork & Lamb" ? "" : food.category;
     const name = normalize(headingFor(food));
-    const fields = [name, group, food.portion, food.keywords];
+    const fields = [name, group, food.previousPortion ? "fully cooked" : food.portion, food.keywords];
     const words = " " + name + " ";
     for (const terms of aliases) {
       if (terms.some(term => words.includes(" " + term + " "))) fields.push(...terms);
@@ -193,9 +193,14 @@
   const base = document.querySelector('link[rel="canonical"]').href;
   const byKey = new Map();
   for (const food of indexed) {
-    food.key = normalize([food.category, headingFor(food), food.portion].join(" ")).replace(/ /g, "-");
+    const keyPortion = food.previousPortion ? "fully cooked" : food.portion;
+    food.key = normalize([food.category, headingFor(food), keyPortion].join(" ")).replace(/ /g, "-");
     // Fail closed on a future collision rather than silently selecting the wrong food.
     byKey.set(food.key, byKey.has(food.key) ? null : food);
+    if (food.previousPortion) {
+      const previous = normalize([food.category, headingFor(food), food.previousPortion].join(" ")).replace(/ /g, "-");
+      byKey.set(previous, byKey.has(previous) ? null : food);
+    }
   }
   const fragmentFor = food => "#food=" + food.key + "&unit=" + units.value;
   let shared = null;
@@ -292,7 +297,8 @@
     stats.append(temp, time);
     const portion = make("p", "aft-result-portion");
     portion.append(make("strong", "", "Preparation: "), document.createTextNode(food.portion));
-    article.append(stats, portion);
+    if (food.previousPortion) article.append(portion, stats);
+    else article.append(stats, portion);
     if (food.sourceContext) article.append(make("p", "aft-result-note", food.sourceContext));
     if (food.safeTemp) {
       const safe = make("p", "aft-result-safe");

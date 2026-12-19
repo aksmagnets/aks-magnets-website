@@ -5,14 +5,16 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const root = path.resolve(__dirname, "..", "tools", "air-fryer-time-finder");
-const window = {};
+const location = {hash: ""};
+const window = {addEventListener(type, fn) { this[type] = fn; }};
 const scripts = ["data.js", "expanded-data.js", "supplemental-data.js", "reviewed-metadata.js"];
 for (const name of scripts) vm.runInNewContext(fs.readFileSync(path.join(root, name), "utf8"), {window});
 assert.equal(window.AKS_AIR_FRYER_DATA.length, 228);
 assert(!window.AKS_AIR_FRYER_DATA.some(x => x.name === "Pork loin" && x.minutes === "55"));
 assert(!window.AKS_AIR_FRYER_DATA.some(x => x.name === "Meatloaf" && x.portion === "Single layer"));
 assert(window.AKS_AIR_FRYER_DATA.every(x => typeof x.fahrenheit === "number" && x.minutes && x.portion));
-assert.equal(window.AKS_AIR_FRYER_DATA.filter(x => x.cookingMode === "Max Crisp").length, 8);
+assert.deepEqual(Array.from(window.AKS_AIR_FRYER_DATA.filter(x => x.cookingMode === "Max Crisp"), x => x.name).sort(),
+  ["Frozen battered onion rings", "Frozen chicken dippers", "Frozen fish goujons", "Frozen popcorn chicken", "Frozen potato pops", "Frozen waffle fries"]);
 assert(window.AKS_AIR_FRYER_DATA.filter(x => x.fahrenheit > 420).every(x => /Cosori/i.test(x.appliance) && x.note));
 class Element {
   constructor(tag) { this.tag = tag; this.children = []; this.events = {}; this.value = ""; this.hidden = false; this.dataset = {}; this.attrs = {}; this._text = ""; }
@@ -23,6 +25,7 @@ class Element {
   replaceChildren(...args) { this.children = args; }
   insertAdjacentElement(_position, x) { this.after = x; }
   addEventListener(event, fn) { this.events[event] = fn; }
+  scrollIntoView() {}
   focus() { this.focused = true; }
   setAttribute(key, value) { this.attrs[key] = value; }
 }
@@ -30,12 +33,13 @@ const ids = ["aft-search", "aft-category", "aft-units", "aft-clear", "aft-result
 const nodes = Object.fromEntries(ids.map(id => [id, new Element(id)]));
 nodes["aft-units"].value = "F";
 const document = {
+  querySelector(sel) { assert.equal(sel, 'link[rel="canonical"]'); return {href:"https://aksmagnets.com/tools/air-fryer-time-finder/"}; },
   getElementById(id) { return nodes[id] || null; },
   createElement(tag) { return new Element(tag); },
   createDocumentFragment() { return new Element("fragment"); },
   createTextNode(str) { return String(str); }
 };
-vm.runInNewContext(fs.readFileSync(path.join(root, "finder.js"), "utf8"), {window, document});
+vm.runInNewContext(fs.readFileSync(path.join(root, "finder.js"), "utf8"), {window, document, location});
 const findCards = () => nodes["aft-results"].children.flatMap(x => x.tag === "fragment" ? x.children : [x]);
 function search(q, category = "") {
   nodes["aft-search"].value = q;
@@ -49,6 +53,20 @@ function search(q, category = "") {
 }
 assert.equal(findCards().length, 0, "Nothing should show before entering a query");
 assert(nodes["aft-safety"].hidden, "Safety block should be hidden before searching");
+for (const name of ["Chicken nuggets", "Chicken strips", "Frozen chicken burger"]) {
+  const [card] = search(name, "Frozen Foods").cards;
+  assert(card.textContent.includes("Fully cooked only"));
+  assert(card.textContent.includes("165°F (74°C)"));
+  assert(!card.textContent.includes("3 layers"));
+}
+for (const key of ["chicken-nuggets-3-layers-max", "chicken-strips-3-layers-max", "frozen-chicken-burger-single-layer", "chicken-nuggets-fully-cooked"]) {
+  location.hash = "#food=frozen-foods-" + key + "&unit=F";
+  window.hashchange();
+  assert.equal(findCards().length, 1);
+  assert(findCards()[0].textContent.includes("Fully cooked only"));
+}
+location.hash = "";
+window.hashchange();
 assert(search("chicken breast").count >= 4);
 assert(search("brussel sprouts").titles.some(x => x.includes("Brussels")));
 assert(search("potstickers").titles.some(x => /pot stickers/i.test(x)));
