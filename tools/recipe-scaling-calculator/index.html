@@ -64,8 +64,8 @@
 <h2 id="resultTitle"></h2>
 <div class="pair legend"><div>Original</div><div>Adjusted</div></div>
 <div id="rows"></div>
-<p>Check the notes before copying. The copy includes all lines, without the notes.</p>
-<button type="button" class="button button-guides guide-read-link aks-tool-button" id="copy">Copy Ingredients</button>
+<p id="copyNote"><strong id="reviewCount"></strong>Check the notes before copying. The copy includes all lines, without the notes.</p>
+<button type="button" class="button button-guides guide-read-link aks-tool-button" id="copy" aria-describedby="copyNote">Copy Ingredients</button>
 <p id="feedback" role="status"></p>
 <textarea id="manual" hidden readonly aria-label="Adjusted list for manual copying"></textarea>
 </section>
@@ -108,11 +108,19 @@ function format([n,d]){
 }
 function adjust(original,[u,v]){
  const s=original.trim().replace(/(\d)\s*[/⁄]\s*(?=\d)/g,'$1/');
- const unchanged=note=>({text:original,note});
+ const unchanged=note=>({text:original,note,checkAmount:/[\d¼-¾⅐-⅞]/.test(s)});
  const review=()=>unchanged('Check quantity · left unchanged');
  if(!s)return unchanged('');
- if(/°|℉|℃|\d{2,}\s*[cf]\b|\d\s*(?:["″′]|[x×]\s*\d|[- ]?(?:inch(?:es)?|in\b|cm\b|mm\b|mins?\b|minutes?\b|hours?\b|hrs?\b|secs?\b|seconds?\b|degrees?\b))|\b(?:preheat|broil|fahrenheit|celsius|bake|roast|simmer|boil|cook|oven|timer|pan|skillet|baking dish|stir|whisk|mix well|chill|rest for|serves|servings|yield)\b/i.test(s))return unchanged('Instruction or dimension · unchanged');
  const m=s.match(lead);
+ // Always guard times, temperatures and dimensions in the original line.
+ if(/°|℉|℃|\d{2,}\s*[cf]\b|[\d¼-¾⅐-⅞]\s*(?:["″′]|[x×]\s*\d|[- ]?(?:inch(?:es)?|in\b|cm\b|mm\b|mins?\b|minutes?\b|hours?\b|hrs?\b|secs?\b|seconds?\b|degrees?\b))/i.test(s))return unchanged('Instruction or dimension · unchanged');
+ // Only mask culinary names after a measured quantity. Keep checking the
+ // rest of the line for instructions, and preserve the original spelling.
+ let check=s;
+ if(m&&/^(?:cups?|c|tbsp|tsp|tablespoons?|teaspoons?|oz|ounces?|lbs?|pounds?|g|grams?|kg|kilograms?|ml|milliliters?|l|liters?|slices?|bags?|packages?|cans?|jars?|boxes|box|pints?|quarts?)\.?\s+/i.test(m[3])){
+  check=m[3].replace(/^[^,;:!]+/,part=>part.replace(/\b(?:roast\s+(?:beef|chicken|turkey|pork|lamb|duck|potatoes|vegetables)|(?:pot|chuck|pork|beef|dark|medium|light)\s+roast|stir[\s‐‑–-]+fry|(?:quick|fast|no)[\s‐‑–-]+cook|no[\s‐‑–-]+bake)\b/gi,'food'));
+ }
+ if(/\b(?:preheat|broil|fahrenheit|celsius|bake|roast|simmer|boil|cook|oven|timer|pan|skillet|baking dish|stir|whisk|mix well|chill|rest for|serves|servings|yield)\b/i.test(check))return unchanged('Instruction or dimension · unchanged');
  if(!m)return /[\d¼-¾⅐-⅞]/.test(s)?review():unchanged('Unchanged');
  let [,a,b,tail]=m;
  const pack=/^\(\d+(?:\.\d+)?[ -]?(?:fl oz|oz|ounces?|lb|g|kg|ml|l)\.?\)\s+(?:cans?|packages?|bags?|box(?:es)?|jars?|tins?|packs?)\b/i;
@@ -159,11 +167,14 @@ function render(){
  $('answer').hidden=!valid;
  $('rows').replaceChildren();
  output='';
+ $('reviewCount').textContent='';
  $('factor').textContent=a&&b?format([BigInt(b*2),BigInt(a*2)])+'×':'—';
  clearTimeout(timer);
  if(!valid){$('summary').textContent='';return}
  const factor=[BigInt(b*2),BigInt(a*2)];
  const results=lines.map(line=>adjust(line,factor));
+ const count=results.filter(r=>r.checkAmount).length;
+ $('reviewCount').textContent=count?(count===1?'1 line with numbers was':count+' lines with numbers were')+' left unchanged. ':'';
  $('resultTitle').textContent='Adjusted recipe · '+b+(b===1?' serving':' servings');
  output=results.map(r=>r.text).join('\n');
  results.forEach(({text,note},i)=>{
