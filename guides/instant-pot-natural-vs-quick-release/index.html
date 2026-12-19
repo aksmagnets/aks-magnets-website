@@ -68,19 +68,22 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <style>
-.ab-page .ab-art-heading img{max-width:855px}
+.fix-guide section[id]{scroll-margin-top:120px}
 .fix-guide .af-table td{white-space:normal;font-weight:400}
 .fix-guide .af-table{font-size:1rem}
-.fix-guide .af-section-top{flex-wrap:wrap}
-.fix-guide .af-section-top h2{margin:0}
-.fix-guide .af-category>p,.fix-guide li{line-height:1.6}
+.fix-guide section p,.fix-guide li{line-height:1.6}
 .fix-guide .af-table-wrap{margin:1em 0}
 .fix-guide li{margin:.5em 0}
 @media(max-width:600px){
-.fix-guide .af-table{font-size:.9rem}
-.fix-guide .af-table td,.fix-guide .af-table th{overflow-wrap:anywhere;padding:10px 6px}
-.fix-guide .af-table td:nth-child(2),.fix-guide .af-table th:nth-child(2){width:auto}
- }
+.fix-guide section[id]{scroll-margin-top:94px}
+.fix-guide .af-table,.fix-guide .af-table tbody,.fix-guide .af-table tr,.fix-guide .af-table td{display:block}
+.fix-guide .af-table thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+.fix-guide .af-table td{width:auto;padding:3px 14px;border:0}
+.fix-guide .af-table td:first-child{font-weight:700}
+.fix-guide .af-table td:nth-child(2){width:auto}
+.fix-guide .af-table td:nth-child(2)::before{content:"Release · "}
+.fix-guide .af-table tr{padding:10px 0}
+}
 .release-title{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.035em;font-weight:900;font-size:clamp(1.8rem,3.4vw,3rem)!important}
 .release-title img{display:block;width:100%;height:auto}
 </style></head><body>
