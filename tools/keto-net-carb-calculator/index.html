@@ -270,7 +270,7 @@ function filter(id=$('food').value,u='g'){
  $('food').replaceChildren();
  for(const f of list)$('food').add(new Option(f.name,f.fdcId));
  if(list.some(f=>f.fdcId===Number(id)))$('food').value=String(id);
- text('count',list.length?'('+list.length+' matches)':'(no matches)');
+ text('count',list.length?'('+list.length+(list.length===1?' match)':' matches)'):'(no matches)');
  units(u);
 }
 function mode(on){
